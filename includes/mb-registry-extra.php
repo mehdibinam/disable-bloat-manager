@@ -54,7 +54,7 @@ function mb_features_extra() {
     $f[] = mb_f('wc_coupons', 'woo', $S, 'غیرفعال‌سازی کدهای تخفیف', 'امکان استفاده از کد تخفیف در سبد خرید و تسویه‌حساب و منوی «کدهای تخفیف» حذف می‌شود.', array_merge($r, ['badge' => 'caution', 'warn' => 'کدهای تخفیف فعلی دیگر کار نمی‌کنند.']));
     $S = 'تسویه‌حساب و پرداخت';
     $f[] = mb_f('wc_checkout_fields', 'woo', $S, 'حذف فیلدهای فرم تسویه‌حساب', 'فیلدهای انتخاب‌شده از فرم تسویه‌حساب برداشته می‌شوند تا خرید کوتاه‌تر شود.', array_merge($r, ['badge' => 'caution', 'warn' => 'فیلدهایی که روش ارسال یا درگاه به آن‌ها نیاز دارد (مثل استان و شهر) را حذف نکنید.',
-        'fields' => [['id' => 'wc_checkout_fields_pick', 'type' => 'checks', 'default' => ['billing_company', 'billing_address_2'], 'options_cb' => 'mb_checkout_field_options']]]));
+        'fields' => [['id' => 'wc_checkout_fields_pick', 'type' => 'checks', 'default' => [], 'options_cb' => 'mb_checkout_field_options']]]));
     $f[] = mb_f('wc_no_payment', 'woo', $S, 'ثبت سفارش بدون مرحله‌ی پرداخت', 'مرحله‌ی انتخاب و پرداخت از تسویه‌حساب برداشته می‌شود و سفارش بدون پرداخت آنلاین ثبت می‌شود (مناسب سفارش با تماس یا پرداخت حضوری).', array_merge($r, ['badge' => 'danger', 'warn' => 'سفارش‌ها بدون هیچ پرداختی ثبت می‌شوند. فقط اگر پرداخت را خارج از سایت دریافت می‌کنید روشن کنید.']));
 
     /* ───── المنتور و افزونه‌ها: موارد تازه ───── */
@@ -70,22 +70,22 @@ function mb_features_extra() {
 
     /* ───── ویرایشگر: انتخاب بلوک‌ها ───── */
     $f[] = mb_f('blocks_disabled', 'editor', 'بلوک‌های گوتنبرگ', 'غیرفعال‌کردن بلوک‌های انتخابی گوتنبرگ', 'بلوک‌هایی که انتخاب می‌کنید از ویرایشگر حذف می‌شوند. فهرست خودکار با افزونه‌های نصب‌شده به‌روز می‌شود. محتوای قبلی که این بلوک‌ها را دارد همچنان نمایش داده می‌شود.',
-        array_merge($PT, ['default' => [], 'options_cb' => 'mb_block_options']));
+        array_merge($PT, ['default' => [], 'options_cb' => 'mb_block_options', 'wide' => true]));
 
     /* ───── امکانات ویژه ───── */
     $S = 'ویرایش و محتوا';
     $f[] = mb_f('dup_posts', 'extras', $S, 'تکثیر نوشته، برگه و محتوای دیگر', 'یک پیوند «تکثیر» کنار هر مورد در فهرست می‌آید و کپی آن را به‌صورت پیش‌نویس می‌سازد (همراه با دسته‌ها، برچسب‌ها و فیلدهای سفارشی).',
-        ['fields' => [['id' => 'dup_posts_types', 'type' => 'checks', 'ui' => 'dropdown', 'default' => ['post', 'page'], 'options_cb' => 'mb_post_type_options_noattach']]]);
+        ['fields' => [['id' => 'dup_posts_types', 'type' => 'checks', 'ui' => 'dropdown', 'default' => [], 'options_cb' => 'mb_post_type_options_noattach']]]);
     $f[] = mb_f('dup_menus', 'extras', $S, 'تکثیر منوها', 'در صفحه‌ی منوها دکمه‌ی «تکثیر منو» اضافه می‌شود و یک کپی کامل از منو (با زیرمنوها) می‌سازد.');
     $f[] = mb_f('thumb_column', 'extras', $S, 'ستون تصویر شاخص در فهرست‌ها', 'در فهرست نوشته‌ها، برگه‌ها و محصولات یک ستون کوچک با تصویر شاخص نمایش داده می‌شود.',
-        ['fields' => [['id' => 'thumb_column_types', 'type' => 'checks', 'ui' => 'dropdown', 'default' => ['post', 'page', 'product'], 'options_cb' => 'mb_post_type_options_noattach']]]);
+        ['fields' => [['id' => 'thumb_column_types', 'type' => 'checks', 'ui' => 'dropdown', 'default' => [], 'options_cb' => 'mb_post_type_options_noattach']]]);
     $f[] = mb_f('page_categories', 'extras', $S, 'افزودن دسته‌بندی به برگه‌ها', 'برگه‌های وردپرس هم مثل نوشته‌ها دسته‌بندی پیدا می‌کنند.');
     $f[] = mb_f('editor_height', 'extras', $S, 'ارتفاع دلخواه ویرایشگر کلاسیک', 'ارتفاع کادر نوشتن در ویرایشگر کلاسیک را تنظیم می‌کند.', ['fields' => [['id' => 'editor_height_px', 'type' => 'number', 'default' => 600, 'min' => 200, 'max' => 2000, 'step' => 50, 'unit' => 'پیکسل']]]);
     $f[] = mb_f('elementor_tinymce', 'extras', $S, 'قالب‌های المنتور در ویرایشگر کلاسیک', 'یک لیست کشویی «قالب المنتور» به ویرایشگر کلاسیک اضافه می‌شود تا شورت‌کد قالب را با یک کلیک وارد کنید.', $EL);
     $f[] = mb_f('ajax_publish', 'extras', $S, 'انتشار و به‌روزرسانی بدون بارگذاری مجدد (Ajax)', 'در ویرایشگر کلاسیک، دکمه‌ی انتشار/به‌روزرسانی بدون رفرش صفحه ذخیره می‌کند و آدرس مرورگر را به صفحه‌ی ویرایش تغییر می‌دهد.',
-        ['fields' => [['id' => 'ajax_publish_types', 'type' => 'checks', 'ui' => 'dropdown', 'default' => ['post', 'page', 'product'], 'options_cb' => 'mb_post_type_options_noattach']]]);
+        ['fields' => [['id' => 'ajax_publish_types', 'type' => 'checks', 'ui' => 'dropdown', 'default' => [], 'options_cb' => 'mb_post_type_options_noattach']]]);
     $f[] = mb_f('post_export', 'extras', $S, 'برون‌بری XML تکی از نوشته و برگه', 'کنار هر نوشته یا برگه یک پیوند «برون‌بری XML» می‌آید و فقط همان مورد را (با فرمت استاندارد وردپرس) دانلود می‌کند.',
-        ['fields' => [['id' => 'post_export_types', 'type' => 'checks', 'ui' => 'dropdown', 'default' => ['post', 'page'], 'options_cb' => 'mb_post_type_options_noattach']]]);
+        ['fields' => [['id' => 'post_export_types', 'type' => 'checks', 'ui' => 'dropdown', 'default' => [], 'options_cb' => 'mb_post_type_options_noattach']]]);
     $S = 'رسانه';
     $f[] = mb_f('media_mode', 'extras', $S, 'نمایش رسانه‌ها: اسکرول بی‌نهایت یا صفحه‌بندی', 'در حالت «اسکرول بی‌نهایت» رسانه‌ها با پایین‌رفتن بارگذاری می‌شوند؛ در حالت «دکمه‌ی بارگذاری بیشتر» با کلیک. در نمای لیست، تعداد در هر صفحه را عدد زیر تعیین می‌کند.',
         ['type' => 'select', 'default' => 'default', 'options' => ['default' => 'پیش‌فرض وردپرس', 'infinite' => 'اسکرول بی‌نهایت', 'loadmore' => 'دکمه‌ی بارگذاری بیشتر'],
@@ -99,22 +99,54 @@ function mb_features_extra() {
     $f[] = mb_f('iran_phone_elementor', 'extras', $S, 'اعتبارسنجی موبایل ایران در فرم‌های المنتور پرو', 'فیلدهای تلفن فرم‌های المنتور فقط شماره‌ی موبایل ایران (۰۹xxxxxxxxx) را می‌پذیرند و ارقام فارسی خودکار انگلیسی می‌شوند.', $ELP);
     $f[] = mb_f('iran_phone_gf', 'extras', $S, 'اعتبارسنجی موبایل ایران در Gravity Forms', 'فیلدهای تلفن Gravity Forms فقط شماره‌ی موبایل ایران را می‌پذیرند و ارقام فارسی انگلیسی می‌شوند.', $GF);
     $S = 'پیشخوان';
-    $f[] = mb_f('admin_palette', 'extras', $S, 'پالت رنگ سفارشی پنل مدیریت', 'یک طرح رنگی با نام «پالت من» به صفحه‌ی پروفایل اضافه می‌شود که ۴ رنگ آن را خودتان انتخاب می‌کنید: زمینه‌ی منو، رنگ برجسته، رنگ اعلان و رنگ لینک. بعد از ذخیره، از «پروفایل ← طرح رنگی» انتخابش کنید.',
+    $f[] = mb_f('admin_palette', 'extras', $S, 'پالت رنگ سفارشی پنل مدیریت', 'چند طرح رنگی با نام دلخواه بسازید (تا ۸ پالت، هر کدام ۴ رنگ: زمینه‌ی منو، رنگ برجسته، رنگ اعلان و رنگ لینک). بعد از ذخیره، از «پروفایل ← طرح رنگی» انتخابش کنید.',
         ['fields' => [
-            ['id' => 'palette_c1', 'type' => 'color', 'default' => '#17212B', 'label' => 'زمینه‌ی منو'], ['id' => 'palette_c2', 'type' => 'color', 'default' => '#124A53', 'label' => 'رنگ برجسته'],
-            ['id' => 'palette_c3', 'type' => 'color', 'default' => '#AB0104', 'label' => 'رنگ اعلان'], ['id' => 'palette_c4', 'type' => 'color', 'default' => '#FFB926', 'label' => 'رنگ لینک']]]);
+            ['id' => 'palettes_list', 'type' => 'palettes', 'default' => [['name' => 'پالت من', 'c1' => '#17212B', 'c2' => '#124A53', 'c3' => '#AB0104', 'c4' => '#FFB926']]],
+        ]]);
     $f[] = mb_f('plugin_logo_column', 'extras', $S, 'ستون لوگو در فهرست افزونه‌ها', 'کنار نام هر افزونه در صفحه‌ی افزونه‌ها آیکن آن نمایش داده می‌شود (برای افزونه‌های بدون آیکن، حرف اول نام).');
     $f[] = mb_f('mb_dash_widget', 'extras', $S, 'ویجت «مدیریت کارایی» در داشبورد', 'خلاصه‌ی امکان‌های فعال، تعداد درخواست‌ها و حمله‌های مسدودشده و وضعیت به‌روزرسانی افزونه را در صفحه‌ی اصلی پیشخوان نشان می‌دهد.', ['default' => 1]);
+    $f[] = mb_f('restore_widgets_menu', 'extras', 'قالب و نمایش', 'بازگرداندن منوی ابزارک‌ها', 'بعضی قالب‌ها (مثل Hello Elementor) هیچ ناحیه‌ی ابزارکی نمی‌سازند و منوی «نمایش ← ابزارک‌ها» دیده نمی‌شود. این گزینه به تعداد دلخواه ناحیه می‌سازد تا منو برگردد. نواحی با شورت‌کد [mb_sidebar] در هر جای سایت (از جمله المنتور) قابل نمایش‌اند.',
+        ['fields' => [['id' => 'restore_widgets_num', 'type' => 'number', 'default' => 1, 'min' => 1, 'max' => 4, 'unit' => 'ناحیه']]]);
+
+    /* ── قابلیت‌های تازه ۲٫۵ ── */
+    $S = 'سایت و المنتور';
+    $f[] = mb_f('rankmath_currency', 'thirdparty', 'سئو', 'واحد پول اسکیمای محصول (Rank Math)', 'واحد پول را در داده‌ی ساختاریافته‌ی محصول (Product Schema) روی مقدار دلخواه می‌گذارد؛ خطای priceCurrency در Search Console برطرف می‌شود.',
+        ['requires' => mb_req('seo-by-rank-math/rank-math.php', 'Rank Math'), 'fields' => [
+            ['id' => 'rankmath_currency_code', 'type' => 'text', 'default' => 'IRR', 'placeholder' => 'IRR'],
+        ]]);
+    $f[] = mb_f('elementor_loader', 'thirdparty', 'المنتور', 'حذف پرده‌ی بارگذاری ویرایشگر المنتور', 'لایه‌ی لودینگ تمام‌صفحه‌ی ویرایشگر المنتور نمایش داده نمی‌شود؛ روی اینترنت کند ویرایشگر زودتر قابل استفاده می‌شود.', ['requires' => $EL]);
+    $f[] = mb_f('woodmart_author_link', 'thirdparty', 'قالب وودمارت', 'حذف لینک نویسنده در وودمارت', 'نام نویسنده به‌صورت متن ساده نمایش داده می‌شود و به بایگانی نویسنده لینک نمی‌شود؛ بدون دست‌زدن به فایل‌های قالب.',
+        ['requires' => ['theme' => 'woodmart', 'label' => 'قالب وودمارت']]);
+
+    $S = 'تصاویر و بارگذاری';
+    $f[] = mb_f('image_sizes_off', 'admin', $S, 'توقف ساخت اندازه‌های میانی تصویر', 'وردپرس هنگام آپلود تصویر چند اندازه‌ی مختلف می‌سازد. با این گزینه هیچ اندازه‌ی میانی ساخته نمی‌شود؛ فضای دیسک و پردازش کمتر. فقط اگر قالب/افزونه‌ها از اندازه‌های میانی استفاده نمی‌کنند.', ['badge' => 'caution', 'warn' => 'تصاویر بندانگشتی قالب و افزونه‌ها ممکن است از بین بروند یا تصویر اصلی (سنگین) نمایش داده شود.']);
+    $f[] = mb_f('big_image_off', 'admin', $S, 'غیرفعال‌سازی مقیاس‌بندی تصاویر بزرگ', 'وردپرس تصاویر بزرگ‌تر از ۲۵۶۰ پیکسل را خودکار کوچک می‌کند. با این گزینه تصویر اصلی دست‌نخورده می‌ماند.', ['badge' => 'caution', 'warn' => 'تصاویر بسیار بزرگ بدون تغییر ذخیره می‌شوند؛ فضای بیشتری مصرف می‌شود.']);
+    $f[] = mb_f('upload_block_ext', 'admin', $S, 'مسدودکردن انواع فایل در آپلود', 'پسوندهایی که می‌نویسید (با کاما) هنگام آپلود رد می‌شوند؛ مثلاً exe,zip,psd. برای همه‌ی کاربران حتی مدیران اعمال می‌شود.', ['type' => 'textarea', 'default' => '', 'rows' => 2, 'placeholder' => 'exe,zip,psd']);
+
+    $S = 'ذخیره‌ی نوشته‌ها';
+    $f[] = mb_f('disable_search', 'admin', 'ابزارهای وردپرس', 'غیرفعال‌سازی جستجوی وردپرس', 'جستجوی سایت (?s=) غیرفعال و به صفحه‌ی اصلی هدایت می‌شود؛ فرم جستجو هم حذف می‌شود. کوئری سنگین جستجو دیگر اجرا نمی‌شود. جستجوی پیشخوان دست‌نخورده می‌ماند.', ['badge' => 'caution', 'warn' => 'بازدیدکنندگان نمی‌توانند در سایت جستجو کنند. اگر سایت محتوایی بزرگ دارید روشن نکنید.']);
+    $f[] = mb_f('generator_all', 'admin', 'سربرگ صفحه', 'حذف برچسب Generator همه‌ی افزونه‌ها', 'همه‌ی برچسب‌های meta generator (هسته و تک‌تک افزونه‌ها) از کد صفحه حذف می‌شوند؛ نسخه‌ی افزونه‌ها لو نمی‌رود.', ['badge' => 'caution', 'warn' => 'برای حذف کامل، خروجی صفحه یک‌بار بررسی می‌شود (کمی پردازش اضافه).']);
+    $f[] = mb_f('tinymce_snippet', 'editor', 'بخش‌های اضافه', 'حذف دکمه Code Snippet از ویرایشگر', 'دکمه‌ی Code Snippet (و مشابه‌هایش) از نوار ابزار ویرایشگر کلاسیک حذف می‌شود.');
+
+    $S = 'ضد اسپم';
+    $f[] = mb_f('comment_email_field', 'comments', $S, 'حذف فیلد ایمیل از فرم دیدگاه', 'فیلد ایمیل از فرم دیدگاه برداشته می‌شود؛ ثبت دیدگاه ساده‌تر. برای دیدگاه‌های بدون ایمیل یک نشانی مهمان ثبت می‌شود.', ['badge' => 'caution', 'warn' => 'پاسخ‌های ایمیلی به دیدگاه‌ها برای مهمان‌ها ارسال نمی‌شود.']);
+
+    $S = 'فروشگاه (سمت بازدیدکننده)';
+    $f[] = mb_f('wc_auto_complete', 'woo', 'تسویه‌حساب و پرداخت', 'تکمیل خودکار سفارش‌های پرداخت‌شده', 'سفارش‌هایی که پرداختشان موفق است خودکار به وضعیت «تکمیل‌شده» می‌روند؛ بدون کلیک دستی.', array_merge($r, ['badge' => 'caution', 'warn' => 'برای فروشگاه‌های کالای فیزیکی که نیاز به بررسی/بسته‌بندی دارند مناسب نیست؛ وضعیت پردازش رد می‌شود.']));
+    $f[] = mb_f('wc_quantity_off', 'woo', $S, 'حذف فیلد تعداد محصول', 'فیلد تعداد از صفحه‌ی محصول و سبد خرید حذف می‌شود؛ هر سفارش حداکثر یک عدد از هر محصول (مناسب محصولات دانلودی/تکی).', array_merge($r, ['badge' => 'caution', 'warn' => 'خرید چندعددی از یک محصول ممکن نیست؛ عملاً هر محصول «تکی» فروخته می‌شود.']));
+    $f[] = mb_f('wc_already_bought', 'woo', $S, 'حذف دکمه‌ی خرید برای خریداران قبلی', 'اگر کاربر واردشده قبلاً این محصول را خریده باشد، دکمه‌ی خرید حذف و پیام سبزرنگ «قبلاً خریده‌اید» نمایش داده می‌شود؛ مناسب محصولات دانلودی.', $r);
 
     return $f;
 }
 
 /** ادغام منوها و تغییرات ساختاری بعد از ساخت فهرست امکان‌ها */
 function mb_patch_features2(&$f) {
-    $widgets = ['wc_status_widget', 'wc_setup_widget', 'elementor_widget', 'yoast_widget', 'wpdesk_widgets', 'dashboard_widgets'];
+    $widgets = ['dashboard_widgets'];
     foreach ($f as &$x) {
         if (in_array($x['cat'], ['visitor', 'updates'], true)) $x['cat'] = 'admin';
         if (in_array($x['id'], $widgets, true)) { $x['cat'] = 'admin'; $x['section'] = 'ویجت‌های صفحه‌ی اصلی پیشخوان'; }
+        // ادغام بخش ویرایشگر بلوک با بلوک‌های گوتنبرگ
+        if ($x['cat'] === 'editor' && $x['section'] === 'ویرایشگر بلوک (گوتنبرگ)') $x['section'] = 'بلوک‌های گوتنبرگ';
         switch ($x['id']) {
             case 'admin_notices':
                 $x['section'] = 'اعلان‌ها'; $x['wide'] = true; $x['last'] = true; break;
@@ -145,5 +177,24 @@ function mb_patch_features2(&$f) {
         }
         // امکان‌هایی که چند فیلد دارند، تک‌ستونه‌اند
         if (!empty($x['fields']) && count($x['fields']) >= 2) $x['wide'] = true;
+    }
+    // گذر ترجمه برای رشته‌هایی که در این مرحله بازنویسی شده‌اند
+    foreach ($f as &$x) {
+        $x['title'] = __($x['title'], 'disable-bloat-manager');
+        $x['tip'] = __($x['tip'], 'disable-bloat-manager');
+        if (isset($x['warn'])) $x['warn'] = __($x['warn'], 'disable-bloat-manager');
+        if (isset($x['section'])) $x['section'] = __($x['section'], 'disable-bloat-manager');
+        if (isset($x['gain'])) $x['gain'] = __($x['gain'], 'disable-bloat-manager');
+        if (!empty($x['options']) && is_array($x['options'])) {
+            foreach ($x['options'] as $k => $v) if (is_string($v)) $x['options'][$k] = __($v, 'disable-bloat-manager');
+        }
+        if (!empty($x['fields'])) foreach ($x['fields'] as &$fl) {
+            if (isset($fl['label'])) $fl['label'] = __($fl['label'], 'disable-bloat-manager');
+            if (isset($fl['unit']) && $fl['unit'] !== '') $fl['unit'] = __($fl['unit'], 'disable-bloat-manager');
+            if (!empty($fl['options']) && is_array($fl['options'])) {
+                foreach ($fl['options'] as $k => $v) if (is_string($v)) $fl['options'][$k] = __($v, 'disable-bloat-manager');
+            }
+        }
+        unset($fl);
     }
 }

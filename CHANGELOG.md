@@ -1,5 +1,10 @@
 # تغییرات / Changelog
 
+## 2.5.0
+- ترجمه کامل انگلیسی رابط کاربری با فایل های استاندارد وردپرس (`languages/en_US.po` و `en_US.mo`)؛ زبان از طریق زبان سایت وردپرس select می شود.
+- بازنویسی Polyfill/i18n در کد افزونه و بهبود نمایش رشته ها در پیشخوان.
+- English UI translation with standard WordPress PO/MO files; language follows the WordPress site locale.
+
 ## 2.4.0
 - منوی «امکانات ویژه»؛ ادغام «سمت بازدیدکننده» و «به‌روزرسانی‌ها» در «پیشخوان»؛ ۳۵ امکان تازه؛ گزارش تأثیر و ویجت داشبورد؛ زیرگزینه‌های همیشه‌نمایان (غیرفعال تا روشن‌شدن امکان اصلی)؛ انتخاب تصویر از رسانه‌ها؛ انیمیشن نرم؛ منوی امکان‌های خاموش‌شده خودکار پنهان می‌شود.
 - "Special features" menu, merged Dashboard menu, ~35 new options, impact report and dashboard widget, always-visible sub-options, media picker, smooth transitions.

@@ -11,7 +11,7 @@ function mb_apply_features() {
         add_action('init', function () {
             remove_action('wp_head', 'print_emoji_detection_script', 7);
             remove_action('wp_print_styles', 'print_emoji_styles');
-            remove_action('admin_print_scripts', 'print_emoji_detection_script');
+            remove_action('admin_print_scripts', 'print_emoji_detection_script', 7);
             remove_action('admin_print_styles', 'print_emoji_styles');
             remove_action('wp_enqueue_scripts', 'wp_enqueue_emoji_styles');
             remove_action('embed_head', 'print_emoji_detection_script');
@@ -120,8 +120,10 @@ function mb_apply_features() {
     if ($on('xml_sitemap')) add_filter('wp_sitemaps_enabled', '__return_false');
 
     if ($on('remove_ver')) {
-        add_filter('style_loader_src',  function ($src) { return $src ? remove_query_arg('ver', $src) : $src; }, 9999);
-        add_filter('script_loader_src', function ($src) { return $src ? remove_query_arg('ver', $src) : $src; }, 9999);
+        // فقط سمت بازدیدکننده؛ cache-busting فایل‌های پیشخوان دست‌نخورده می‌ماند
+        $strip = function ($src) { return (!is_admin() && $src) ? remove_query_arg('ver', $src) : $src; };
+        add_filter('style_loader_src', $strip, 9999);
+        add_filter('script_loader_src', $strip, 9999);
     }
     if ($on('capital_p')) {
         $map = ['the_content' => ['the_content'], 'the_title' => ['the_title'], 'page_title' => ['wp_title', 'document_title'], 'comment_text' => ['comment_text'], 'widgets' => ['widget_text_content', 'widget_block_content']];

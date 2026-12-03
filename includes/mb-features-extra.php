@@ -1,38 +1,102 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
-/* ───────────── آمار تأثیر (شمارنده‌های سبک) ───────────── */
+/* ───────────── آمار تأثیر (شمارنده‌ی اتمیک روی جدول اختصاصی) ───────────── */
+function mb_stats_table() { global $wpdb; return $wpdb->prefix . 'mb_stats'; }
+
+function mb_stats_install() {
+    global $wpdb;
+    $t = mb_stats_table();
+    $charset = $wpdb->get_charset_collate();
+    require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+    dbDelta("CREATE TABLE $t (
+        d DATE NOT NULL,
+        k VARCHAR(16) NOT NULL,
+        n BIGINT UNSIGNED NOT NULL DEFAULT 0,
+        PRIMARY KEY  (d,k)
+    ) $charset;");
+}
+
+/** انتقال یک‌باره‌ی داده‌ی آپشن قدیمی به جدول */
+function mb_stats_migrate_option() {
+    $s = get_option('mb_stats', []);
+    if (!is_array($s) || empty($s['d'])) { delete_option('mb_stats'); return; }
+    global $wpdb;
+    $t = mb_stats_table();
+    foreach ($s['d'] as $day => $row) {
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $day) || !is_array($row)) continue;
+        foreach ($row as $k => $n) {
+            $wpdb->query($wpdb->prepare(
+                "INSERT INTO $t (d,k,n) VALUES (%s,%s,%d) ON DUPLICATE KEY UPDATE n = n + VALUES(n)",
+                $day, mb_cut((string) $k, 0, 16), (int) $n
+            ));
+        }
+    }
+    delete_option('mb_stats');
+}
+
 function mb_stat_inc($k, $n = 1) {
     static $hooked = false;
-    if (!$hooked) { $hooked = true; add_action('shutdown', 'mb_stats_flush'); }
+    if (!$hooked) { $hooked = true; add_action('shutdown', 'mb_stats_flush', 99); }
     $GLOBALS['mb_stat_buf'][$k] = (isset($GLOBALS['mb_stat_buf'][$k]) ? $GLOBALS['mb_stat_buf'][$k] : 0) + $n;
     return null;
 }
+
 function mb_stats_flush() {
     if (empty($GLOBALS['mb_stat_buf'])) return;
-    $s = get_option('mb_stats', []);
-    if (!is_array($s)) $s = [];
-    $d = gmdate('Y-m-d');
-    foreach ($GLOBALS['mb_stat_buf'] as $k => $n) {
-        $s['d'][$d][$k] = (isset($s['d'][$d][$k]) ? (int) $s['d'][$d][$k] : 0) + (int) $n;
-    }
-    if (!empty($s['d'])) { ksort($s['d']); $s['d'] = array_slice($s['d'], -30, null, true); }
+    global $wpdb;
+    $buf = $GLOBALS['mb_stat_buf'];
     $GLOBALS['mb_stat_buf'] = [];
-    update_option('mb_stats', $s, false);
+    $t = mb_stats_table();
+    // اگر جدول هنوز ساخته نشده (آپدیت بدون بازدید پیشخوان)، یک‌بار بساز
+    if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t)) !== $t) mb_stats_install();
+    $d = gmdate('Y-m-d');
+    $ph = [];
+    $vals = [];
+    foreach ($buf as $k => $n) {
+        if ((int) $n < 1) continue;
+        $ph[] = '(%s,%s,%d)';
+        array_push($vals, $d, mb_cut((string) $k, 0, 16), (int) $n);
+    }
+    if (!$ph) return;
+    // یک کوئری اتمیک؛ بدون خواندن قبلی و بدون شرایط رقابتی
+    $wpdb->query($wpdb->prepare(
+        "INSERT INTO $t (d,k,n) VALUES " . implode(',', $ph) . " ON DUPLICATE KEY UPDATE n = n + VALUES(n)",
+        $vals
+    ));
 }
+
 /** مجموع ۳۰ روز اخیر و مجموع هر روز در ۱۴ روز اخیر */
 function mb_stats_summary() {
-    $s = get_option('mb_stats', []);
-    $d = is_array($s) && !empty($s['d']) ? $s['d'] : [];
+    global $wpdb;
+    $t = mb_stats_table();
     $tot = ['http' => 0, 'fw' => 0, 'login' => 0, 'spam' => 0, 'assets' => 0];
-    foreach ($d as $day) foreach ($tot as $k => $_) $tot[$k] += isset($day[$k]) ? (int) $day[$k] : 0;
     $days = [];
-    for ($i = 13; $i >= 0; $i--) {
-        $key = gmdate('Y-m-d', time() - $i * DAY_IN_SECONDS);
-        $days[] = ['d' => $key, 'n' => isset($d[$key]) ? array_sum(array_map('intval', $d[$key])) : 0];
+    for ($i = 13; $i >= 0; $i--) $days[gmdate('Y-m-d', time() - $i * DAY_IN_SECONDS)] = 0;
+    if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t)) === $t) {
+        $from30 = gmdate('Y-m-d', time() - 29 * DAY_IN_SECONDS);
+        $rows = $wpdb->get_results($wpdb->prepare("SELECT k, SUM(n) s FROM $t WHERE d >= %s GROUP BY k", $from30));
+        if ($rows) foreach ($rows as $r) { if (isset($tot[$r->k])) $tot[$r->k] = (int) $r->s; }
+        $from14 = gmdate('Y-m-d', time() - 13 * DAY_IN_SECONDS);
+        $rows = $wpdb->get_results($wpdb->prepare("SELECT d, SUM(n) s FROM $t WHERE d >= %s GROUP BY d", $from14));
+        if ($rows) foreach ($rows as $r) { if (isset($days[$r->d])) $days[$r->d] = (int) $r->s; }
     }
-    return ['totals' => $tot, 'days' => $days];
+    $out = [];
+    foreach ($days as $k => $v) $out[] = ['d' => $k, 'n' => $v];
+    return ['totals' => $tot, 'days' => $out];
 }
+
+/** نگه‌داشتن فقط ۳۰ روز؛ کران روزانه‌ی مستقل (وابسته به پاک‌سازی اسپم نیست) */
+add_action('mb_stats_gc', function () {
+    global $wpdb;
+    $t = mb_stats_table();
+    if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t)) === $t) {
+        $wpdb->query($wpdb->prepare("DELETE FROM $t WHERE d < %s", gmdate('Y-m-d', time() - 30 * DAY_IN_SECONDS)));
+    }
+});
+add_action('init', function () {
+    if ((is_admin() || wp_doing_cron()) && !wp_next_scheduled('mb_stats_gc')) wp_schedule_event(time() + 600, 'daily', 'mb_stats_gc');
+});
 
 /* ───────────── رنگ‌ها (برای پالت پنل مدیریت) ───────────── */
 function mb_hex_rgb($hex) {
@@ -88,7 +152,7 @@ function mb_apply_extra($o, $on) {
     /* ── تصاویر و بارگذاری ── */
     if ($on('lazy_load_off')) { add_filter('wp_lazy_loading_enabled', '__return_false', 99); add_filter('wp_img_tag_add_loading_attr', '__return_false', 99); }
     if ($on('speculative_off')) add_filter('wp_speculation_rules_configuration', '__return_null');
-    if ($on('srcset_off')) { add_filter('wp_calculate_image_srcset', '__return_false', 99); add_filter('max_srcset_image_width', function () { return 1; }, 99); }
+    if ($on('srcset_off')) { add_filter('wp_calculate_image_srcset', '__return_empty_array', 99); add_filter('max_srcset_image_width', function () { return 1; }, 99); }
     if ($on('wp_cron_off') && !defined('DISABLE_WP_CRON')) define('DISABLE_WP_CRON', true);
     if ($on('login_bg') && $o['login_bg_url'] !== '') {
         $bg = esc_url($o['login_bg_url']);
@@ -122,17 +186,22 @@ function mb_apply_extra($o, $on) {
         add_filter('preprocess_comment', function ($d) { $d['comment_author_url'] = ''; return $d; }, 1);
     }
     if ($on('comment_honeypot')) {
+        // مدت حضور در صفحه در مرورگر شمرده می‌شود؛ مستقل از ساعت کاربر و سازگار با کش
         $field = function () {
-            echo '<p class="mb-hp" style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true"><label>لطفاً این کادر را خالی بگذارید <input type="text" name="mb_hp" value="" tabindex="-1" autocomplete="off"></label></p><input type="hidden" name="mb_t" value=""><script>(function(){var f=document.querySelector("input[name=mb_t]");if(f)f.value=Date.now()})();</script>';
+            echo '<p class="mb-hp" style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true"><label>لطفاً این کادر را خالی بگذارید <input type="text" name="mb_hp" value="" tabindex="-1" autocomplete="off"></label></p>'
+               . '<input type="hidden" name="mb_t" value="0">'
+               . '<script>(function(){var s=Date.now(),f=document.querySelector(\'input[name="mb_t"]\');if(!f)return;var u=function(){f.value=Date.now()-s};document.addEventListener("submit",u,true);setInterval(u,1000)})();</script>';
         };
         add_action('comment_form_after_fields', $field);
         add_action('comment_form_logged_in_after', $field);
         add_filter('preprocess_comment', function ($d) {
             if (current_user_can('moderate_comments')) return $d;
-            $t = isset($_POST['mb_t']) ? (int) $_POST['mb_t'] : 0;
-            if (!empty($_POST['mb_hp']) || ($t > 0 && (microtime(true) * 1000 - $t) < 3000)) {
+            $elapsed = isset($_POST['mb_t']) ? (int) $_POST['mb_t'] : 0;
+            $bot = !empty($_POST['mb_hp']) || ($elapsed > 0 && $elapsed < 3000);
+            if ($bot) {
                 mb_stat_inc('spam');
-                wp_die('دیدگاه شما رد شد.', 'خطا', ['response' => 403, 'back_link' => true]);
+                // به‌جای خطای ۴۰۳، دیدگاه مشکوک به پوشه‌ی اسپم می‌رود و قابل بازبینی است
+                add_filter('pre_comment_approved', function () { return 'spam'; }, 99);
             }
             return $d;
         }, 2);
@@ -140,12 +209,27 @@ function mb_apply_extra($o, $on) {
     if ($on('comment_persian_name')) {
         add_filter('preprocess_comment', function ($d) {
             if (is_user_logged_in() || $d['comment_type'] === 'pingback' || $d['comment_type'] === 'trackback') return $d;
-            if (!preg_match('/^[\x{0600}-\x{06FF}\x{200c}\x{FB50}-\x{FDFF}\x{FE70}-\x{FEFF}\s]+$/u', (string) $d['comment_author'])) {
+            $name = trim((string) $d['comment_author']);
+            $fa = (int) preg_match_all('/[\x{0600}-\x{06FF}\x{FB50}-\x{FDFF}\x{FE70}-\x{FEFF}]/u', $name);
+            $lat = (int) preg_match_all('/[A-Za-z]/u', $name);
+            $len = max(1, mb_len(preg_replace('/\s+/u', '', $name)));
+            // حداقل یک حرف فارسی و حداکثر ۳۰٪ لاتین؛ نام‌هایی مثل «علی M» رد نمی‌شوند
+            if ($fa < 1 || ($lat / $len) > 0.3) {
                 mb_stat_inc('spam');
                 wp_die('لطفاً نام خود را با حروف فارسی بنویسید.', 'خطا', ['response' => 400, 'back_link' => true]);
             }
             return $d;
         }, 3);
+    }
+    if ($on('comment_email_field')) {
+        add_filter('comment_form_default_fields', function ($f) { unset($f['email']); return $f; });
+        add_filter('preprocess_comment', function ($d) {
+            if (trim((string) $d['comment_author_email']) === '') {
+                $host = (string) wp_parse_url(home_url(), PHP_URL_HOST);
+                $d['comment_author_email'] = 'guest@' . ($host !== '' ? $host : 'example.com');
+            }
+            return $d;
+        }, 1);
     }
 
     /* ── ویرایشگر: بلوک‌ها ── */
@@ -182,8 +266,10 @@ function mb_apply_extra($o, $on) {
 
     /* ── منوی مربوط به امکان‌های خاموش‌شده خودکار پنهان می‌شود ── */
     $hide = [];
-    if ($on('elementor_ai')) $hide[] = [['elementor', 'edit.php?post_type=elementor_library'], '#(^|[^a-z])ai([^a-z]|$)#i'];
-    if ($on('elementor_mcp')) $hide[] = [['elementor', 'edit.php?post_type=elementor_library'], '#mcp|agent#i'];
+    if ($on('elementor_ai')) {
+        $hide[] = [['elementor', 'edit.php?post_type=elementor_library'], '#(^|[^a-z])ai([^a-z]|$)#i'];
+        $hide[] = [['elementor', 'edit.php?post_type=elementor_library'], '#mcp|agent#i'];
+    }
     if ($on('jetpack_blaze')) $hide[] = [['jetpack'], '#blaze#i'];
     if ($hide) {
         add_action('admin_menu', function () use ($hide) {
@@ -229,7 +315,7 @@ function mb_apply_extra($o, $on) {
         $link = function ($actions, $post) use ($dt) {
             if (in_array($post->post_type, $dt, true) && current_user_can('edit_post', $post->ID)) {
                 $url = wp_nonce_url(admin_url('admin.php?action=mb_dup_post&post=' . (int) $post->ID), 'mb_dup_' . (int) $post->ID);
-                $actions['mb_dup'] = '<a href="' . esc_url($url) . '">تکثیر</a>';
+                $actions['mb_dup'] = '<a class="mb-injected" href="' . esc_url($url) . '">تکثیر</a>';
             }
             return $actions;
         };
@@ -246,7 +332,11 @@ function mb_apply_extra($o, $on) {
                 'ping_status' => $p->ping_status, 'post_author' => get_current_user_id(),
             ]), true);
             if (is_wp_error($new)) wp_die(esc_html($new->get_error_message()));
-            foreach (get_object_taxonomies($p->post_type) as $tax) wp_set_object_terms($new, wp_get_object_terms($id, $tax, ['fields' => 'ids']), $tax);
+            foreach (get_object_taxonomies($p->post_type) as $tax) {
+                // برای تاکسونومی غیرسلسله‌مراتبی (مثل برچسب‌ها) باید نام ترم‌ها منتقل شود، نه شناسه‌ها
+                $fields = is_taxonomy_hierarchical($tax) ? 'ids' : 'names';
+                wp_set_object_terms($new, wp_get_object_terms($id, $tax, ['fields' => $fields]), $tax);
+            }
             foreach (get_post_meta($id) as $k => $vals) {
                 if (in_array($k, ['_edit_lock', '_edit_last', '_wp_old_slug', '_wp_old_date', '_elementor_css', '_elementor_element_cache'], true)) continue;
                 foreach ($vals as $v) add_post_meta($new, $k, wp_slash(maybe_unserialize($v)));
@@ -286,7 +376,7 @@ function mb_apply_extra($o, $on) {
             $mid = isset($_REQUEST['menu']) ? absint($_REQUEST['menu']) : (int) get_user_option('nav_menu_recently_edited');
             if (!$mid) return;
             $url = wp_nonce_url(admin_url('admin-post.php?action=mb_dup_menu&menu=' . $mid), 'mb_dup_menu_' . $mid);
-            echo '<script>jQuery(function($){var b=$(".publishing-action").first();if(b.length)b.prepend(\'<a class="button mb-dup-menu" style="margin-left:6px" href="' . esc_url($url) . '">تکثیر منو</a>\');});</script>';
+            echo '<script>jQuery(function($){var b=$(".publishing-action").first();if(b.length)b.prepend(\'<a class="button mb-dup-menu mb-injected" style="margin-left:6px" href="' . esc_url($url) . '">تکثیر منو</a>\');});</script>';
         });
     }
 
@@ -351,7 +441,7 @@ function mb_apply_extra($o, $on) {
         $link = function ($actions, $post) use ($et) {
             if (in_array($post->post_type, $et, true) && current_user_can('export') && current_user_can('edit_post', $post->ID)) {
                 $url = wp_nonce_url(admin_url('admin.php?action=mb_export_post&post=' . (int) $post->ID), 'mb_exp_' . (int) $post->ID);
-                $actions['mb_export'] = '<a href="' . esc_url($url) . '">برون‌بری XML</a>';
+                $actions['mb_export'] = '<a class="mb-injected" href="' . esc_url($url) . '">برون‌بری XML</a>';
             }
             return $actions;
         };
@@ -417,14 +507,20 @@ function mb_apply_extra($o, $on) {
     }
 
     if ($on('elementor_clickable')) {
-        $ctl = function ($el) {
+        // قلاب عمومی: برای section/column/container و هر نسخه‌ای از المنتور که سکشن پیشرفته دارد
+        $ctl = function ($el, $section_id = '') {
+            if (!is_object($el) || !method_exists($el, 'get_name')) return;
+            if (!in_array($el->get_name(), ['section', 'column', 'container'], true)) return;
+            if (!in_array($section_id, ['section_advanced', '_section_style'], true)) return;
+            if ($el->get_controls('mb_click_link')) return; // یک‌بار کافی است
             $el->start_controls_section('mb_click_section', ['label' => 'لینک کامل (مدیریت کارایی)', 'tab' => \Elementor\Controls_Manager::TAB_ADVANCED]);
             $el->add_control('mb_click_link', ['label' => 'لینک', 'type' => \Elementor\Controls_Manager::URL, 'dynamic' => ['active' => true], 'placeholder' => 'https://']);
             $el->end_controls_section();
         };
+        add_action('elementor/element/after_section_end', $ctl, 10, 2);
         foreach (['section', 'column', 'container'] as $type) {
-            add_action("elementor/element/$type/section_advanced/after_section_end", $ctl, 10, 1);
-            add_action("elementor/frontend/$type/before_render", function ($el) {
+            add_action("elementor/element/$type/section_advanced/after_section_end", function ($el) use ($ctl) { $ctl($el, 'section_advanced'); }, 10, 1);
+            add_action("elementor/element/$type/before_render", function ($el) {
                 $l = $el->get_settings_for_display('mb_click_link');
                 if (empty($l['url'])) return;
                 $el->add_render_attribute('_wrapper', 'class', 'mb-clickable');
@@ -467,16 +563,29 @@ function mb_apply_extra($o, $on) {
     }
 
     if ($on('admin_palette')) {
-        add_action('admin_init', function () use ($o) {
-            $v = substr(md5($o['palette_c1'] . $o['palette_c2'] . $o['palette_c3'] . $o['palette_c4']), 0, 8);
-            wp_admin_css_color('mb_custom', 'پالت من', admin_url('admin-ajax.php?action=mb_colors_css&v=' . $v), [$o['palette_c1'], $o['palette_c2'], $o['palette_c3'], $o['palette_c4']], ['base' => '#fff', 'focus' => '#fff', 'current' => '#fff']);
+        $pals = isset($o['palettes_list']) && is_array($o['palettes_list']) ? $o['palettes_list'] : [];
+        if (!$pals) $pals = [['name' => 'پالت من', 'c1' => '#17212B', 'c2' => '#124A53', 'c3' => '#AB0104', 'c4' => '#FFB926']];
+        add_action('admin_init', function () use ($pals) {
+            foreach ($pals as $i => $p) {
+                $v = substr(md5($p['c1'] . $p['c2'] . $p['c3'] . $p['c4']), 0, 8);
+                wp_admin_css_color('mb_pal_' . $i, $p['name'], admin_url('admin-ajax.php?action=mb_colors_css&i=' . $i . '&v=' . $v), [$p['c1'], $p['c2'], $p['c3'], $p['c4']], ['base' => '#fff', 'focus' => '#fff', 'current' => '#fff']);
+            }
         });
-        add_action('wp_ajax_mb_colors_css', function () use ($o) {
+        add_action('wp_ajax_mb_colors_css', function () use ($pals) {
+            $i = isset($_GET['i']) ? (int) $_GET['i'] : 0;
+            $p = isset($pals[$i]) ? $pals[$i] : $pals[0];
             nocache_headers();
             header('Content-Type: text/css; charset=utf-8');
             header('Cache-Control: private, max-age=86400');
-            echo mb_palette_css($o);
+            echo mb_palette_css(['palette_c1' => $p['c1'], 'palette_c2' => $p['c2'], 'palette_c3' => $p['c3'], 'palette_c4' => $p['c4']]);
             exit;
+        });
+    }
+
+    // نشان‌گذاری بصری افزونه‌های ما: هر دکمه/لینکی که خودمان اضافه کرده‌ایم زمینه‌ی متمایز دارد
+    if ($on('dup_posts') || $on('dup_menus') || $on('post_export') || $on('elementor_tinymce')) {
+        add_action('admin_head', function () {
+            echo '<style>.mb-injected{background:#FFF3D6!important;border-radius:5px;padding:1px 6px!important;box-shadow:inset 0 0 0 1px #FFB92666}.mb-injected:hover{background:#FFE9B8!important}</style>';
         });
     }
 
@@ -506,6 +615,128 @@ function mb_apply_extra($o, $on) {
         }, 10, 3);
         add_action('admin_head-plugins.php', function () { echo '<style>.plugins .column-mb_logo{width:56px;padding-right:8px}</style>'; });
     }
+
+    /* ── قابلیت‌های تازه ۲٫۵ ── */
+    if ($on('rankmath_currency')) {
+        $cur = strtoupper(preg_replace('/[^A-Za-z]/', '', (string) $o['rankmath_currency_code']));
+        if ($cur === '') $cur = 'IRR';
+        add_filter('rank_math/snippet/rich_snippet_product_entity', function ($entity) use ($cur) {
+            if (isset($entity['offers'])) {
+                if (isset($entity['offers'][0])) {
+                    foreach ($entity['offers'] as $i => $of) $entity['offers'][$i]['priceCurrency'] = $cur;
+                } else {
+                    $entity['offers']['priceCurrency'] = $cur;
+                }
+            }
+            return $entity;
+        }, 99);
+    }
+
+    if ($on('elementor_loader')) {
+        add_action('elementor/editor/before_enqueue_scripts', function () {
+            echo '<style>body.elementor-panel-loading #elementor-panel-state-loading{display:none!important}</style>';
+        });
+    }
+
+    if ($on('image_sizes_off')) add_filter('intermediate_image_sizes_advanced', function () { return []; }, 999);
+    if ($on('big_image_off')) add_filter('big_image_size_threshold', '__return_false');
+
+    if ($on('wc_auto_complete')) {
+        add_filter('woocommerce_payment_complete_order_status', function ($status, $order_id, $order) {
+            return 'completed';
+        }, 99, 3);
+    }
+    if ($on('wc_quantity_off')) {
+        // فیلد تعداد حذف می‌شود؛ هر سفارش حداکثر یک عدد از هر محصول (sold individually)
+        add_filter('woocommerce_is_sold_individually', '__return_true', 99);
+        add_filter('woocommerce_quantity_input_args', function ($args) { $args['input_value'] = 1; $args['min_value'] = 1; $args['max_value'] = 1; return $args; }, 99);
+    }
+    if ($on('wc_already_bought')) {
+        add_action('woocommerce_single_product_summary', function () {
+            global $product;
+            if (!$product || !is_user_logged_in()) return;
+            if (!function_exists('wc_customer_bought_product')) return;
+            $u = wp_get_current_user();
+            if (wc_customer_bought_product($u->user_email, $u->ID, $product->get_id())) {
+                echo '<div class="mb-bought" style="background:#E2EFF1;border:1px solid #124A5333;color:#124A53;border-radius:10px;padding:12px 16px;margin:0 0 16px;font-weight:600">شما این محصول را قبلاً خریده‌اید؛ نیازی به خرید دوباره نیست.</div>';
+            }
+        }, 25);
+        add_filter('woocommerce_is_purchasable', function ($purchasable, $product) {
+            if (!$purchasable || !is_user_logged_in() || !function_exists('wc_customer_bought_product')) return $purchasable;
+            $u = wp_get_current_user();
+            return wc_customer_bought_product($u->user_email, $u->ID, $product->get_id()) ? false : $purchasable;
+        }, 99, 2);
+    }
+
+    if (trim((string) $o['upload_block_ext']) !== '') {
+        $exts = array_filter(array_map('trim', explode(',', strtolower((string) $o['upload_block_ext']))));
+        $exts = array_map(function ($e) { return ltrim($e, '.'); }, $exts);
+        add_filter('wp_handle_upload_prefilter', function ($file) use ($exts) {
+            $ext = strtolower(pathinfo(isset($file['name']) ? $file['name'] : '', PATHINFO_EXTENSION));
+            if ($ext !== '' && in_array($ext, $exts, true)) {
+                $file['error'] = 'این نوع فایل مجاز نیست (' . $ext . ').';
+            }
+            return $file;
+        });
+    }
+
+    if ($on('tinymce_snippet')) {
+        $strip = function ($buttons) {
+            if (!is_array($buttons)) return $buttons;
+            foreach ($buttons as $i => $b) {
+                if (is_string($b) && preg_match('/code\s*snippet|codesnippet|snippet/i', $b)) unset($buttons[$i]);
+            }
+            return array_values($buttons);
+        };
+        foreach (['mce_buttons', 'mce_buttons_2', 'mce_buttons_3', 'mce_buttons_4'] as $h) add_filter($h, $strip, 999);
+    }
+
+    if ($on('disable_search')) {
+        add_action('parse_query', function ($q) {
+            if (is_admin() || !$q->is_main_query() || !$q->is_search()) return;
+            wp_safe_redirect(home_url('/'), 302);
+            exit;
+        }, 1);
+        add_filter('get_search_form', function () { return ''; }, 99);
+    }
+
+    if ($on('generator_all')) {
+        // حذف همه‌ی برچسب‌های generator (هسته و همه‌ی افزونه‌ها) با یک regex سبک
+        add_action('template_redirect', function () {
+            if (is_feed() || is_embed()) return;
+            ob_start(function ($html) {
+                if (!is_string($html) || stripos($html, '<html') === false) return $html;
+                return preg_replace('#<meta\b[^>]*\bname=["\']generator["\'][^>]*>#i', '', $html);
+            });
+        }, 2);
+    }
+
+    if ($on('restore_widgets_menu')) {
+        $n = max(1, min(4, (int) $o['restore_widgets_num']));
+        add_action('widgets_init', function () use ($n) {
+            if (!empty($GLOBALS['wp_registered_sidebars'])) return; // قالب خودش ناحیه دارد؛ دست نمی‌زنیم
+            for ($i = 1; $i <= $n; $i++) {
+                register_sidebar([
+                    'id' => 'mb-sidebar-' . $i,
+                    'name' => 'ناحیه‌ی ابزارک ' . $i,
+                    'description' => 'ساخته‌ی مدیریت کارایی. با شورت‌کد [mb_sidebar id="mb-sidebar-' . $i . '"] در هر جای سایت (از جمله المنتور) نمایش دهید.',
+                    'before_widget' => '<div id="%1$s" class="widget %2$s">',
+                    'after_widget' => '</div>',
+                    'before_title' => '<h4 class="widget-title">',
+                    'after_title' => '</h4>',
+                ]);
+            }
+        }, 20);
+        add_shortcode('mb_sidebar', function ($a) {
+            $a = shortcode_atts(['id' => 'mb-sidebar-1'], $a);
+            if (!is_active_sidebar($a['id'])) return '';
+            ob_start();
+            dynamic_sidebar($a['id']);
+            return ob_get_clean();
+        });
+    }
+
+    mb_bench_hook();
 
     if (!isset($o['mb_dash_widget']) || $on('mb_dash_widget')) {
         add_action('wp_dashboard_setup', function () {
@@ -541,3 +772,67 @@ function mb_render_dash_widget() {
     if ($u) echo '<p style="margin:12px 0 0;padding:8px 10px;background:#fff3d6;border-radius:8px">نسخه‌ی <strong>' . esc_html($u['version']) . '</strong> آماده‌ی به‌روزرسانی است. <a href="' . esc_url(mb_update_link()) . '">به‌روزرسانی</a></p>';
     echo '<p style="margin:12px 0 0"><a class="button button-primary" href="' . esc_url(admin_url('options-general.php?page=' . MB_SLUG)) . '">باز کردن تنظیمات</a></p></div>';
 }
+
+/* ───────────── اندازه‌گیری قبل/بعد (نمونه‌گیری سبک، فقط هنگام اندازه‌گیری فعال) ───────────── */
+function mb_bench_state() {
+    $s = get_option('mb_bench', []);
+    return is_array($s) ? $s : [];
+}
+function mb_bench_hook() {
+    $s = mb_bench_state();
+    if (empty($s['phase']) || $s['phase'] === 'off') return;
+    if (is_admin() || wp_doing_ajax() || wp_doing_cron()) return;
+    if (count(isset($s['samples']) ? $s['samples'] : []) >= 12) return;
+    if (time() - (int) (isset($s['started']) ? $s['started'] : 0) > 900) return;
+    $phase = $s['phase'];
+    add_action('shutdown', function () use ($phase) {
+        if (function_exists('is_feed') && (is_feed() || is_embed())) return;
+        global $wpdb;
+        $row = [
+            'ms' => (int) round((microtime(true) - WP_START_TIMESTAMP) * 1000),
+            'q' => (int) $wpdb->num_queries,
+            'mem' => round(memory_get_peak_usage(true) / 1048576, 1),
+        ];
+        $cur = mb_bench_state();
+        if (empty($cur['phase']) || $cur['phase'] !== $phase || count($cur['samples']) >= 12) return;
+        $cur['samples'][] = $row;
+        update_option('mb_bench', $cur, 'yes');
+    }, 0);
+}
+/** میانگین نمونه‌ها برای نمایش در پنل */
+function mb_bench_summary() {
+    $s = mb_bench_state();
+    $out = ['phase' => isset($s['phase']) ? $s['phase'] : 'off', 'before' => null, 'after' => null, 'n' => 0];
+    foreach (['before', 'after'] as $k) {
+        if (!empty($s[$k]) && is_array($s[$k])) {
+            $n = count($s[$k]);
+            $sum = ['ms' => 0, 'q' => 0, 'mem' => 0];
+            foreach ($s[$k] as $r) { $sum['ms'] += (int) $r['ms']; $sum['q'] += (int) $r['q']; $sum['mem'] += (float) $r['mem']; }
+            $out[$k] = ['ms' => (int) round($sum['ms'] / $n), 'q' => (int) round($sum['q'] / $n), 'mem' => round($sum['mem'] / $n, 1), 'n' => $n];
+        }
+    }
+    $out['n'] = count(isset($s['samples']) ? $s['samples'] : []);
+    return $out;
+}
+
+/* ───────────── وودمارت: حذف لینک نویسنده ─────────────
+ * افزونه‌ها قبل از قالب بارگذاری می‌شوند؛ پس اگر قالب تابع را pluggable تعریف کرده باشد،
+ * نسخه‌ی ما (بدون لینک) جایگزین آن می‌شود. بدون دست‌زدن به فایل‌های قالب.
+ */
+$mb_woo_o = mb_get_options();
+if (!empty($mb_woo_o['woodmart_author_link']) && !function_exists('woodmart_post_meta_author')) {
+    function woodmart_post_meta_author($avatar = true, $label = 'short', $author_name = true, $size = 18) {
+        if ('short' === $label) {
+            echo '<span>' . esc_html__('By', 'woodmart') . '</span>';
+        } elseif ('long' === $label) {
+            echo '<span>' . esc_html__('Posted by', 'woodmart') . '</span>';
+        }
+        if ($avatar && $size) {
+            echo get_avatar(get_the_author_meta('ID'), $size, '', 'author-avatar');
+        }
+        if ($author_name) {
+            echo '<span class="author">' . esc_html(get_the_author()) . '</span>';
+        }
+    }
+}
+unset($mb_woo_o);

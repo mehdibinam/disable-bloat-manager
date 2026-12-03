@@ -114,8 +114,11 @@ function mb_apply_secure($o, $on) {
     }
 
     /* ورود */
-    $allow = [];
-    $ip = mb_client_ip('remote_addr');
+    // لیست IP مجاز (فایروال): این آی‌پی‌ها هرگز قفل/محدود نمی‌شوند
+    $allow = mb_lines(isset($o['fw_allow_ips']) ? $o['fw_allow_ips'] : '');
+    $src = isset($o['fw_ip_source']) ? $o['fw_ip_source'] : 'remote_addr';
+    if (!in_array($src, ['remote_addr', 'cloudflare', 'xreal', 'xff'], true)) $src = 'remote_addr';
+    $ip = mb_client_ip($src);
     if ($on('login_limit')) {
         $tries = (int) $o['login_limit_tries']; $win = (int) $o['login_limit_window'] * 60; $lock = (int) $o['login_limit_lock'] * 60;
         $k = 'mb_ll_' . md5($ip); $lk = 'mb_lk_' . md5($ip);
@@ -148,7 +151,7 @@ function mb_login_slug($slug) {
     add_filter('site_url', function ($url, $path) use ($rewrite) { return ($path && strpos($path, 'wp-login.php') === 0) ? $rewrite($url) : $url; }, 10, 2);
     add_filter('network_site_url', function ($url, $path) use ($rewrite) { return ($path && strpos($path, 'wp-login.php') === 0) ? $rewrite($url) : $url; }, 10, 2);
     add_filter('wp_redirect', function ($loc) use ($rewrite) { return strpos($loc, 'wp-login.php') !== false ? $rewrite($loc) : $loc; }, 10, 1);
-    add_action('plugins_loaded', function () use ($slug) {
+    add_action('wp_loaded', function () use ($slug) {
         $uri = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
         $path = trim((string) wp_parse_url($uri, PHP_URL_PATH), '/');
         $home = trim((string) wp_parse_url(home_url(), PHP_URL_PATH), '/');
@@ -160,7 +163,7 @@ function mb_login_slug($slug) {
             require_once ABSPATH . 'wp-login.php';
             exit;
         }
-    }, 9999);
+    }, 0);
     add_action('init', function () {
         if (defined('MB_LOGIN_ROUTE') || is_user_logged_in()) return;
         $script = basename(isset($_SERVER['SCRIPT_FILENAME']) ? $_SERVER['SCRIPT_FILENAME'] : '');
@@ -232,6 +235,14 @@ function mb_firewall($o, $on, $ip, $allow) {
                 if (is_string($v) && $v !== '' && preg_match($bad, rawurldecode($v))) mb_deny(403, 'درخواست مشکوک مسدود شد.');
             };
             $scan($_GET); $scan($_POST);
+            // بدنه‌ی JSON درخواست‌های REST هم بررسی می‌شود (حداکثر ۶۴ کیلوبایت، فقط یک‌بار)
+            if ($is_rest && empty($_POST)) {
+                $body = (string) file_get_contents('php://input', false, null, 0, 65536);
+                if ($body !== '') {
+                    $j = json_decode($body, true);
+                    if (is_array($j)) $scan($j); else $scan($body);
+                }
+            }
         }
     }, 1);
 }
@@ -243,6 +254,8 @@ function mb_net_blocked($url, $o) {
     if ($host === '' || $host === 'localhost' || filter_var($host, FILTER_VALIDATE_IP) && !filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) return false;
     $site = strtolower((string) wp_parse_url(home_url(), PHP_URL_HOST));
     if ($host === $site || mb_host_listed($host, [$site])) return false;
+    // قطع اضطراری: همه‌ی دامنه‌های بیرونی مسدود می‌شوند
+    if (!empty($o['net_emergency'])) return true;
     if (!empty($o['net_mixpanel']) && mb_host_listed($host, ['mixpanel.com', 'mxpnl.com'])) return true;
     if ($o['net_mode'] === 'blacklist') return mb_host_listed($host, mb_lines($o['net_blacklist']));
     if ($o['net_mode'] === 'whitelist') return !mb_host_listed($host, mb_lines($o['net_whitelist']));
@@ -250,7 +263,7 @@ function mb_net_blocked($url, $o) {
 }
 
 function mb_apply_net($o, $on) {
-    $active = $o['net_mode'] !== 'off' || $on('net_mixpanel');
+    $active = $o['net_mode'] !== 'off' || $on('net_mixpanel') || !empty($o['net_emergency']);
     if ($on('net_learn')) mb_learn_hook();
     if ($active) {
         add_filter('pre_http_request', function ($pre, $args, $url) use ($o) {
@@ -285,7 +298,7 @@ function mb_apply_net($o, $on) {
             return $pre;
         }, 1, 3);
     }
-    if ($active && $on('net_block_assets')) {
+    if ($active && ($on('net_block_assets') || !empty($o['net_emergency']))) {
         add_filter('style_loader_src', function ($src) use ($o) { return ($src && mb_net_blocked($src, $o)) ? false : $src; }, 1);
         add_filter('script_loader_src', function ($src) use ($o) { return ($src && mb_net_blocked($src, $o)) ? false : $src; }, 1);
         $start = function () use ($o) {
@@ -301,14 +314,16 @@ function mb_apply_net($o, $on) {
         add_action('admin_init', function () use ($start) { if (!wp_doing_ajax() && !(defined('DOING_CRON') && DOING_CRON)) $start(); }, 0);
         add_action('login_init', $start, 0);
     }
-    if ($active && $on('net_block_runtime')) {
-        $blocked = $o['net_mode'] === 'whitelist' ? ['mode' => 'white', 'list' => mb_lines($o['net_whitelist'])] : ['mode' => 'black', 'list' => array_merge(mb_lines($o['net_blacklist']), $on('net_mixpanel') ? ['mixpanel.com', 'mxpnl.com'] : [])];
+    if ($active && ($on('net_block_runtime') || !empty($o['net_emergency']))) {
+        $blocked = !empty($o['net_emergency'])
+            ? ['mode' => 'all', 'list' => []]
+            : ($o['net_mode'] === 'whitelist' ? ['mode' => 'white', 'list' => mb_lines($o['net_whitelist'])] : ['mode' => 'black', 'list' => array_merge(mb_lines($o['net_blacklist']), $on('net_mixpanel') ? ['mixpanel.com', 'mxpnl.com'] : [])]);
         $js = '<script>(function(c){var site=location.hostname.toLowerCase();function listed(h){h=h.toLowerCase();return c.list.some(function(d){d=d.toLowerCase();return h===d||h.slice(-d.length-1)==="."+d})}'
-            . 'function bad(u){try{var x=new URL(u,location.href);if(!/^https?:$/.test(x.protocol))return false;var h=x.hostname.toLowerCase();if(h===site||h.slice(-site.length-1)==="."+site||h==="localhost")return false;return c.mode==="white"?!listed(h):listed(h)}catch(e){return false}}'
+            . 'function bad(u){try{var x=new URL(u,location.href);if(!/^https?:$/.test(x.protocol))return false;var h=x.hostname.toLowerCase();if(h===site||h.slice(-site.length-1)==="."+site||h==="localhost")return false;if(c.mode==="all")return true;return c.mode==="white"?!listed(h):listed(h)}catch(e){return false}}'
             . 'if(window.fetch){var f=window.fetch;window.fetch=function(i){var u=typeof i==="string"?i:(i&&i.url);return bad(u)?Promise.reject(new TypeError("blocked")):f.apply(this,arguments)}}'
             . 'var o=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(bad(u)){this.send=function(){};return}return o.apply(this,arguments)};'
-            . 'new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;var s=n.src||n.href;if(s&&/^(SCRIPT|LINK|IFRAME|IMG)$/.test(n.tagName)&&bad(s))n.remove()})})}).observe(document.documentElement,{childList:true,subtree:true});'
-            . '})(' . wp_json_encode($blocked) . ');</script>';
+            . 'new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;var s=n.src||n.href;if(s&&/^(SCRIPT|LINK|IFRAME|IMG)$/.test(n.tagName)&&bad(s))n.remove()})})}).observe(document.documentElement,{childList:true,subtree:true})'
+            . '})(' . wp_json_encode($blocked, JSON_HEX_TAG | JSON_HEX_AMP) . ');</script>';
         foreach (['wp_head', 'admin_head', 'login_head'] as $h) add_action($h, function () use ($js) { echo $js; }, 0);
     }
 }
@@ -335,7 +350,8 @@ function mb_learn_collect($html) {
     $seen = [];
     foreach (array_merge($m[1], $m[2], $m[3]) as $h) {
         $h = strtolower(preg_replace('/:\d+$/', '', (string) $h));
-        if ($h === '' || strpos($h, '.') === false || $h === $site || mb_host_listed($h, [$site]) || filter_var($h, FILTER_VALIDATE_IP)) continue;
+        // دامنه‌ی خود سایت (و دامنه‌ی مادرش) هرگز پیشنهاد نمی‌شود
+        if ($h === '' || strpos($h, '.') === false || $h === $site || mb_host_listed($h, [$site]) || mb_host_listed($site, [$h]) || filter_var($h, FILTER_VALIDATE_IP)) continue;
         $seen[$h] = 1;
     }
     if (!$seen) return;
@@ -358,7 +374,7 @@ function mb_learn_flush() {
     if (!is_array($cur)) $cur = [];
     $changed = false;
     foreach (array_keys($GLOBALS['mb_srv_hosts']) as $h) {
-        if ($h === $site || $h === 'localhost' || strpos($h, '.') === false || filter_var($h, FILTER_VALIDATE_IP) || mb_host_listed($h, [$site])) continue;
+        if ($h === $site || $h === 'localhost' || strpos($h, '.') === false || filter_var($h, FILTER_VALIDATE_IP) || mb_host_listed($h, [$site]) || mb_host_listed($site, [$h])) continue;
         $cur[$h] = (isset($cur[$h]) ? (int) $cur[$h] : 0) + 1;
         $changed = true;
     }
@@ -396,7 +412,10 @@ add_action('wp_ajax_mb_learned', function () {
 
 /* ───────────── مخفی‌سازی منوها ───────────── */
 function mb_clean_title($t) {
-    $t = preg_replace('#<span\b[^>]*class="[^"]*(?:update-plugins|awaiting-mod|plugin-count|pending-count|count-\d+|ab-icon|dashicons)[^"]*"[^>]*>.*?</span>#is', '', (string) $t);
+    $t = (string) $t;
+    // حباب‌های شمارنده (تودرتو) از داخل به بیرون حذف می‌شوند تا متن اضافه باقی نماند
+    $pat = '#<span\b[^>]*class="[^"]*(?:update-plugins|awaiting-mod|plugin-count|pending-count|count-\d+|ab-icon|dashicons|screen-reader-text)[^"]*"[^>]*>(?:(?!<span\b).)*?</span>#is';
+    while (preg_match($pat, $t)) $t = preg_replace($pat, '', $t);
     $t = html_entity_decode(wp_strip_all_tags($t), ENT_QUOTES, 'UTF-8');
     return trim(preg_replace('/\s+/u', ' ', $t));
 }
@@ -418,6 +437,7 @@ function mb_bar_label($id, $title) {
 function mb_apply_menus($o) {
     $hidden = array_filter((array) $o['menus_hide']);
     $bar = array_filter((array) $o['menus_bar']);
+    $order = isset($o['menus_order']) && is_array($o['menus_order']) ? $o['menus_order'] : ['seq' => [], 'move' => []];
     $on_page = is_admin() && isset($_GET['page']) && $_GET['page'] === MB_SLUG;
 
     if ($on_page) {
@@ -440,22 +460,68 @@ function mb_apply_menus($o) {
                 $count[$title] = isset($count[$title]) ? $count[$title] + 1 : 1;
             }
             foreach ($out as &$row) {
-                if ($count[$row['title']] > 1) $row['title'] .= ' · ' . mb_substr($row['slug'], 0, 28);
+                if ($count[$row['title']] > 1) $row['title'] .= ' · ' . mb_cut($row['slug'], 0, 28);
                 unset($row['slug']);
             }
             $GLOBALS['mb_menu_snapshot'] = $out;
         }, 99998);
 
-        // موارد نوار بالا را در دو مرحله جمع می‌کنیم تا موارد دیرهنگام و موارد مخفی‌شده هم در فهرست بمانند
+        // موارد نوار بالا: فقط منوهای سطح اول (زیرمنوها لازم نیست)
         $GLOBALS['mb_bar_nodes'] = [];
         $gather = function ($b) {
             foreach ((array) $b->get_nodes() as $n) {
-                if (!isset($GLOBALS['mb_bar_nodes'][$n->id])) $GLOBALS['mb_bar_nodes'][$n->id] = ['p' => (string) ($n->parent ? $n->parent : ''), 't' => $n->title];
+                $parent = (string) ($n->parent ? $n->parent : '');
+                if ($parent !== '' && $parent !== 'root' && $parent !== 'top-secondary') continue;
+                if (in_array($n->id, ['root', 'top-secondary'], true)) continue;
+                if (!isset($GLOBALS['mb_bar_nodes'][$n->id])) $GLOBALS['mb_bar_nodes'][$n->id] = ['p' => '', 't' => $n->title];
             }
         };
         add_action('admin_bar_menu', $gather, 99998);
         add_action('wp_before_admin_bar_render', function () use ($gather) { global $wp_admin_bar; if ($wp_admin_bar) $gather($wp_admin_bar); }, 1);
     }
+
+    // جابه‌جایی/زیرمجموعه‌کردن منوها (درگ‌دراپ)
+    if (!empty($order['seq']) || !empty($order['move'])) {
+        add_action('admin_menu', function () use ($order) {
+            global $menu, $submenu;
+            // جابه‌جایی زیرمنوها بین منوها یا ارتقا به منوی اصلی
+            foreach ((array) (isset($order['move']) ? $order['move'] : []) as $key => $target) {
+                if (strpos($key, 's:') !== 0) continue;
+                $parts = explode('|', substr($key, 2), 2);
+                if (count($parts) !== 2) continue;
+                list($parent, $slug) = $parts;
+                if ($slug === MB_SLUG || $parent === 'options-general.php' && $slug === MB_SLUG) continue;
+                $item = null;
+                foreach ((array) (isset($submenu[$parent]) ? $submenu[$parent] : []) as $i => $s) {
+                    if (isset($s[2]) && $s[2] === $slug) { $item = $s; unset($submenu[$parent][$i]); break; }
+                }
+                if (!$item) continue;
+                if ($target === 'root') {
+                    $menu[] = [$item[0], isset($item[1]) ? $item[1] : 'read', $slug, '', 'menu-top mb-moved'];
+                } elseif (strpos($target, 'm:') === 0) {
+                    $tp = substr($target, 2);
+                    if ($tp !== $parent) $submenu[$tp][] = $item;
+                    else $submenu[$parent][] = $item;
+                }
+            }
+            // ترتیب منوهای اصلی
+            $seq = (array) (isset($order['seq']) ? $order['seq'] : []);
+            if ($seq) {
+                $byKey = [];
+                $rest = [];
+                foreach ((array) $menu as $m) {
+                    $slug = isset($m[2]) ? $m[2] : '';
+                    if ($slug !== '' && strpos($slug, 'separator') !== 0) $byKey['m:' . $slug] = $m;
+                    else $rest[] = $m;
+                }
+                $new = [];
+                foreach ($seq as $k) { if (isset($byKey[$k])) { $new[] = $byKey[$k]; unset($byKey[$k]); } }
+                foreach ($byKey as $m) $new[] = $m;
+                $menu = array_merge($new, $rest);
+            }
+        }, 99990);
+    }
+
     if ($hidden) {
         add_action('admin_menu', function () use ($hidden) {
             foreach ($hidden as $k) {
@@ -467,6 +533,36 @@ function mb_apply_menus($o) {
                 }
             }
         }, 99999);
+
+        // مخفی‌سازی = غیرفعال‌سازی: دسترسی مستقیم به صفحه‌ی منوی مخفی هم بسته می‌شود
+        add_action('admin_init', function () use ($hidden) {
+            if (wp_doing_ajax()) return;
+            global $pagenow;
+            $page = isset($_GET['page']) ? (string) $_GET['page'] : '';
+            if ($page === MB_SLUG) return;
+            $pt = isset($_GET['post_type']) ? (string) $_GET['post_type'] : '';
+            foreach ($hidden as $k) {
+                $slug = '';
+                if (strpos($k, 'm:') === 0) $slug = substr($k, 2);
+                elseif (strpos($k, 's:') === 0) { $p = explode('|', substr($k, 2), 2); if (count($p) === 2) $slug = $p[1]; }
+                if ($slug === '' || $slug === MB_SLUG || strpos($slug, MB_SLUG) !== false) continue;
+                $hit = false;
+                if (strpos($slug, 'edit.php?post_type=') === 0) {
+                    $hit = ($pagenow === 'edit.php' && $pt === substr($slug, 17));
+                } elseif (substr($slug, -4) === '.php') {
+                    $hit = ($pagenow === $slug);
+                } else {
+                    $hit = ($page === $slug);
+                }
+                if ($hit) {
+                    wp_die(
+                        'این بخش در «مدیریت منوها» غیرفعال شده است. برای بازگردانی، به تنظیمات مدیریت کارایی بروید.',
+                        'بخش غیرفعال است',
+                        ['response' => 403, 'link_url' => admin_url('options-general.php?page=' . MB_SLUG . '#menus'), 'link_text' => 'باز کردن تنظیمات']
+                    );
+                }
+            }
+        }, 0);
     }
     if ($bar) {
         add_action('admin_bar_menu', function ($b) use ($bar) { mb_bar_hide($b, $bar); }, 99999);
@@ -475,6 +571,65 @@ function mb_apply_menus($o) {
             if ($wp_admin_bar) mb_bar_hide($wp_admin_bar, $bar);
         }, 99999);
     }
+
+    // یادگیری نوار بالا بعد از آماده‌شدن کاربر و کوئری اجرا می‌شود
+    add_action('wp', 'mb_bar_learn_hook');
+    mb_dash_learn_hook();
+}
+
+/** یادگیری هوشمند موارد نوار بالا که فقط در سمت سایت دیده می‌شوند (مثل «ویرایش با المنتور» یا Notes) */
+function mb_bar_learn_hook() {
+    if (is_admin() || !function_exists('is_admin_bar_showing') || !is_admin_bar_showing() || !current_user_can('manage_options')) return;
+    if (mt_rand(1, 8) !== 1) return; // نمونه‌گیری سبک
+    $last = (int) get_option('mb_bar_learned_at', 0);
+    if (time() - $last < HOUR_IN_SECONDS) return;
+    add_action('wp_before_admin_bar_render', function () {
+        global $wp_admin_bar;
+        if (!$wp_admin_bar) return;
+        $cur = get_option('mb_bar_learned', []);
+        if (!is_array($cur)) $cur = [];
+        $changed = false;
+        foreach ((array) $wp_admin_bar->get_nodes() as $n) {
+            $parent = (string) ($n->parent ? $n->parent : '');
+            if ($parent !== '' && $parent !== 'root' && $parent !== 'top-secondary') continue;
+            if (in_array($n->id, ['root', 'top-secondary'], true)) continue;
+            $t = mb_clean_title(is_string($n->title) ? $n->title : '');
+            if ($t === '' && isset($cur[$n->id])) continue;
+            if (!isset($cur[$n->id]) || $cur[$n->id] !== $t) { $cur[$n->id] = $t; $changed = true; }
+        }
+        if ($changed) {
+            update_option('mb_bar_learned', array_slice($cur, 0, 120, true), false);
+            update_option('mb_bar_learned_at', time(), false);
+        }
+    }, 99999);
+}
+
+/** یادگیری هوشمند ویجت‌های داشبورد (ووکامرس، Rank Math و هر افزونه‌ی دیگر) از بازدید واقعی پیشخوان */
+function mb_dash_learn_hook() {
+    if (!is_admin()) return;
+    add_action('wp_dashboard_setup', function () {
+        $last = (int) get_option('mb_dash_learned_at', 0);
+        if (time() - $last < HOUR_IN_SECONDS) return;
+        global $wp_meta_boxes;
+        if (empty($wp_meta_boxes['dashboard'])) return;
+        $cur = get_option('mb_dash_learned', []);
+        if (!is_array($cur)) $cur = [];
+        $changed = false;
+        foreach ($wp_meta_boxes['dashboard'] as $ctx => $prio) {
+            foreach ((array) $prio as $items) {
+                foreach ((array) $items as $id => $box) {
+                    if (!is_array($box) || empty($box['title'])) continue;
+                    $t = mb_clean_title($box['title']);
+                    if ($t === '') continue;
+                    if (!isset($cur[$id]) || $cur[$id] !== $t) { $cur[$id] = $t; $changed = true; }
+                }
+            }
+        }
+        if ($changed) {
+            update_option('mb_dash_learned', array_slice($cur, 0, 120, true), false);
+            update_option('mb_dash_learned_at', time(), false);
+        }
+    }, 99999);
 }
 
 /** مورد انتخاب‌شده و همه‌ی زیرمجموعه‌هایش را از نوار بالا برمی‌دارد */
@@ -496,34 +651,27 @@ function mb_bar_hide($bar, $keys) {
     }
 }
 
-/** درخت موارد نوار بالا برای نمایش در پنل */
+/** فهرست سطح‌اول موارد نوار بالا برای نمایش در پنل (ادغام با آموخته‌های سمت سایت) */
 function mb_bar_tree() {
     $nodes = isset($GLOBALS['mb_bar_nodes']) ? (array) $GLOBALS['mb_bar_nodes'] : [];
-    $kids = [];
-    foreach ($nodes as $id => $n) $kids[$n['p']][] = $id;
-    $collect = function ($id) use (&$collect, &$kids) {
-        $r = [];
-        foreach (isset($kids[$id]) ? $kids[$id] : [] as $c) { $r[] = $c; foreach ($collect($c) as $d) $r[] = $d; }
-        return $r;
-    };
-    $roots = [];
-    foreach ($nodes as $id => $n) {
-        if (($n['p'] === '' && !in_array($id, ['top-secondary', 'root'], true)) || $n['p'] === 'top-secondary') $roots[] = $id;
+    $learned = get_option('mb_bar_learned', []);
+    if (is_array($learned)) {
+        foreach ($learned as $id => $t) {
+            if (!isset($nodes[$id])) $nodes[$id] = ['p' => '', 't' => $t];
+        }
     }
     $out = [];
-    foreach ($roots as $id) {
-        $children = [];
-        foreach ($collect($id) as $cid) {
-            $title = $nodes[$cid]['t'];
-            $lbl = mb_bar_label($cid, $title);
-            if ($lbl === $cid && empty($title)) continue; // گره‌ی گروهی بدون عنوان
-            $children[] = ['key' => 'b:' . $cid, 'title' => $lbl];
-        }
-        $out[] = ['key' => 'b:' . $id, 'title' => mb_bar_label($id, $nodes[$id]['t']), 'children' => $children];
+    foreach ($nodes as $id => $n) {
+        $title = $n['t'];
+        $lbl = mb_bar_label($id, $title);
+        if ($lbl === $id && empty($title)) continue;
+        $out[] = ['key' => 'b:' . $id, 'title' => $lbl, 'children' => []];
     }
     // موارد سمت بازدیدکننده که در پیشخوان دیده نمی‌شوند
     foreach (['customize', 'edit', 'view', 'archive', 'preview', 'search'] as $id) {
-        if (!isset($nodes[$id])) $out[] = ['key' => 'b:' . $id, 'title' => mb_bar_label($id, '') . ' (فقط سمت سایت)', 'children' => []];
+        $have = false;
+        foreach ($out as $r) if ($r['key'] === 'b:' . $id) { $have = true; break; }
+        if (!$have) $out[] = ['key' => 'b:' . $id, 'title' => mb_bar_label($id, '') . ' (فقط سمت سایت)', 'children' => []];
     }
     return $out;
 }

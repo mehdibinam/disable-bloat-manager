@@ -9,56 +9,281 @@ function mb_req($file, $label) { return ['plugin' => $file, 'label' => $label]; 
 
 /** گزینه‌های پویا */
 function mb_post_type_options() {
+    $o = mb_get_options();
+    $hidden = isset($o['menus_hide']) && is_array($o['menus_hide']) ? $o['menus_hide'] : [];
     $out = [];
     foreach (get_post_types(['public' => true], 'objects') as $pt) {
+        // نوع‌نوشته‌های داخلی/پنهان (مثل HTML Block و عنصر شناور المنتور) نمایش داده نمی‌شوند
+        if (empty($pt->show_ui) || $pt->show_in_menu === false) continue;
+        if (in_array($pt->name, ['e-floating-buttons', 'elementor_snippet', 'e-loop-item'], true)) continue;
+        // اگر منوی این نوع‌نوشته در «مدیریت منوها» پنهان شده، اینجا هم دیده نشود
+        if (in_array('m:edit.php?post_type=' . $pt->name, $hidden, true)) continue;
         $out[$pt->name] = $pt->labels->singular_name ?: $pt->name;
     }
     return $out;
 }
-function mb_widget_options() {
-    return [
-        'WP_Widget_Pages' => 'برگه‌ها', 'WP_Widget_Calendar' => 'تقویم', 'WP_Widget_Archives' => 'بایگانی',
-        'WP_Widget_Links' => 'پیوندها', 'WP_Widget_Media_Audio' => 'صوت', 'WP_Widget_Media_Image' => 'تصویر',
-        'WP_Widget_Media_Gallery' => 'گالری', 'WP_Widget_Media_Video' => 'ویدیو', 'WP_Widget_Meta' => 'متا',
-        'WP_Widget_Search' => 'جستجو', 'WP_Widget_Text' => 'متن', 'WP_Widget_Categories' => 'دسته‌ها',
-        'WP_Widget_Recent_Posts' => 'نوشته‌های اخیر', 'WP_Widget_Recent_Comments' => 'دیدگاه‌های اخیر',
-        'WP_Widget_RSS' => 'RSS', 'WP_Widget_Tag_Cloud' => 'ابر برچسب‌ها', 'WP_Nav_Menu_Widget' => 'منوی ناوبری',
-        'WP_Widget_Custom_HTML' => 'HTML سفارشی', 'WP_Widget_Block' => 'بلوک',
-    ];
-}
+// mb_widget_options() به فایل اجرایی منتقل شده تا در فرانت هم بدون رجیستری در دسترس باشد.
 
-
+/** ویجت‌های داشبورد: فهرست شناخته‌شده + آموخته‌های هوشمند از بازدید واقعی پیشخوان */
 function mb_dashboard_widget_options() {
-    return [
+    $out = [
         'dashboard_quick_press' => 'پیش‌نویس سریع', 'dashboard_right_now' => 'یک نگاه', 'dashboard_activity' => 'فعالیت',
         'dashboard_site_health' => 'سلامت سایت', 'dashboard_primary' => 'رویدادها و اخبار وردپرس', 'dashboard_secondary' => 'اخبار دیگر وردپرس',
         'dashboard_recent_drafts' => 'پیش‌نویس‌های اخیر', 'dashboard_recent_comments' => 'دیدگاه‌های اخیر', 'dashboard_incoming_links' => 'پیوندهای ورودی',
         'dashboard_plugins' => 'افزونه‌ها', 'dashboard_php_nag' => 'هشدار نسخه‌ی PHP', 'welcome_panel' => 'پنل خوش‌آمدگویی',
+        'woocommerce_dashboard_status' => 'وضعیت ووکامرس', 'woocommerce_dashboard_recent_reviews' => 'آخرین بازبینی‌های ووکامرس',
+        'wc_admin_dashboard_setup' => 'راه‌اندازی ووکامرس', 'e-dashboard-overview' => 'نمای کلی المنتور',
+        'wpseo-dashboard-overview' => 'نمای کلی Yoast', 'rank-math-overview' => 'نمای کلی Rank Math',
     ];
+    $learned = get_option('mb_dash_learned', []);
+    if (is_array($learned)) foreach ($learned as $id => $t) if (!isset($out[$id])) $out[$id] = $t;
+    return $out;
 }
 function mb_capitalp_options() {
     return ['the_content' => 'محتوای نوشته‌ها', 'the_title' => 'عنوان نوشته‌ها', 'page_title' => 'عنوان صفحه‌ها', 'comment_text' => 'دیدگاه‌ها', 'widgets' => 'ابزارک‌ها'];
 }
+/** مزیت هر امکان (بعد از توضیح در تولتیپ نمایش داده می‌شود) */
+function mb_gains() {
+    return [
+        'emojis' => 'فایل wp-emoji-release.min.js و استایل ایموجی در هر صفحه لود نمی‌شود؛ ۲ درخواست کمتر.',
+        'rsd' => 'یک برچسب اضافه از سربرگ حذف می‌شود.', 'wlw' => 'یک برچسب اضافه از سربرگ حذف می‌شود.',
+        'shortlink' => 'یک برچسب و یک سرایند HTTP کمتر.', 'generator' => 'نسخه‌ی وردپرس از کد صفحه و فید پنهان می‌شود.',
+        'adjacent_posts' => 'دو برچسب rel از سربرگ حذف می‌شود.', 'dns_prefetch' => 'چند برچسب resource-hint از سربرگ حذف می‌شود.',
+        'favicon_blank' => 'درخواست ۴۰۴ برای favicon.ico حذف می‌شود.',
+        'embeds' => 'فایل wp-embed.min.js لود نمی‌شود؛ ۱ درخواست کمتر در هر صفحه.',
+        'dashicons' => 'فایل dashicons.min.css (حدود ۵۰ کیلوبایت) برای مهمان‌ها لود نمی‌شود.',
+        'jquery_migrate' => 'فایل jquery-migrate.min.js لود نمی‌شود؛ ۱ درخواست کمتر.',
+        'block_library' => 'فایل wp-block-library.css لود نمی‌شود؛ چند ده کیلوبایت کمتر.',
+        'global_styles' => 'استایل‌های inline قالب بلوکی و SVGهای duotone از صفحه حذف می‌شوند.',
+        'password_meter' => 'فایل سنگین zxcvbn.min.js (حدود ۴۰۰ کیلوبایت) لود نمی‌شود.',
+        'feed_links' => 'دو برچسب فید از سربرگ حذف می‌شود.', 'disable_feeds' => 'پردازش فیدها در هر درخواست حذف می‌شود.',
+        'xml_sitemap' => 'مسیرهای wp-sitemap غیرفعال می‌شوند.',
+        'remove_ver' => 'آدرس فایل‌های استاتیک ثابت می‌شود و کش مرورگر/CDN بهتر کار می‌کند.',
+        'capital_p' => 'یک فیلتر پردازش متن روی هر نوشته اجرا نمی‌شود.',
+        'rest_links' => 'برچسب و سرایند REST از صفحه حذف می‌شود.', 'feed_generator' => 'برچسب نسخه از فیدها حذف می‌شود.',
+        'google_maps' => 'اسکریپت سنگین نقشه‌ی گوگل لود نمی‌شود؛ چند درخواست خارجی کمتر.',
+        'separate_block_styles' => 'فقط استایل بلوک‌های استفاده‌شده لود می‌شود؛ CSS کمتر در هر صفحه.',
+        'disable_comments' => 'کوئری‌های دیدگاه و اسکریپت پاسخ حذف می‌شوند.',
+        'comment_urls' => 'لینک اسپمرها از نام نویسنده حذف می‌شود.',
+        'comment_scripts' => 'فایل comment-reply.min.js فقط در صفحات لازم لود می‌شود.',
+        'self_pingbacks' => 'درخواست پینگ‌بک به خود سایت ارسال نمی‌شود.',
+        'comment_post_types' => 'فرم و کوئری دیدگاه برای نوع‌نوشته‌های انتخابی حذف می‌شود.',
+        'close_comments' => 'اسپم روی نوشته‌های قدیمی کمتر می‌شود.',
+        'paginate_comments' => 'تعداد دیدگاه‌های رندرشده در هر صفحه کمتر می‌شود.',
+        'default_ping_status' => 'پردازش پینگ‌بک/ترک‌بک حذف می‌شود.',
+        'comment_autolink' => 'یک فیلتر regex روی متن دیدگاه اجرا نمی‌شود.',
+        'gravatar' => 'درخواست خارجی به gravatar.com برای هر آواتار حذف می‌شود.',
+        'spam_cleaner' => 'جدول دیدگاه‌ها سبک می‌ماند.',
+        'heartbeat' => 'درخواست‌های تکراری admin-ajax.php (هر ۱۵-۶۰ ثانیه) کم یا حذف می‌شوند؛ فشار CPU کمتر.',
+        'dashboard_widgets' => 'هر ویجت حذف‌شده یعنی چند کوئری کمتر؛ ویجت اخبار یک درخواست خارجی به api.wordpress.org هم حذف می‌کند.',
+        'view_transitions' => 'یک فایل CSS انیمیشن از پیشخوان حذف می‌شود.',
+        'command_palette' => 'چند فایل JS جستجوی سریع از پیشخوان حذف می‌شود.',
+        'revisions' => 'رشد جدول نوشته‌ها کند می‌شود؛ دیتابیس سبک‌تر.',
+        'autosave' => 'درخواست ذخیره‌ی خودکار از هر ۶۰ ثانیه به مقدار انتخابی شما کاهش می‌یابد.',
+        'autosave_off' => 'درخواست ذخیره‌ی خودکار کاملاً حذف می‌شود.',
+        'trash_days' => 'زباله‌دان زودتر خالی می‌شود؛ دیتابیس سبک‌تر.',
+        'pdf_thumbnails' => 'پردازش تصویر و فضای دیسک برای هر PDF حذف می‌شود.',
+        'admin_bar_logo' => 'منوی لوگو از نوار بالا حذف می‌شود.',
+        'howdy' => 'یک رشته‌ی اضافه از نوار بالا حذف می‌شود.',
+        'admin_footer_text' => 'متن پاورقی پیشخوان حذف می‌شود.',
+        'screen_options' => 'پردازش و رندر دکمه‌ی تنظیمات صفحه حذف می‌شود.',
+        'help_tabs' => 'رندر زبانه‌های راهنما حذف می‌شود.',
+        'hide_admin_bar' => 'نوار مدیریت و فایل‌های آن برای کاربران انتخابی لود نمی‌شود.',
+        'admin_notices' => 'کوئری و رندر اعلان‌های تبلیغاتی حذف می‌شود.',
+        'update_nag' => 'اعلان به‌روزرسانی برای غیرمدیران رندر نمی‌شود.',
+        'admin_email_check' => 'بررسی دوره‌ای ایمیل مدیر اجرا نمی‌شود.',
+        'privacy_nag' => 'بررسی تغییر متن حریم خصوصی در هر بار پیشخوان اجرا نمی‌شود.',
+        'browser_nag' => 'درخواست خارجی برای تشخیص مرورگر حذف می‌شود.',
+        'try_gutenberg_nag' => 'کادر تبلیغاتی از داشبورد حذف می‌شود.',
+        'plugin_suggestions' => 'صفحه‌ی افزودن افزونه دیگر به api.wordpress.org درخواست نمی‌زند؛ چند ثانیه سریع‌تر باز می‌شود.',
+        'plugin_popular_tags' => 'درخواست hot_tags به api.wordpress.org حذف می‌شود.',
+        'login_logo' => 'لوگوی وردپرس از صفحه‌ی ورود حذف می‌شود.',
+        'login_logo_url' => 'لینک لوگو به سایت خودتان می‌رود.', 'login_logo_title' => 'عنوان لوگو نام سایت شما می‌شود.',
+        'login_lang_switcher' => 'کوئری زبان‌های نصب‌شده از صفحه‌ی ورود حذف می‌شود.',
+        'login_bg' => 'ظاهر صفحه‌ی ورود شخصی‌سازی می‌شود.',
+        'force_gd' => 'خطای حافظه‌ی Imagick دور زده می‌شود.',
+        'site_health' => 'تست‌های async و کران روزانه‌ی سلامت سایت اجرا نمی‌شوند؛ یک درخواست ایجکس سنگین کمتر در هر پیشخوان.',
+        'core_privacy' => 'ابزارهای حریم خصوصی از منو حذف می‌شوند.',
+        'disable_gutenberg' => 'فایل‌های سنگین ویرایشگر بلوک لود نمی‌شوند؛ ویرایشگر کلاسیک سبک‌تر است.',
+        'widget_block_editor' => 'فایل‌های JS ویرایشگر بلوکی ابزارک‌ها لود نمی‌شوند.',
+        'welcome_guide' => 'رندر پنجره‌ی آموزشی حذف می‌شود.',
+        'block_directory' => 'درخواست خارجی به فهرست بلوک‌های وردپرس حذف می‌شود.',
+        'default_patterns' => 'ثبت الگوهای پیش‌فرض هسته حذف می‌شود؛ حافظه‌ی کمتر.',
+        'remote_patterns' => 'درخواست خارجی به api.wordpress.org برای الگوها حذف می‌شود؛ ویرایشگر سریع‌تر باز می‌شود.',
+        'fullscreen_mode' => 'حالت تمام‌صفحه غیرفعال می‌شود.',
+        'template_editor' => 'ویرایشگر قالب حذف می‌شود.',
+        'widgets_all' => 'ثبت و پردازش ابزارک‌های هسته حذف می‌شود.',
+        'widgets_pick' => 'فقط ابزارک‌های انتخابی حذف می‌شوند.',
+        'widget_support' => 'پردازش سایدبارها در هر درخواست حذف می‌شود.',
+        'blocks_disabled' => 'بلوک‌های انتخابی از فهرست ویرایشگر حذف می‌شوند؛ JS کمتر.',
+        'auto_update_themes' => 'بررسی به‌روزرسانی خودکار قالب‌ها اجرا نمی‌شود.',
+        'auto_update_plugins' => 'بررسی به‌روزرسانی خودکار افزونه‌ها اجرا نمی‌شود.',
+        'auto_update_core' => 'به‌روزرسانی خودکار هسته اجرا نمی‌شود.',
+        'core_updates_off' => 'درخواست version-check به api.wordpress.org حذف می‌شود.',
+        'wc_admin' => 'اپلیکیشن React ووکامرس ادمین (چند صد کیلوبایت JS) لود نمی‌شود؛ پیشخوان بسیار سبک‌تر.',
+        'wc_marketing' => 'منو و پردازش بخش بازاریابی حذف می‌شود.',
+        'wc_helper' => 'درخواست‌های اتصال به WooCommerce.com و اعلان‌هایش حذف می‌شود.',
+        'wc_marketplace' => 'درخواست خارجی پیشنهادهای بازارچه حذف می‌شود.',
+        'wc_shipping_reco' => 'کادر پیشنهاد افزونه‌های ارسال رندر نمی‌شود.',
+        'wc_payment_reco' => 'کادر پیشنهاد درگاه‌ها رندر نمی‌شود.',
+        'wc_payment_providers' => 'لینک بازارچه از صفحه‌ی پرداخت حذف می‌شود.',
+        'wc_product_editor' => 'فایل‌های ویرایشگر بلوکی محصول لود نمی‌شوند.',
+        'wc_blocks_backend' => 'استایل بلوک‌های ووکامرس از ویرایشگر حذف می‌شود.',
+        'wc_guide_emails' => 'ایمیل‌های آموزشی/تبلیغاتی ووکامرس ارسال نمی‌شوند.',
+        'wc_mobile_footer' => 'بخش تبلیغ اپلیکیشن از ایمیل‌ها حذف می‌شود.',
+        'wc_scripts' => 'اسکریپت‌ها و استایل‌های ووکامرس در صفحات غیرفروشگاهی لود نمی‌شوند؛ چندین فایل کمتر.',
+        'wc_cart_fragments' => 'درخواست ajax get_refreshed_fragments در هر صفحه حذف می‌شود.',
+        'wc_blocks_frontend' => 'استایل بلوک‌های ووکامرس از سمت سایت حذف می‌شود.',
+        'wc_widgets' => 'ثبت ابزارک‌های ووکامرس حذف می‌شود.',
+        'wc_reviews' => 'کوئری و فرم نظرات محصول حذف می‌شود.',
+        'wc_password_meter' => 'فایل سنگین سنجش رمز از حساب کاربری حذف می‌شود.',
+        'wc_stripe' => 'اسکریپت‌های Stripe فقط در صفحات لازم لود می‌شوند.',
+        'wc_default_styles_off' => 'همه‌ی CSS پیش‌فرض ووکامرس لود نمی‌شود.',
+        'wc_hide_sku' => 'نمایش SKU از صفحه‌ی محصول حذف می‌شود.',
+        'wc_product_tags_off' => 'پردازش برچسب محصول حذف می‌شود.',
+        'wc_coupons' => 'پردازش کدهای تخفیف حذف می‌شود.',
+        'wc_checkout_fields' => 'فیلدهای کمتری رندر و اعتبارسنجی می‌شوند؛ تسویه‌حساب سریع‌تر.',
+        'wc_no_payment' => 'مرحله‌ی پرداخت حذف می‌شود.',
+        'wc_auto_complete' => 'سفارش‌های پرداخت‌شده خودکار تکمیل می‌شوند؛ بدون کلیک دستی.',
+        'wc_quantity_off' => 'فیلد تعداد حذف می‌شود؛ تسویه‌حساب ساده‌تر.',
+        'wc_already_bought' => 'خرید تکراری جلوگیری می‌شود؛ دکمه‌ی خرید برای خریداران قبلی حذف می‌شود.',
+        'jetpack_promos' => 'اعلان‌های تبلیغاتی Jetpack رندر نمی‌شوند.',
+        'jetpack_blaze' => 'پردازش ابزار Blaze حذف می‌شود.',
+        'elementor_connect' => 'درخواست‌های خارجی به سرویس‌های ابری المنتور قطع می‌شود.',
+        'elementor_google_fonts' => 'درخواست به fonts.googleapis.com از المنتور حذف می‌شود.',
+        'elementor_search_param' => 'آدرس‌های تکراری کش نمی‌شوند؛ کش موثرتر.',
+        'elementor_loader' => 'پرده‌ی لودینگ ویرایشگر حذف می‌شود؛ ویرایشگر زودتر قابل استفاده است.',
+        'elementor_ai' => 'پردازش و درخواست‌های AI/MCP المنتور حذف می‌شود.',
+        'yoast_premium' => 'اعلان‌های تبلیغاتی پرمیوم رندر نمی‌شوند.',
+        'yoast_admin_bar' => 'منوی Yoast از نوار بالا حذف می‌شود.',
+        'yoast_comments' => 'کامنت‌های HTML دیباگ از کد صفحه حذف می‌شوند.',
+        'cf7_assets' => 'فایل‌های JS/CSS فرم در صفحات بدون فرم لود نمی‌شوند.',
+        'cf7_smart' => 'فایل‌های فرم فقط در صفحات دارای فرم لود می‌شوند؛ ۲ فایل کمتر در بقیه‌ی صفحات.',
+        'wpml_meta' => 'برچسب نسخه‌ی WPML از کد صفحه حذف می‌شود.',
+        'updraftplus_bar' => 'منوی UpdraftPlus از نوار بالا حذف می‌شود.',
+        'rankmath_ai' => 'پردازش Content AI حذف می‌شود.',
+        'yoast_ai' => 'ابزار تولید متن AI حذف می‌شود.',
+        'jetpack_ai' => 'دستیار AI حذف می‌شود.',
+        'wp_ai' => 'قابلیت‌های AI هسته و صفحه‌ی Connectors حذف می‌شوند.',
+        'fonts_remove' => 'درخواست به fonts.googleapis.com و fonts.gstatic.com حذف می‌شود؛ چند درخواست خارجی کمتر.',
+        'fonts_local' => 'فونت‌ها از هاست خودتان می‌آیند؛ بدون درخواست خارجی و مستقل از فیلترینگ.',
+        'fonts_swap' => 'متن بلافاصله با فونت جایگزین دیده می‌شود؛ بدون صفحه‌ی خالی.',
+        'fa_async' => 'فایل Font Awesome نمایش صفحه را مسدود نمی‌کند.',
+        'sec_xmlrpc' => 'درگاه xmlrpc.php بسته می‌شود؛ حملات حدس رمز و پینگ‌بک حذف.',
+        'sec_user_enum' => 'مسیرهای کشف نام کاربری بسته می‌شوند.',
+        'sec_author_pages' => 'صفحه‌ی بایگانی نویسنده رندر نمی‌شود؛ یک صفحه‌ی کم‌ارزش کمتر برای خزش.',
+        'sec_file_editor' => 'ویرایش مستقیم کد از پیشخوان بسته می‌شود.',
+        'sec_app_passwords' => 'مسیر ورود رمزهای برنامه بسته می‌شود.',
+        'sec_rest_batch' => 'مسیر batch برای مهمان‌ها بسته می‌شود.',
+        'sec_rest_access' => 'دسترسی مهمان‌ها به REST بسته می‌شود؛ سطح حمله‌ی کمتر.',
+        'sec_headers' => 'هدرهای محافظت مرورگر ارسال می‌شوند.',
+        'sec_hsts' => 'مرورگر فقط با HTTPS وصل می‌شود.',
+        'login_limit' => 'حملات حدس رمز پس از چند تلاش ناموفق قفل می‌شوند.',
+        'login_generic_error' => 'نام‌های کاربری معتبر از پیام خطا لو نمی‌روند.',
+        'login_slug' => 'آدرس ورود مخفی می‌شود؛ ربات‌ها wp-login.php را پیدا نمی‌کنند.',
+        'fw_signatures' => 'درخواست‌های حاوی الگوی حمله پیش از پردازش رد می‌شوند.',
+        'fw_uploads' => 'فایل‌های اجرایی/مخرب پیش از ذخیره رد می‌شوند.',
+        'fw_scanners' => 'اسکنرهای شناخته‌شده پیش از پردازش رد می‌شوند.',
+        'fw_same_origin' => 'ارسال فرم از سایت‌های دیگر رد می‌شود.',
+        'fw_methods' => 'متدهای غیرمجاز رد می‌شوند.',
+        'fw_rate' => 'درخواست‌های رگباری یک آی‌پی موقتاً مسدود می‌شوند؛ فشار سرور کمتر.',
+        'net_mode' => 'درخواست‌های خروجی به دامنه‌های فیلتر/کندکننده قطع می‌شود؛ سایت معطل نمی‌ماند.',
+        'net_blacklist' => 'دامنه‌های فهرست مسدود می‌شوند.',
+        'net_whitelist' => 'فقط دامنه‌های مجاز متصل می‌شوند؛ مناسب قطعی اینترنت بین‌الملل.',
+        'net_learn' => 'دامنه‌های خارجی سایت خودکار شناسایی می‌شوند؛ بدون اسکن دستی.',
+        'net_block_assets' => 'فایل‌های خارجی مسدودشده از کد صفحه حذف می‌شوند؛ صفحه منتظر آن‌ها نمی‌ماند.',
+        'net_block_runtime' => 'درخواست‌های fetch/XHR به دامنه‌های مسدود هم قطع می‌شود.',
+        'net_mixpanel' => 'درخواست‌های رهگیری Mixpanel حذف می‌شوند.',
+        'net_telemetry' => 'درخواست‌های آمار/خبر وردپرس حذف می‌شوند؛ پیشخوان سریع‌تر.',
+        'net_updates_off' => 'درخواست‌های بررسی به‌روزرسانی حذف می‌شوند؛ پیشخوان معطل نمی‌ماند.',
+        'net_timeout' => 'سرویس‌های کند بیشتر از حد مشخص معطل نمی‌کنند.',
+        'net_emergency' => 'همه‌ی اتصال‌های خارجی فوراً قطع می‌شوند؛ حالت اضطراری.',
+        'lazy_load_off' => 'ویژگی loading=lazy از تصاویر حذف می‌شود.',
+        'speculative_off' => 'درخواست‌های prefetch/prerender اضافی حذف می‌شوند؛ ترافیک کمتر.',
+        'srcset_off' => 'کد srcset از تصاویر حذف می‌شود؛ HTML سبک‌تر.',
+        'wp_cron_off' => 'بررسی کران در هر بازدید حذف می‌شود؛ پاسخ‌دهی سریع‌تر.',
+        'unregister_tags' => 'پردازش برچسب‌ها حذف می‌شود.',
+        'image_sizes_off' => 'ساخت همه‌ی اندازه‌های میانی تصویر متوقف می‌شود؛ فضای دیسک و CPU کمتر.',
+        'big_image_off' => 'مقیاس‌بندی خودکار تصاویر بزرگ متوقف می‌شود.',
+        'upload_block_ext' => 'فایل‌های با پسوند ممنوع پیش از ذخیره رد می‌شوند.',
+        'disable_search' => 'پردازش جستجوی سایت حذف می‌شود؛ کوئری سنگین LIKE اجرا نمی‌شود.',
+        'generator_all' => 'برچسب generator همه‌ی افزونه‌ها از کد صفحه حذف می‌شود.',
+        'tinymce_snippet' => 'دکمه‌ی Code Snippet از ویرایشگر حذف می‌شود.',
+        'comment_email_field' => 'یک فیلد کمتر در فرم دیدگاه؛ ثبت سریع‌تر.',
+        'comment_url_field' => 'اسپمرها جایی برای لینک ندارند.',
+        'comment_honeypot' => 'ربات‌ها بدون کپچا و بدون درخواست خارجی فیلتر می‌شوند.',
+        'comment_persian_name' => 'اسپم با نام لاتین رد می‌شود.',
+        'dup_posts' => 'کپی کامل با دسته‌ها و فیلدها در یک کلیک.',
+        'dup_menus' => 'کپی کامل منو با زیرمنوها در یک کلیک.',
+        'thumb_column' => 'تصویر شاخص بدون بازکردن نوشته دیده می‌شود.',
+        'page_categories' => 'برگه‌ها دسته‌بندی می‌شوند.',
+        'editor_height' => 'ارتفاع ویرایشگر مطابق سلیقه‌ی شما.',
+        'elementor_tinymce' => 'شورت‌کد قالب المنتور با یک کلیک درج می‌شود.',
+        'ajax_publish' => 'ذخیره بدون رفرش صفحه؛ سریع‌تر و بدون پرش.',
+        'post_export' => 'برون‌بری تکی بدون بازکردن ابزار برون‌بری.',
+        'media_mode' => 'نمایش رسانه‌ها مطابق سلیقه‌ی شما.',
+        'vazir_front' => 'فونت وزیرمتن از هاست خودتان؛ بدون درخواست خارجی.',
+        'reading_resume' => 'بازدیدکننده به ادامه‌ی مطالعه برمی‌گردد.',
+        'copy_credit' => 'منبع سایت هنگام کپی متن اضافه می‌شود.',
+        'elementor_clickable' => 'کل سکشن/کانتینر کلیک‌پذیر می‌شود.',
+        'iran_phone_elementor' => 'شماره‌ی نامعتبر در فرم رد می‌شود؛ ارقام فارسی خودکار انگلیسی.',
+        'iran_phone_gf' => 'شماره‌ی نامعتبر در فرم رد می‌شود؛ ارقام فارسی خودکار انگلیسی.',
+        'admin_palette' => 'رنگ پنل مدیریت مطابق برند شما.',
+        'plugin_logo_column' => 'آیکن افزونه‌ها در فهرست دیده می‌شود.',
+        'mb_dash_widget' => 'خلاصه‌ی وضعیت و آمار در داشبورد.',
+        'restore_widgets_menu' => 'منوی ابزارک‌ها برمی‌گردد؛ بدون افزونه‌ی اضافه و بدون فایل JS/CSS اضافی در سایت.',
+        'rankmath_currency' => 'خطای priceCurrency در Search Console برطرف می‌شود؛ گوگل قیمت را با واحد درست می‌خواند.',
+        'woodmart_author_link' => 'یک صفحه‌ی کم‌ارزش کمتر برای خزش؛ نام کاربری نویسنده از ربات‌ها پنهان می‌ماند.',
+        'menus_hide' => 'منو و دسترسی مستقیم به آن غیرفعال می‌شود؛ پیشخوان خلوت‌تر.',
+        'menus_bar' => 'موارد نوار بالا حذف می‌شوند؛ نوار خلوت‌تر.',
+    ];
+}
 /** تغییرات روی امکان‌های تعریف‌شده در فایل اصلی */
 function mb_patch_features(&$f) {
     $kw = mb_keywords();
+    $gains = mb_gains();
     $steps = ['heartbeat_freq' => 5, 'autosave_seconds' => 30, 'fw_rate_max' => 10, 'fw_rate_window' => 10, 'fw_rate_block' => 30, 'login_limit_lock' => 5, 'login_limit_window' => 5, 'paginate_comments_num' => 5];
     foreach ($f as &$x) {
         if (isset($kw[$x['id']])) $x['kw'] = $kw[$x['id']];
-        if (in_array($x['id'], ['core_updates_off', 'auto_update_core', 'login_slug', 'sec_hsts', 'fw_rate', 'fw_signatures', 'net_updates_off', 'net_mode', 'sec_rest_access'], true)) $x['badge'] = 'danger';
+        if (isset($gains[$x['id']])) $x['gain'] = $gains[$x['id']];
+        if (in_array($x['id'], ['core_updates_off', 'auto_update_core', 'login_slug', 'sec_hsts', 'fw_rate', 'fw_signatures', 'net_updates_off', 'net_mode', 'sec_rest_access', 'net_emergency'], true)) $x['badge'] = 'danger';
         if (in_array($x['id'], ['net_blacklist', 'net_whitelist'], true)) $x['clearable'] = true;
         if (!empty($x['fields'])) foreach ($x['fields'] as &$fl) { if (isset($steps[$fl['id']])) $fl['step'] = $steps[$fl['id']]; }
         unset($fl);
-        if (in_array($x['id'], ['login_slug', 'sec_hsts', 'fw_rate', 'core_updates_off', 'net_updates_off'], true)) $x['bulk'] = false;
+        if (in_array($x['id'], ['login_slug', 'sec_hsts', 'fw_rate', 'core_updates_off', 'net_updates_off', 'net_emergency'], true)) $x['bulk'] = false;
         if ($x['id'] === 'dashboard_widgets') {
             $x['title'] = 'حذف ویجت‌های صفحه‌ی اصلی پیشخوان';
-            $x['tip'] = 'ویجت‌هایی را که تیک می‌زنید از صفحه‌ی اصلی پیشخوان برمی‌دارد؛ به‌صورت پیش‌فرض همه انتخاب هستند. ویجت‌های ووکامرس در بخش ووکامرس جداگانه‌اند.';
-            $x['fields'] = [['id' => 'dashboard_widgets_pick', 'type' => 'checks', 'default' => array_keys(mb_dashboard_widget_options()), 'options_cb' => 'mb_dashboard_widget_options']];
+            $x['tip'] = 'فهرست به‌صورت هوشمند از ویجت‌های واقعی سایت شما ساخته می‌شود (ووکامرس، Rank Math، المنتور و هر افزونه‌ی دیگر). بعد از روشن‌کردن، خودتان انتخاب می‌کنید کدام ویجت‌ها برداشته شوند.';
+            $x['fields'] = [['id' => 'dashboard_widgets_pick', 'type' => 'checks', 'ui' => 'table', 'default' => [], 'options_cb' => 'mb_dashboard_widget_options']];
         }
         if ($x['id'] === 'capital_p') {
             $x['tip'] = 'وردپرس هر جا «Wordpress» را ببیند خودکار به «WordPress» تغییر می‌دهد. با این گزینه دست‌کاری خودکار متن در بخش‌هایی که انتخاب می‌کنید خاموش می‌شود.';
-            $x['fields'] = [['id' => 'capital_p_pick', 'type' => 'checks', 'default' => array_keys(mb_capitalp_options()), 'options_cb' => 'mb_capitalp_options']];
+            $x['fields'] = [['id' => 'capital_p_pick', 'type' => 'checks', 'default' => [], 'options_cb' => 'mb_capitalp_options']];
         }
+        if ($x['id'] === 'site_health') {
+            $x['tip'] = 'بخش‌هایی از «سلامت سایت» که انتخاب می‌کنید خاموش می‌شوند. توصیه: فقط «مخفی‌کردن منو» را روشن بگذارید تا عیب‌یابی هاست ممکن بماند.';
+            $x['badge'] = 'caution';
+            $x['warn'] = 'با خاموش‌کردن تست‌ها و REST، ابزارهای عیب‌یابی هاست و برخی افزونه‌ها دیگر گزارش سلامت نمی‌گیرند.';
+            $x['fields'] = [[
+                'id' => 'site_health_pick', 'type' => 'checks', 'default' => [],
+                'options' => [
+                    'menu' => 'مخفی‌کردن منو و ویجت داشبورد',
+                    'tests' => 'خاموش‌کردن تست‌های سلامت',
+                    'cron' => 'حذف کران روزانه‌ی سلامت سایت',
+                    'rest' => 'بستن مسیرهای REST سلامت سایت',
+                ],
+            ]];
+        }
+        if ($x['id'] === 'google_maps') {
+            $x['fields'][] = ['id' => 'google_maps_strict', 'type' => 'toggle', 'default' => 0, 'label' => 'حالت سخت‌گیرانه (بررسی کل خروجی صفحه)'];
+            $x['tip'] .= ' حالت سخت‌گیرانه اسکریپت‌های اینلاین خارج از صف وردپرس را هم حذف می‌کند ولی کمی سنگین‌تر است.';
+        }
+        // ترجمه‌پذیری: عنوان، توضیح و مزیت از gettext عبور می‌کنند
+        $x['title'] = __($x['title'], 'disable-bloat-manager');
+        $x['tip'] = __($x['tip'], 'disable-bloat-manager');
+        if (isset($x['gain'])) $x['gain'] = __($x['gain'], 'disable-bloat-manager');
+        if (isset($x['warn'])) $x['warn'] = __($x['warn'], 'disable-bloat-manager');
+        if (isset($x['section'])) $x['section'] = __($x['section'], 'disable-bloat-manager');
     }
 }
 
@@ -99,8 +324,8 @@ function mb_features_more() {
 
     /* ───── دیدگاه‌ها: موارد اضافه ───── */
     $f[] = mb_f('comment_post_types', 'comments', 'دیدگاه‌ها', 'بستن دیدگاه برای نوع‌نوشته‌های انتخابی', 'فقط برای نوع‌نوشته‌هایی که انتخاب می‌کنید دیدگاه بسته می‌شود؛ بقیه عادی می‌مانند.', ['type' => 'checks', 'ui' => 'dropdown', 'default' => [], 'options_cb' => 'mb_post_type_options', 'overlaps' => ['disable_comments']]);
-    $f[] = mb_f('close_comments', 'comments', 'دیدگاه‌ها', 'بستن خودکار دیدگاه‌های نوشته‌های قدیمی', 'دیدگاه‌گذاشتن روی نوشته‌هایی که از انتشارشان چند روز گذشته بسته می‌شود تا اسپم کمتر شود.', ['fields' => [['id' => 'close_comments_days', 'type' => 'number', 'default' => 28, 'min' => 1, 'max' => 3650, 'unit' => 'روز']]]);
-    $f[] = mb_f('paginate_comments', 'comments', 'دیدگاه‌ها', 'صفحه‌بندی دیدگاه‌ها', 'دیدگاه‌های طولانی به چند صفحه شکسته می‌شوند تا صفحه سبک‌تر بماند.', ['fields' => [['id' => 'paginate_comments_num', 'type' => 'number', 'default' => 20, 'min' => 5, 'max' => 200, 'unit' => 'دیدگاه در هر صفحه']]]);
+    $f[] = mb_f('close_comments', 'comments', 'دیدگاه‌ها', 'بستن خودکار دیدگاه‌های نوشته‌های قدیمی', 'دیدگاه‌گذاشتن روی نوشته‌های قدیمی بسته می‌شود. مشابه تنظیمات خود وردپرس (تنظیمات ← گفت‌وگو) است ولی بدون دست‌زدن به آن تنظیمات؛ قابل برون‌بری و بازگشت‌پذیر.', ['fields' => [['id' => 'close_comments_days', 'type' => 'number', 'default' => 28, 'min' => 1, 'max' => 3650, 'unit' => 'روز']]]);
+    $f[] = mb_f('paginate_comments', 'comments', 'دیدگاه‌ها', 'صفحه‌بندی دیدگاه‌ها', 'دیدگاه‌های طولانی صفحه‌بندی می‌شوند. مشابه تنظیمات خود وردپرس است ولی بدون دست‌زدن به آن؛ قابل برون‌بری و بازگشت‌پذیر.', ['fields' => [['id' => 'paginate_comments_num', 'type' => 'number', 'default' => 20, 'min' => 5, 'max' => 200, 'unit' => 'دیدگاه در هر صفحه']]]);
     $f[] = mb_f('default_ping_status', 'comments', 'دیدگاه‌ها', 'غیرفعال‌سازی پینگ‌بک و ترک‌بک', 'وردپرس دیگر اعلان‌های پینگ‌بک و ترک‌بک را نمی‌پذیرد و نمی‌فرستد.', ['badge' => 'rec', 'rec' => 1]);
     $f[] = mb_f('comment_autolink', 'comments', 'دیدگاه‌ها', 'تبدیل‌نشدن آدرس‌های متن دیدگاه به لینک', 'آدرس‌هایی که کاربران در دیدگاه می‌نویسند خودکار لینک نمی‌شود و اسپم کمتر می‌شود.');
     $f[] = mb_f('gravatar', 'comments', 'آواتار و حریم خصوصی', 'غیرفعال‌سازی Gravatar', 'درخواست به سرور gravatar.com برای عکس کاربران ارسال نمی‌شود؛ سریع‌تر و محرمانه‌تر است. اگر خالی بگذارید یک آواتار ساده نمایش داده می‌شود.',
@@ -109,7 +334,6 @@ function mb_features_more() {
 
     /* ───── پیشخوان: موارد اضافه ───── */
     $S = 'نوار و ظاهر پیشخوان';
-    $f[] = mb_f('admin_bar_logo', 'admin', $S, 'حذف لوگوی وردپرس از نوار بالا', 'منوی کوچک لوگوی وردپرس و لینک‌هایش از نوار بالای سایت و پیشخوان برداشته می‌شود.');
     $f[] = mb_f('howdy', 'admin', $S, 'حذف خوش‌آمدگویی از نوار بالا', 'عبارت «سلام» کنار نام کاربری حذف می‌شود و فقط نام و عکس می‌ماند.');
     $f[] = mb_f('admin_footer_text', 'admin', $S, 'حذف متن پایین پیشخوان', 'جمله‌ی تشکر از وردپرس و شماره‌ی نسخه از پایین صفحه‌های پیشخوان حذف می‌شود.');
     $f[] = mb_f('screen_options', 'admin', $S, 'حذف دکمه‌ی «تنظیمات صفحه»', 'دکمه‌ی تنظیمات صفحه بالای جدول‌های پیشخوان پنهان می‌شود.');
@@ -137,7 +361,6 @@ function mb_features_more() {
     $f[] = mb_f('force_gd', 'admin', 'رسانه', 'استفاده از GD برای پردازش تصویر', 'وردپرس برای ساخت اندازه‌های تصویر از کتابخانه‌ی GD استفاده می‌کند؛ اگر با Imagick روی هاست مشکل دارید (خطای حافظه) کمک می‌کند.');
     $S = 'ابزارهای وردپرس';
     $f[] = mb_f('site_health', 'admin', $S, 'غیرفعال‌سازی کامل سلامت سایت', 'بررسی‌های سلامت سایت، منو، زمان‌بندی خودکار و مسیرهای آن غیرفعال می‌شود.', ['badge' => 'caution', 'warn' => 'دیگر هشدارهای سلامت (مثل نسخه‌ی قدیمی PHP) را نمی‌بینید.']);
-    $f[] = mb_f('import_export', 'admin', $S, 'مخفی‌کردن «درون‌ریزی» و «برون‌بری»', 'صفحه‌های ورود و خروج اطلاعات از منوی ابزارها حذف و دسترسی مستقیم بسته می‌شود.', ['badge' => 'caution', 'warn' => 'برای انتقال سایت یا محتوا دوباره باید خاموشش کنید.']);
     $f[] = mb_f('core_privacy', 'admin', $S, 'غیرفعال‌کردن ابزارهای حریم خصوصی وردپرس', 'ابزارهای صادرکردن و پاک‌کردن داده‌های شخصی کاربران غیرفعال می‌شود.', ['badge' => 'caution', 'warn' => 'اگر طبق قانون باید داده‌ی کاربران را صادر یا پاک کنید، این را روشن نکنید.']);
 
     /* ───── ویرایشگر بلوک ───── */
@@ -166,16 +389,12 @@ function mb_features_more() {
     /* ───── ووکامرس ───── */
     $S = 'پیشخوان ووکامرس'; $r = ['requires' => $WOO];
     $f[] = mb_f('wc_admin', 'woo', $S, 'غیرفعال‌سازی ووکامرس ادمین', 'رابط جدید و سنگین ووکامرس (تحلیل‌ها، داشبورد و ...) خاموش می‌شود و پیشخوان کلاسیک می‌ماند.', array_merge($r, ['badge' => 'caution', 'warn' => 'گزارش‌های تحلیلی جدید ووکامرس و برخی ماژول‌ها (مثل راه‌اندازی کلیدهای Stripe) دیگر در دسترس نیستند.']));
-    $f[] = mb_f('wc_home', 'woo', $S, 'مخفی‌کردن «خانه» ووکامرس', 'صفحه‌ی «خانه» ووکامرس از منو برداشته می‌شود و ورودی مستقیم به سفارش‌ها هدایت می‌شود.', $r);
     $f[] = mb_f('wc_marketing', 'woo', $S, 'حذف بخش بازاریابی', 'منوی بازاریابی ووکامرس و پیشنهادهایش حذف می‌شود.', array_merge($r, ['badge' => 'rec', 'rec' => 1]));
     $f[] = mb_f('wc_helper', 'woo', $S, 'حذف اعلان‌های WooCommerce.com', 'اعلان‌های اتصال به حساب WooCommerce.com و تمدید اشتراک مخفی می‌شود.', array_merge($r, ['badge' => 'rec', 'rec' => 1]));
     $f[] = mb_f('wc_marketplace', 'woo', $S, 'حذف پیشنهادهای بازارچه', 'افزونه‌های پیشنهادی ووکامرس در صفحه‌های محصول و تنظیمات نشان داده نمی‌شود.', array_merge($r, ['badge' => 'rec', 'rec' => 1]));
-    $f[] = mb_f('wc_addons_submenu', 'woo', $S, 'حذف زیرمنوی افزونه‌ها و اشتراک‌ها', 'زیرمنوهای «افزونه‌ها» و «اشتراک‌های من» از منوی ووکامرس برداشته می‌شود.', $r);
     $f[] = mb_f('wc_shipping_reco', 'woo', $S, 'حذف پیشنهاد روش‌های ارسال', 'کادر پیشنهاد افزونه‌های ارسال در تنظیمات حذف می‌شود.', $r);
     $f[] = mb_f('wc_payment_reco', 'woo', $S, 'حذف پیشنهاد درگاه‌های پرداخت', 'کادر پیشنهاد درگاه‌های پرداخت در تنظیمات حذف می‌شود.', $r);
     $f[] = mb_f('wc_payment_providers', 'woo', $S, 'حذف لینک بازارچه از صفحه‌ی پرداخت', 'لینک «افزودن روش پرداخت» به بازارچه در صفحه‌ی پرداخت‌ها پنهان می‌شود.', $r);
-    $f[] = mb_f('wc_status_widget', 'woo', $S, 'حذف ویجت وضعیت ووکامرس از داشبورد', 'کادر وضعیت فروشگاه از صفحه‌ی اصلی پیشخوان برداشته می‌شود.', $r);
-    $f[] = mb_f('wc_setup_widget', 'woo', $S, 'حذف ویجت راه‌اندازی ووکامرس', 'کادر راهنمای راه‌اندازی فروشگاه از داشبورد برداشته می‌شود.', $r);
     $f[] = mb_f('wc_product_editor', 'woo', $S, 'خاموش‌کردن ویرایشگر جدید محصول', 'صفحه‌ی ویرایش محصول به شکل کلاسیک نمایش داده می‌شود.', $r);
     $f[] = mb_f('wc_blocks_backend', 'woo', $S, 'حذف بلوک‌های ووکامرس در پیشخوان', 'استایل بلوک‌های ووکامرس در ویرایشگر برداشته می‌شود.', array_merge($r, ['badge' => 'caution', 'warn' => 'اگر از بلوک‌های سبد خرید و تسویه‌حساب ووکامرس استفاده می‌کنید، ظاهرشان در ویرایشگر به هم می‌ریزد.']));
     $f[] = mb_f('wc_guide_emails', 'woo', 'ایمیل‌ها', 'خاموش‌کردن ایمیل‌های راهنمای ووکامرس', 'ایمیل‌های آموزشی و تبلیغاتی ووکامرس برای مدیر ارسال نمی‌شود.', $r);
@@ -194,28 +413,20 @@ function mb_features_more() {
     $f[] = mb_f('jetpack_promos', 'thirdparty', 'Jetpack', 'حذف تبلیغات و اعلان‌های Jetpack', 'پیام‌های تبلیغاتی و پیشنهادهای نصب Jetpack مخفی می‌شود.', array_merge($JP, ['badge' => 'rec', 'rec' => 1]));
     $f[] = mb_f('jetpack_blaze', 'thirdparty', 'Jetpack', 'غیرفعال‌کردن Blaze', 'ابزار تبلیغات Blaze در پیشخوان نمایش داده نمی‌شود.', $JP);
     $EL = ['requires' => mb_req('elementor/elementor.php', 'المنتور')];
-    $f[] = mb_f('elementor_widget', 'thirdparty', 'المنتور', 'حذف ویجت المنتور از داشبورد', 'کادر خبری المنتور از صفحه‌ی اصلی پیشخوان برداشته می‌شود.', $EL);
-    $f[] = mb_f('elementor_home', 'thirdparty', 'المنتور', 'مخفی‌کردن «خانه» المنتور', 'صفحه‌ی خانه‌ی المنتور از منو برداشته می‌شود و ورودی به قالب‌ها هدایت می‌شود.', $EL);
     $f[] = mb_f('elementor_connect', 'thirdparty', 'المنتور', 'قطع اتصال به حساب Elementor', 'درخواست‌های اتصال به حساب و سرویس‌های ابری المنتور (قالب‌های آنلاین، لایسنس) متوقف می‌شود.', array_merge($EL, ['badge' => 'caution', 'warn' => 'کتابخانه‌ی قالب‌های آنلاین و ویژگی‌های متصل به حساب Pro از کار می‌افتند.']));
     $YO = ['requires' => mb_req('wordpress-seo/wp-seo.php', 'Yoast SEO')];
     $f[] = mb_f('yoast_premium', 'thirdparty', 'Yoast SEO', 'حذف تبلیغات نسخه‌ی پرمیوم', 'اعلان‌ها و منوی تبلیغاتی پرمیوم مخفی می‌شود.', array_merge($YO, ['badge' => 'rec', 'rec' => 1]));
     $f[] = mb_f('yoast_admin_bar', 'thirdparty', 'Yoast SEO', 'حذف منوی Yoast از نوار بالا', 'منوی Yoast از نوار مدیریت برداشته می‌شود.', $YO);
     $f[] = mb_f('yoast_comments', 'thirdparty', 'Yoast SEO', 'حذف کامنت HTML Yoast از صفحه', 'یادداشت تبلیغاتی داخل کد صفحه حذف می‌شود.', array_merge($YO, ['badge' => 'rec', 'rec' => 1]));
-    $f[] = mb_f('yoast_widget', 'thirdparty', 'Yoast SEO', 'حذف ویجت Yoast از داشبورد', 'کادر Yoast از صفحه‌ی اصلی پیشخوان برداشته می‌شود.', $YO);
     $f[] = mb_f('cf7_assets', 'thirdparty', 'Contact Form 7', 'حذف اسکریپت و استایل Contact Form 7', 'فایل‌های افزونه در همه‌ی صفحات حذف می‌شود. فقط اگر فرم ندارید یا خودتان در صفحه‌ی فرم بارگذاری می‌کنید روشن کنید.', array_merge(['requires' => mb_req('contact-form-7/wp-contact-form-7.php', 'Contact Form 7')], ['badge' => 'caution', 'warn' => 'فرم‌ها ممکن است ظاهرشان به هم بریزد یا ارسال نشوند.']));
-    $f[] = mb_f('acf_menu', 'thirdparty', 'ACF و دیگر', 'مخفی‌کردن منوی Advanced Custom Fields', 'منوی ACF از پیشخوان برداشته می‌شود (فیلدها همچنان کار می‌کنند).', ['requires' => mb_req('advanced-custom-fields/acf.php', 'Advanced Custom Fields')]);
     $f[] = mb_f('wpml_meta', 'thirdparty', 'ACF و دیگر', 'حذف برچسب Generator افزونه‌ی WPML', 'نسخه‌ی WPML از کد سایت پنهان می‌شود.', ['requires' => mb_req('sitepress-multilingual-cms/sitepress.php', 'WPML')]);
     $f[] = mb_f('updraftplus_bar', 'thirdparty', 'ACF و دیگر', 'حذف UpdraftPlus از نوار بالا', 'منوی UpdraftPlus از نوار مدیریت برداشته می‌شود.', ['requires' => mb_req('updraftplus/updraftplus.php', 'UpdraftPlus')]);
-    $f[] = mb_f('skyverge_menu', 'thirdparty', 'ACF و دیگر', 'حذف منوی SkyVerge', 'منوی داشبورد SkyVerge که با بعضی افزونه‌های ووکامرس می‌آید پنهان می‌شود.', ['requires' => $WOO]);
-    $f[] = mb_f('wpdesk_widgets', 'thirdparty', 'ACF و دیگر', 'حذف ویجت‌های WP Desk از داشبورد', 'ویجت‌های افزونه‌های WP Desk (فاکتور، فیلدهای تسویه‌حساب و ...) مخفی می‌شود.', ['requires' => $WOO]);
-    $f[] = mb_f('flexible_shipping_menu', 'thirdparty', 'ACF و دیگر', 'حذف منوی «افزونه‌های ارسال» Flexible Shipping', 'زیرمنوی پیشنهادی افزونه‌های ارسال از ووکامرس برداشته می‌شود.', ['requires' => $WOO]);
 
     /* ───── هوش مصنوعی ───── */
     $S = 'وردپرس';
     $f[] = mb_f('wp_ai', 'ai', $S, 'غیرفعال‌سازی هوش مصنوعی وردپرس', 'قابلیت‌های هوش مصنوعی داخلی وردپرس خاموش می‌شود و صفحه‌ی اتصال‌دهنده‌ها (Connectors) هم از منوی تنظیمات برداشته می‌شود.', ['badge' => 'rec', 'rec' => 1]);
     $S = 'افزونه‌ها';
-    $f[] = mb_f('elementor_ai', 'ai', $S, 'غیرفعال‌کردن هوش مصنوعی المنتور', 'دکمه‌ها و ابزارهای AI المنتور در ویرایشگر نمایش داده نمی‌شود.', $EL);
-    $f[] = mb_f('elementor_mcp', 'ai', $S, 'غیرفعال‌کردن MCP المنتور', 'اتصال ابزارهای هوش مصنوعی خارجی به المنتور (MCP) خاموش می‌شود.', $EL);
+    $f[] = mb_f('elementor_ai', 'ai', $S, 'غیرفعال‌کردن هوش مصنوعی المنتور (AI + MCP)', 'دکمه‌ها و ابزارهای AI المنتور و اتصال MCP (ابزارهای هوش مصنوعی خارجی) خاموش می‌شود.', $EL);
     $f[] = mb_f('rankmath_ai', 'ai', $S, 'غیرفعال‌کردن هوش مصنوعی Rank Math', 'ابزار Content AI در Rank Math حذف می‌شود.', ['requires' => mb_req('seo-by-rank-math/rank-math.php', 'Rank Math')]);
     $f[] = mb_f('yoast_ai', 'ai', $S, 'غیرفعال‌کردن هوش مصنوعی Yoast', 'دکمه‌های تولید متن با AI در Yoast حذف می‌شود.', $YO);
     $f[] = mb_f('jetpack_ai', 'ai', $S, 'غیرفعال‌کردن هوش مصنوعی Jetpack', 'دستیار AI در Jetpack خاموش می‌شود.', $JP);

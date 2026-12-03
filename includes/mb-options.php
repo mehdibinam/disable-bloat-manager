@@ -1,10 +1,21 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
+/** برش رشته بدون وابستگی به افزونه‌ی mbstring (هاست‌های بدون mbstring هم کار می‌کنند) */
+function mb_cut($s, $start, $len = null) {
+    if (function_exists('mb_substr')) return mb_substr((string) $s, $start, $len);
+    return _mb_substr((string) $s, $start, $len, 'UTF-8');
+}
+function mb_len($s) {
+    if (function_exists('mb_strlen')) return mb_strlen((string) $s, 'UTF-8');
+    return (int) preg_match_all('/./us', (string) $s);
+}
+
 /** فهرست همه‌ی گزینه‌ها (امکان‌ها و فیلدهای داخل آن‌ها) به‌صورت id => تعریف */
 function mb_option_index() {
     static $index = null;
     if ($index !== null) return $index;
+    mb_load_registry();
     $index = [];
     foreach (mb_features() as $f) {
         $index[$f['id']] = $f;
@@ -26,14 +37,30 @@ function mb_defaults() {
     return $d;
 }
 
+/** پیش‌فرض‌ها یک‌بار ساخته و تا تغییر نسخه کش می‌شوند؛ در فرانت رجیستری لود نمی‌شود */
+function mb_defaults_cached() {
+    static $mem = null;
+    if (is_array($mem)) return $mem;
+    $c = get_option('mb_defaults_cache');
+    if (is_array($c) && isset($c['v'], $c['d']) && $c['v'] === MB_VERSION && is_array($c['d'])) {
+        $mem = $c['d'];
+        return $mem;
+    }
+    $mem = mb_defaults();
+    update_option('mb_defaults_cache', ['v' => MB_VERSION, 'd' => $mem], 'yes');
+    return $mem;
+}
+
 function mb_get_options() {
     $saved = get_option(MB_OPT, []);
     if (!is_array($saved)) $saved = [];
-    return array_merge(mb_defaults(), array_intersect_key($saved, mb_defaults()));
+    $def = mb_defaults_cached();
+    return array_merge($def, array_intersect_key($saved, $def));
 }
 
 /** گزینه‌های یک امکان از نوع checks (ثابت یا پویا) */
 function mb_option_choices($def) {
+    mb_load_registry();
     if (!empty($def['options_cb']) && function_exists($def['options_cb'])) return call_user_func($def['options_cb']);
     return isset($def['options']) ? $def['options'] : [];
 }
@@ -73,6 +100,34 @@ function mb_sanitize_value($id, $value) {
         else $arr = array_values(array_unique(array_slice($arr, 0, 2000)));
         return $arr;
     }
+    if ($type === 'palettes') {
+        $arr = is_array($value) ? $value : json_decode((string) $value, true);
+        if (!is_array($arr)) $arr = [];
+        $out = [];
+        foreach (array_slice($arr, 0, 8) as $p) {
+            if (!is_array($p)) continue;
+            $row = ['name' => mb_cut(sanitize_text_field(isset($p['name']) ? $p['name'] : ''), 0, 40)];
+            foreach (['c1', 'c2', 'c3', 'c4'] as $k) {
+                $c = sanitize_hex_color(isset($p[$k]) ? (string) $p[$k] : '');
+                $row[$k] = $c ? $c : '#124A53';
+            }
+            if ($row['name'] === '') $row['name'] = 'پالت ' . (count($out) + 1);
+            $out[] = $row;
+        }
+        return $out;
+    }
+    if ($type === 'order') {
+        $arr = is_array($value) ? $value : json_decode((string) $value, true);
+        if (!is_array($arr)) $arr = [];
+        $seq = isset($arr['seq']) && is_array($arr['seq']) ? $arr['seq'] : [];
+        $move = isset($arr['move']) && is_array($arr['move']) ? $arr['move'] : [];
+        $seq = array_values(array_unique(array_map('sanitize_text_field', array_map('strval', array_slice($seq, 0, 300)))));
+        $clean = [];
+        foreach (array_slice($move, 0, 300, true) as $k => $v) {
+            $clean[sanitize_text_field((string) $k)] = sanitize_text_field((string) $v);
+        }
+        return ['seq' => $seq, 'move' => $clean];
+    }
     return empty($value) ? 0 : 1;
 }
 
@@ -86,11 +141,14 @@ function mb_save_option($id, $value) {
 }
 
 function mb_reset_options() {
+    mb_load_registry();
     update_option(MB_OPT, mb_defaults());
+    delete_option('mb_defaults_cache');
 }
 
 /** روشن‌کردن گزینه‌های پیشنهادی، بدون دست‌زدن به بقیه */
 function mb_apply_recommended() {
+    mb_load_registry();
     $opts = mb_get_options();
     foreach (mb_features() as $f) {
         if (isset($f['rec'])) $opts[$f['id']] = $f['rec'];
@@ -98,8 +156,10 @@ function mb_apply_recommended() {
     update_option(MB_OPT, $opts);
 }
 
-/** وضعیت نیازمندی‌ها (مثلاً نصب‌بودن ووکامرس) */
+/** وضعیت نیازمندی‌ها (مثلاً نصب‌بودن ووکامرس)؛ در چندسایتی، فعال‌سازی شبکه‌ای هم دیده می‌شود */
 function mb_plugin_active($file) {
     if (!function_exists('is_plugin_active')) require_once ABSPATH . 'wp-admin/includes/plugin.php';
-    return is_plugin_active($file);
+    if (is_plugin_active($file)) return true;
+    if (is_multisite() && function_exists('is_plugin_active_for_network')) return is_plugin_active_for_network($file);
+    return false;
 }
