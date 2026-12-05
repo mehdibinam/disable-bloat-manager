@@ -153,6 +153,15 @@ function mb_apply_recommended() {
     foreach (mb_features() as $f) {
         if (isset($f['rec'])) $opts[$f['id']] = $f['rec'];
     }
+    // ویجت‌های پیشخوان: همه به‌جز وضعیت ووکامرس، ویجت خود افزونه و نمای کلی Rank Math/Yoast
+    $learned = get_option('mb_dash_learned', []);
+    if (is_array($learned) && $learned) {
+        $exclude = ['woocommerce_dashboard_status', 'mb_dash', 'rank-math-overview', 'wpseo-dashboard-overview'];
+        $pick = [];
+        foreach ($learned as $id => $t) if (!in_array($id, $exclude, true)) $pick[] = $id;
+        $opts['dashboard_widgets'] = 1;
+        $opts['dashboard_widgets_pick'] = $pick;
+    }
     update_option(MB_OPT, $opts);
 }
 

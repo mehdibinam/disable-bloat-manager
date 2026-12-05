@@ -208,16 +208,6 @@ function mb_apply_features() {
             wp_deregister_style('wp-view-transitions-admin');
         });
     }
-    if ($on('command_palette')) {
-        add_action('admin_enqueue_scripts', function () {
-            wp_dequeue_script('wp-core-commands');
-            wp_deregister_script('wp-core-commands');
-        });
-        add_action('admin_bar_menu', function ($bar) { $bar->remove_node('command-palette'); }, 999);
-        add_action('enqueue_block_editor_assets', function () {
-            wp_add_inline_style('wp-components', '.editor-header__center .editor-document-bar__shortcut{display:none!important}');
-        });
-    }
     if ($on('revisions')) {
         $num = (int) $o['revisions_num'];
         add_filter('wp_revisions_to_keep', function () use ($num) { return $num; }, 10, 0);

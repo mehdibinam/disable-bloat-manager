@@ -131,7 +131,7 @@ a{color:$c4}a:hover,a:active,a:focus{color:" . mb_shade($c4, -20) . "}
 #wpadminbar{background:$c1;color:$t1}#wpadminbar .ab-item,#wpadminbar a.ab-item,#wpadminbar>#wp-toolbar span.ab-label,#wpadminbar>#wp-toolbar span.noticon{color:$t1}
 #wpadminbar .ab-top-menu>li:hover>.ab-item,#wpadminbar .ab-top-menu>li.hover>.ab-item,#wpadminbar .ab-top-menu>li>.ab-item:focus{background:" . mb_shade($c1, 12) . ";color:$c4}
 .wp-core-ui .button-primary{background:$c2;border-color:$c2;color:$t2}.wp-core-ui .button-primary:hover{background:" . mb_shade($c2, -12) . ";border-color:" . mb_shade($c2, -12) . ";color:$t2}
-input[type=checkbox]:checked::before{color:$c2}.wp-core-ui .button,.wp-core-ui .button-secondary{color:$c2;border-color:$c2}";
+.wp-core-ui .button,.wp-core-ui .button-secondary{color:$c2;border-color:$c2}";
 }
 
 /* ───────────── اعتبارسنجی موبایل ایران ───────────── */
@@ -141,6 +141,43 @@ function mb_ir_mobile($v) {
     $v = preg_replace('/^(\+98|0098|98)/', '0', $v);
     if (preg_match('/^9[0-9]{9}$/', $v)) $v = '0' . $v;
     return preg_match('/^09[0-9]{9}$/', $v) ? $v : '';
+}
+
+/* ───────────── دارک مود ادمین ───────────── */
+function mb_admin_dark_css() {
+    return 'html{background:#1d2327}body.wp-admin{background:#1d2327;color:#c3c4c7}'
+        . '#adminmenu,#adminmenuback,#adminmenuwrap{background:#1d2327}#adminmenu a{color:#c3c4c7}'
+        . '#wpcontent,#wpbody,#wpbody-content,.wrap{background:#1d2327;color:#c3c4c7}'
+        . '#wpfooter{color:#8c8f94}#wpadminbar{background:#1d2327}'
+        . '.postbox,.stuffbox,#poststuff .inside,. metabox-holder{background:#2c3338;color:#c3c4c7;border-color:#3c434a}'
+        . '.postbox .hndle,.stuffbox .hndle,.meta-box-sortables .hndle{background:#2c3338;color:#c3c4c7;border-color:#3c434a}'
+        . 'table.widefat,table.wp-list-table,.wp-list-table td,.wp-list-table th{background:#2c3338;color:#c3c4c7;border-color:#3c434a}'
+        . '.wp-list-table tr:hover td{background:#32373c}.striped>tbody>:nth-child(odd){background:#2a3035}'
+        . 'input[type=text],input[type=password],input[type=email],input[type=number],input[type=search],textarea,select,.wp-core-ui input{background:#2c3338;color:#f0f0f1;border-color:#3c434a}'
+        . '.wp-core-ui .button,.wp-core-ui .button-secondary{background:#2c3338;color:#c3c4c7;border-color:#3c434a}'
+        . 'h1,h2,h3,h4,.wrap h1,.wrap h2{color:#f0f0f1}a{color:#72aee6}a:hover{color:#9ec2f0}'
+        . '#major-publishing-actions,#minor-publishing-actions,.misc-pub-section{background:#2c3338;border-color:#3c434a;color:#c3c4c7}'
+        . '.notice,.updated,.error{background:#2c3338;color:#c3c4c7;border-color:#3c434a}'
+        . '#screen-meta,#screen-meta-links .show-settings{background:#2c3338;color:#c3c4c7}';
+}
+
+/* ───────────── تشخیص دستگاه و مرورگر برای شرایط نمایش ───────────── */
+function mb_vis_device() {
+    $ua = isset($_SERVER['HTTP_USER_AGENT']) ? strtolower((string) $_SERVER['HTTP_USER_AGENT']) : '';
+    if ($ua === '') return 'desktop';
+    if (preg_match('/ipad|tablet|kindle|silk|playbook|android(?!.*mobile)/i', $ua)) return 'tablet';
+    if (function_exists('wp_is_mobile') && wp_is_mobile()) return 'mobile';
+    return 'desktop';
+}
+function mb_vis_browser() {
+    $ua = isset($_SERVER['HTTP_USER_AGENT']) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
+    if (preg_match('/MSIE|Trident/i', $ua)) return 'ie';
+    if (preg_match('/Edg\//i', $ua)) return 'edge';
+    if (preg_match('/OPR\/|Opera/i', $ua)) return 'opera';
+    if (preg_match('/Firefox\//i', $ua)) return 'firefox';
+    if (preg_match('/Chrome\//i', $ua)) return 'chrome';
+    if (preg_match('/Safari\//i', $ua)) return 'safari';
+    return 'other';
 }
 
 /* ───────────── درون‌ریزی/تکثیر/برون‌بری: ابزارها ───────────── */
@@ -483,6 +520,10 @@ function mb_apply_extra($o, $on) {
     if ($on('vazir_front')) {
         $sel = trim(preg_replace('/[^a-zA-Z0-9\s,.#*:\[\]=\-_>+~"\'()]/', '', (string) $o['vazir_selectors']));
         if ($sel === '') $sel = 'body';
+        add_action('admin_head', function () {
+            $u = MB_URL . 'assets/fonts/';
+            echo '<style>@font-face{font-family:"MB Vazirmatn";font-weight:400;font-display:swap;src:url("' . esc_url($u . 'Vazirmatn-Regular.woff2') . '") format("woff2")}@font-face{font-family:"MB Vazirmatn";font-weight:700;font-display:swap;src:url("' . esc_url($u . 'Vazirmatn-Bold.woff2') . '") format("woff2")}body.wp-admin,#wpcontent,#wpbody,#wpbody-content,.wrap,input,textarea,select,button,.wp-core-ui{font-family:"MB Vazirmatn",Tahoma,sans-serif!important}</style>';
+        });
         add_action('wp_head', function () use ($sel) {
             $u = MB_URL . 'assets/fonts/';
             echo '<link rel="preload" href="' . esc_url($u . 'Vazirmatn-Regular.woff2') . '" as="font" type="font/woff2" crossorigin>';
@@ -507,32 +548,109 @@ function mb_apply_extra($o, $on) {
     }
 
     if ($on('elementor_clickable')) {
-        // قلاب عمومی: برای section/column/container و هر نسخه‌ای از المنتور که سکشن پیشرفته دارد
-        $ctl = function ($el, $section_id = '') {
+        // قلاب‌های دقیقِ سازگار با المنتور (مطابق افزونه‌ی مرجعِ کارکرد):
+        // section/column از section_advanced و بقیه (ویجت‌ها و container) از common/_section_style
+        $ctl = function ($el) {
             if (!is_object($el) || !method_exists($el, 'get_name')) return;
             if (!in_array($el->get_name(), ['section', 'column', 'container'], true)) return;
-            if (!in_array($section_id, ['section_advanced', '_section_style'], true)) return;
-            if ($el->get_controls('mb_click_link')) return; // یک‌بار کافی است
+            if ($el->get_controls('mb_click_link')) return;
             $el->start_controls_section('mb_click_section', ['label' => 'لینک کامل (مدیریت کارایی)', 'tab' => \Elementor\Controls_Manager::TAB_ADVANCED]);
-            $el->add_control('mb_click_link', ['label' => 'لینک', 'type' => \Elementor\Controls_Manager::URL, 'dynamic' => ['active' => true], 'placeholder' => 'https://']);
+            $el->add_control('mb_click_link', ['label' => 'لینک', 'type' => \Elementor\Controls_Manager::URL, 'dynamic' => ['active' => true], 'placeholder' => 'https://', 'show_external' => true]);
             $el->end_controls_section();
         };
-        add_action('elementor/element/after_section_end', $ctl, 10, 2);
-        foreach (['section', 'column', 'container'] as $type) {
-            add_action("elementor/element/$type/section_advanced/after_section_end", function ($el) use ($ctl) { $ctl($el, 'section_advanced'); }, 10, 1);
-            add_action("elementor/element/$type/before_render", function ($el) {
-                $l = $el->get_settings_for_display('mb_click_link');
-                if (empty($l['url'])) return;
-                $el->add_render_attribute('_wrapper', 'class', 'mb-clickable');
-                $el->add_render_attribute('_wrapper', 'data-mb-href', esc_url($l['url']));
-                if (!empty($l['is_external'])) $el->add_render_attribute('_wrapper', 'data-mb-blank', '1');
-            });
-        }
+        add_action('elementor/element/section/section_advanced/after_section_end', $ctl, 1);
+        add_action('elementor/element/column/section_advanced/after_section_end', $ctl, 1);
+        add_action('elementor/element/container/section_advanced/after_section_end', $ctl, 1);
+        add_action('elementor/element/common/_section_style/after_section_end', $ctl, 1);
+        add_action('elementor/frontend/before_render', function ($el) {
+            if (!is_object($el) || !method_exists($el, 'get_settings_for_display')) return;
+            $l = $el->get_settings_for_display('mb_click_link');
+            if (empty($l['url'])) return;
+            $url = esc_url_raw($l['url']);
+            if (!wp_http_validate_url($url)) return;
+            $el->add_render_attribute('_wrapper', 'class', 'mb-clickable');
+            $el->add_render_attribute('_wrapper', 'data-mb-href', esc_url($url));
+            if (!empty($l['is_external'])) $el->add_render_attribute('_wrapper', 'data-mb-blank', '1');
+        }, 1);
         add_action('wp_footer', function () {
             echo '<style>.mb-clickable{cursor:pointer}</style><script>(function(){function go(el,ev){var u=el.getAttribute("data-mb-href");if(!u)return;if(ev&&(ev.ctrlKey||ev.metaKey||el.getAttribute("data-mb-blank")))window.open(u,"_blank","noopener");else location.href=u}'
                 . 'document.addEventListener("click",function(e){var el=e.target.closest(".mb-clickable");if(!el||e.target.closest("a,button,input,select,textarea,label,summary,[role=button]"))return;go(el,e)});'
                 . 'document.querySelectorAll(".mb-clickable").forEach(function(el){el.setAttribute("role","link");el.setAttribute("tabindex","0");el.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target===el)go(el,e)})})})();</script>';
         });
+    }
+
+    /* شرایط نمایش پیشرفته المنتور (Visibility Conditions) */
+    if ($on('elementor_visibility')) {
+        $vis_ctl = function ($el) {
+            if (!is_object($el) || !method_exists($el, 'get_name')) return;
+            if ($el->get_controls('mb_vis_enabled')) return;
+            $el->start_controls_section('mb_vis_section', ['label' => 'شرایط نمایش (مدیریت کارایی)', 'tab' => \Elementor\Controls_Manager::TAB_ADVANCED]);
+            $el->add_control('mb_vis_enabled', ['label' => 'فعال‌سازی شرایط نمایش', 'type' => \Elementor\Controls_Manager::SWITCHER, 'return_value' => 'yes', 'default' => '']);
+            $el->add_control('mb_vis_action', ['label' => 'وقتی شرایط برقرار است', 'type' => \Elementor\Controls_Manager::SELECT, 'default' => 'hide', 'options' => ['hide' => 'مخفی شود', 'show' => 'نمایش داده شود'], 'condition' => ['mb_vis_enabled' => 'yes']]);
+            $el->add_control('mb_vis_logic', ['label' => 'نوع شرط', 'type' => \Elementor\Controls_Manager::SELECT, 'default' => 'all', 'options' => ['all' => 'همه‌ی شرط‌ها', 'any' => 'حداقل یکی'], 'condition' => ['mb_vis_enabled' => 'yes']]);
+            $el->add_control('mb_vis_keep', ['label' => 'نگه‌داشتن HTML (مخفی با CSS)', 'type' => \Elementor\Controls_Manager::SWITCHER, 'return_value' => 'yes', 'default' => '', 'condition' => ['mb_vis_enabled' => 'yes']]);
+            $el->add_control('mb_vis_login', ['label' => 'وضعیت ورود', 'type' => \Elementor\Controls_Manager::SELECT, 'default' => '', 'options' => ['' => '—', 'in' => 'کاربر واردشده', 'out' => 'مهمان (واردنشده)'], 'condition' => ['mb_vis_enabled' => 'yes']]);
+            $roles = [];
+            if (function_exists('wp_roles')) foreach (wp_roles()->names as $rk => $rn) $roles[$rk] = translate_user_role($rn);
+            $el->add_control('mb_vis_roles', ['label' => 'نقش کاربر', 'type' => \Elementor\Controls_Manager::SELECT2, 'multiple' => true, 'options' => $roles, 'condition' => ['mb_vis_enabled' => 'yes']]);
+            $el->add_control('mb_vis_devices', ['label' => 'دستگاه', 'type' => \Elementor\Controls_Manager::SELECT2, 'multiple' => true, 'options' => ['desktop' => 'دسکتاپ', 'tablet' => 'تبلت', 'mobile' => 'موبایل'], 'condition' => ['mb_vis_enabled' => 'yes']]);
+            $el->add_control('mb_vis_browser', ['label' => 'مرورگر', 'type' => \Elementor\Controls_Manager::SELECT2, 'multiple' => true, 'options' => ['chrome' => 'Chrome', 'firefox' => 'Firefox', 'safari' => 'Safari', 'edge' => 'Edge', 'opera' => 'Opera', 'ie' => 'IE'], 'condition' => ['mb_vis_enabled' => 'yes']]);
+            $el->add_control('mb_vis_from', ['label' => 'از تاریخ', 'type' => \Elementor\Controls_Manager::DATE_TIME, 'condition' => ['mb_vis_enabled' => 'yes']]);
+            $el->add_control('mb_vis_to', ['label' => 'تا تاریخ', 'type' => \Elementor\Controls_Manager::DATE_TIME, 'condition' => ['mb_vis_enabled' => 'yes']]);
+            $el->add_control('mb_vis_days', ['label' => 'روزهای هفته', 'type' => \Elementor\Controls_Manager::SELECT2, 'multiple' => true, 'options' => ['sat' => 'شنبه', 'sun' => 'یکشنبه', 'mon' => 'دوشنبه', 'tue' => 'سه‌شنبه', 'wed' => 'چهارشنبه', 'thu' => 'پنجشنبه', 'fri' => 'جمعه'], 'condition' => ['mb_vis_enabled' => 'yes']]);
+            $el->add_control('mb_vis_url', ['label' => 'آدرس صفحه شامل', 'type' => \Elementor\Controls_Manager::TEXT, 'placeholder' => 'مثلاً /shop', 'condition' => ['mb_vis_enabled' => 'yes']]);
+            $el->end_controls_section();
+        };
+        add_action('elementor/element/section/section_advanced/after_section_end', $vis_ctl, 2);
+        add_action('elementor/element/column/section_advanced/after_section_end', $vis_ctl, 2);
+        add_action('elementor/element/container/section_advanced/after_section_end', $vis_ctl, 2);
+        add_action('elementor/element/common/_section_style/after_section_end', $vis_ctl, 2);
+
+        $eval = function ($el) {
+            $s = $el->get_settings_for_display();
+            if (empty($s['mb_vis_enabled']) || $s['mb_vis_enabled'] !== 'yes') return null;
+            $checks = [];
+            if (!empty($s['mb_vis_login'])) $checks[] = ($s['mb_vis_login'] === 'in') === is_user_logged_in();
+            if (!empty($s['mb_vis_roles'])) {
+                $u = wp_get_current_user();
+                $checks[] = (bool) array_intersect((array) $s['mb_vis_roles'], (array) $u->roles);
+            }
+            if (!empty($s['mb_vis_devices'])) $checks[] = in_array(mb_vis_device(), (array) $s['mb_vis_devices'], true);
+            if (!empty($s['mb_vis_browser'])) $checks[] = in_array(mb_vis_browser(), (array) $s['mb_vis_browser'], true);
+            $now = current_time('timestamp');
+            if (!empty($s['mb_vis_from'])) $checks[] = $now >= strtotime($s['mb_vis_from']);
+            if (!empty($s['mb_vis_to'])) $checks[] = $now <= strtotime($s['mb_vis_to']);
+            if (!empty($s['mb_vis_days'])) {
+                $map = ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'];
+                $checks[] = in_array($map[(int) current_time('w')], (array) $s['mb_vis_days'], true);
+            }
+            if (!empty($s['mb_vis_url'])) {
+                $uri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '';
+                $checks[] = strpos($uri, (string) $s['mb_vis_url']) !== false;
+            }
+            if (!$checks) return null;
+            $met = ($s['mb_vis_logic'] === 'any') ? in_array(true, $checks, true) : !in_array(false, $checks, true);
+            return ($s['mb_vis_action'] === 'show') ? !$met : $met;
+        };
+        foreach (['section', 'container', 'column', 'widget', 'repeater'] as $t) {
+            add_filter("elementor/frontend/$t/should_render", function ($should, $el) use ($eval) {
+                if (!$should || !is_object($el) || !method_exists($el, 'get_settings_for_display')) return $should;
+                $hide = $eval($el);
+                if ($hide === null) return $should;
+                $s = $el->get_settings_for_display();
+                if (!empty($s['mb_vis_keep']) && $s['mb_vis_keep'] === 'yes') return $should;
+                return $hide ? false : $should;
+            }, 99999, 2);
+        }
+        add_action('elementor/frontend/before_render', function ($el) use ($eval) {
+            if (!is_object($el) || !method_exists($el, 'get_settings_for_display')) return;
+            $hide = $eval($el);
+            if ($hide !== true) return;
+            $s = $el->get_settings_for_display();
+            if (empty($s['mb_vis_keep']) || $s['mb_vis_keep'] !== 'yes') return;
+            $el->add_render_attribute('_wrapper', 'class', 'mb-vis-hidden');
+            $el->add_render_attribute('_wrapper', 'style', 'display:none!important');
+        }, 999);
     }
 
     if ($on('iran_phone_elementor')) {
@@ -638,6 +756,16 @@ function mb_apply_extra($o, $on) {
         });
     }
 
+    if ($on('remove_author_link')) {
+        add_filter('the_author_posts_link', function ($link) {
+            return '<span class="author">' . esc_html(get_the_author()) . '</span>';
+        }, 99);
+    }
+
+    if ($on('admin_dark')) {
+        add_action('admin_head', function () { echo '<style id="mb-admin-dark">' . mb_admin_dark_css() . '</style>'; }, 99);
+    }
+
     if ($on('image_sizes_off')) add_filter('intermediate_image_sizes_advanced', function () { return []; }, 999);
     if ($on('big_image_off')) add_filter('big_image_size_threshold', '__return_false');
 
@@ -736,7 +864,6 @@ function mb_apply_extra($o, $on) {
         });
     }
 
-    mb_bench_hook();
 
     if (!isset($o['mb_dash_widget']) || $on('mb_dash_widget')) {
         add_action('wp_dashboard_setup', function () {
@@ -773,54 +900,9 @@ function mb_render_dash_widget() {
     echo '<p style="margin:12px 0 0"><a class="button button-primary" href="' . esc_url(admin_url('options-general.php?page=' . MB_SLUG)) . '">باز کردن تنظیمات</a></p></div>';
 }
 
-/* ───────────── اندازه‌گیری قبل/بعد (نمونه‌گیری سبک، فقط هنگام اندازه‌گیری فعال) ───────────── */
-function mb_bench_state() {
-    $s = get_option('mb_bench', []);
-    return is_array($s) ? $s : [];
-}
-function mb_bench_hook() {
-    $s = mb_bench_state();
-    if (empty($s['phase']) || $s['phase'] === 'off') return;
-    if (is_admin() || wp_doing_ajax() || wp_doing_cron()) return;
-    if (count(isset($s['samples']) ? $s['samples'] : []) >= 12) return;
-    if (time() - (int) (isset($s['started']) ? $s['started'] : 0) > 900) return;
-    $phase = $s['phase'];
-    add_action('shutdown', function () use ($phase) {
-        if (function_exists('is_feed') && (is_feed() || is_embed())) return;
-        global $wpdb;
-        $row = [
-            'ms' => (int) round((microtime(true) - WP_START_TIMESTAMP) * 1000),
-            'q' => (int) $wpdb->num_queries,
-            'mem' => round(memory_get_peak_usage(true) / 1048576, 1),
-        ];
-        $cur = mb_bench_state();
-        if (empty($cur['phase']) || $cur['phase'] !== $phase || count($cur['samples']) >= 12) return;
-        $cur['samples'][] = $row;
-        update_option('mb_bench', $cur, 'yes');
-    }, 0);
-}
-/** میانگین نمونه‌ها برای نمایش در پنل */
-function mb_bench_summary() {
-    $s = mb_bench_state();
-    $out = ['phase' => isset($s['phase']) ? $s['phase'] : 'off', 'before' => null, 'after' => null, 'n' => 0];
-    foreach (['before', 'after'] as $k) {
-        if (!empty($s[$k]) && is_array($s[$k])) {
-            $n = count($s[$k]);
-            $sum = ['ms' => 0, 'q' => 0, 'mem' => 0];
-            foreach ($s[$k] as $r) { $sum['ms'] += (int) $r['ms']; $sum['q'] += (int) $r['q']; $sum['mem'] += (float) $r['mem']; }
-            $out[$k] = ['ms' => (int) round($sum['ms'] / $n), 'q' => (int) round($sum['q'] / $n), 'mem' => round($sum['mem'] / $n, 1), 'n' => $n];
-        }
-    }
-    $out['n'] = count(isset($s['samples']) ? $s['samples'] : []);
-    return $out;
-}
-
-/* ───────────── وودمارت: حذف لینک نویسنده ─────────────
- * افزونه‌ها قبل از قالب بارگذاری می‌شوند؛ پس اگر قالب تابع را pluggable تعریف کرده باشد،
- * نسخه‌ی ما (بدون لینک) جایگزین آن می‌شود. بدون دست‌زدن به فایل‌های قالب.
- */
-$mb_woo_o = mb_get_options();
-if (!empty($mb_woo_o['woodmart_author_link']) && !function_exists('woodmart_post_meta_author')) {
+/* ───────────── حذف لینک نویسنده (عمومی + تشخیص هوشمند وودمارت) ───────────── */
+$mb_author_o = mb_get_options();
+if (!empty($mb_author_o['remove_author_link']) && get_option('template') === 'woodmart' && !function_exists('woodmart_post_meta_author')) {
     function woodmart_post_meta_author($avatar = true, $label = 'short', $author_name = true, $size = 18) {
         if ('short' === $label) {
             echo '<span>' . esc_html__('By', 'woodmart') . '</span>';
@@ -835,4 +917,4 @@ if (!empty($mb_woo_o['woodmart_author_link']) && !function_exists('woodmart_post
         }
     }
 }
-unset($mb_woo_o);
+unset($mb_author_o);

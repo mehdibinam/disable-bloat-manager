@@ -41,7 +41,11 @@ function mb_groups() {
  */
 function mb_features() {
     static $f = null;
-    if ($f !== null) return $f;
+    static $loc = null;
+    $cur = function_exists('get_locale') ? get_locale() : '';
+    if ($f !== null && $loc === $cur) return $f;
+    $loc = $cur;
+    $f = null;
 
     $f = [
 
@@ -120,9 +124,6 @@ function mb_features() {
          'tip' => 'ویجت‌های خبر وردپرس، پیش‌نویس سریع، فعالیت و سلامت سایت (و ویجت‌های راه‌اندازی ووکامرس) از صفحه‌ی اصلی پیشخوان برداشته می‌شوند.'],
         ['id' => 'view_transitions', 'cat' => 'admin', 'section' => 'سرعت پیشخوان', 'title' => 'حذف انیمیشن جابه‌جایی صفحه‌ها در پیشخوان',
          'tip' => 'افکت محو‌شدن هنگام رفتن از یک صفحه‌ی پیشخوان به صفحه‌ی دیگر را حذف می‌کند.'],
-        ['id' => 'command_palette', 'cat' => 'admin', 'section' => 'سرعت پیشخوان', 'title' => 'حذف جستجوی سریع پیشخوان (Command Palette)',
-         'tip' => 'پنجره‌ی جستجوی میان‌بر که با Ctrl+K در پیشخوان و ویرایشگر باز می‌شود را حذف می‌کند.'],
-
         ['id' => 'revisions', 'cat' => 'admin', 'section' => 'ذخیره‌ی نوشته‌ها', 'title' => 'محدود‌کردن نسخه‌های پیشین نوشته‌ها', 'badge' => 'rec', 'rec' => 1,
          'tip' => 'وردپرس از هر ویرایش یک نسخه نگه می‌دارد و دیتابیس سنگین می‌شود. با این گزینه فقط چند نسخه‌ی آخر می‌ماند. عدد ۰ یعنی هیچ نسخه‌ای ذخیره نشود.',
          'fields' => [

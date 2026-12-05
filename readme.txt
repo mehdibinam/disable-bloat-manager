@@ -4,7 +4,7 @@ Tags: performance, bloat, security, woocommerce, persian
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.6.0
 License: Source-available (see LICENSE)
 
 مجموعه‌ی دسته‌بندی‌شده برای خاموش‌کردن بخش‌های اضافه‌ی وردپرس، ووکامرس و افزونه‌ها، همراه با امنیت و کنترل دامنه‌های بیرونی.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: مدیریت کارایی وردپرس
  * Description: مجموعه‌ی دسته‌بندی‌شده برای غیرفعال‌کردن بخش‌های اضافه‌ی وردپرس، ووکامرس و افزونه‌ها.
- * Version: 2.5.0
+ * Version: 2.6.0
  * Author: Mehdi Binam
  * Author URI: https://t.me/Mehdibinam
  * Plugin URI: https://github.com/mehdibinam/disable-bloat-manager
@@ -14,8 +14,8 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('MB_VERSION', '2.5.0');
-define('MB_DB_VERSION', 3);
+define('MB_VERSION', '2.6.0');
+define('MB_DB_VERSION', 4);
 define('MB_REPO', 'https://github.com/mehdibinam/disable-bloat-manager');
 define('MB_FILE', __FILE__);
 define('MB_DIR', plugin_dir_path(__FILE__));
@@ -52,6 +52,10 @@ if (mb_is_admin_context()) {
     require_once MB_DIR . 'includes/mb-updater.php';
 }
 
+// بارگذاری ترجمه زودهنگام (قبل از ساخته‌شدن قابلیت‌ها) تا عنوان‌ها با زبان سایت ترجمه شوند
+if (function_exists('load_plugin_textdomain')) {
+    load_plugin_textdomain('disable-bloat-manager', false, dirname(plugin_basename(MB_FILE)) . '/languages');
+}
 add_action('init', function () { load_plugin_textdomain('disable-bloat-manager', false, dirname(plugin_basename(MB_FILE)) . '/languages'); });
 
 register_activation_hook(__FILE__, 'mb_activate');
@@ -73,6 +77,7 @@ add_action('admin_init', function () {
     mb_stats_install();
     mb_stats_migrate_option();
     mb_migrate_250();
+    mb_migrate_260();
     delete_option('mb_defaults_cache');
     update_option('mb_db_version', MB_DB_VERSION, false);
 }, 1);
@@ -142,6 +147,42 @@ function mb_migrate_250() {
     update_option(MB_OPT, $o);
 }
 
+/**
+ * مهاجرت ۲٫۶: فیچرهای حذف/ادغام‌شده به معادل خود منتقل می‌شوند تا رفتار کاربر حفظ شود.
+ */
+function mb_migrate_260() {
+    $o = get_option(MB_OPT, []);
+    if (!is_array($o)) $o = [];
+
+    // «بستن دیدگاه نوشته‌های قدیمی» و «صفحه‌بندی دیدگاه‌ها» → تنظیمات خود وردپرس
+    if (!empty($o['close_comments'])) {
+        update_option('close_comments_for_old_posts', 1);
+        update_option('close_comments_days_old', isset($o['close_comments_days']) ? (int) $o['close_comments_days'] : 28);
+    }
+    if (!empty($o['paginate_comments'])) {
+        update_option('page_comments', 1);
+        update_option('comments_per_page', isset($o['paginate_comments_num']) ? (int) $o['paginate_comments_num'] : 20);
+    }
+
+    // «ابزارک‌های ووکامرس» → انتخاب‌گر هوشمند ابزارک‌ها
+    if (!empty($o['wc_widgets'])) {
+        $wc = ['WC_Widget_Products', 'WC_Widget_Product_Categories', 'WC_Widget_Product_Tag_Cloud', 'WC_Widget_Cart', 'WC_Widget_Layered_Nav', 'WC_Widget_Layered_Nav_Filters', 'WC_Widget_Price_Filter', 'WC_Widget_Product_Search', 'WC_Widget_Recently_Viewed', 'WC_Widget_Recent_Reviews', 'WC_Widget_Top_Rated_Products', 'WC_Widget_Rating_Filter'];
+        $pick = isset($o['widgets_pick']) && is_array($o['widgets_pick']) ? $o['widgets_pick'] : [];
+        $o['widgets_pick'] = array_values(array_unique(array_merge($pick, $wc)));
+    }
+
+    // «Command Palette» و «UpdraftPlus/Yoast در نوار بالا» → مدیریت منوها
+    $bar = isset($o['menus_bar']) && is_array($o['menus_bar']) ? $o['menus_bar'] : [];
+    if (!empty($o['command_palette'])) { $bar[] = 'b:command-palette'; $bar[] = 'b:wp-command-palette'; }
+    if (!empty($o['updraftplus_bar'])) $bar[] = 'b:updraftplus';
+    if (!empty($o['yoast_admin_bar'])) $bar[] = 'b:wpseo-menu';
+    $o['menus_bar'] = array_values(array_unique($bar));
+
+    // «حذف لینک نویسنده وودمارت» → قابلیت عمومی حذف لینک نویسنده
+    if (!empty($o['woodmart_author_link'])) $o['remove_author_link'] = 1;
+
+    update_option(MB_OPT, $o);
+}
 // لینک «تنظیمات» کنار «غیرفعال‌سازی» در صفحه‌ی افزونه‌ها
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), function ($links) {
     $url = admin_url('options-general.php?page=' . MB_SLUG);

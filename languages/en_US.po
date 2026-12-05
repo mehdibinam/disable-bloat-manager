@@ -1,14 +1,23 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Disable Bloat Manager 2.5.0\n"
+"Project-Id-Version: Disable Bloat Manager 2.6.0\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid ""
+msgstr ""
+
+msgid " آماده است."
+msgstr ""
+
 msgid " آماده است. برای به‌روزرسانی کلیک کنید."
 msgstr " is ready. Click to update."
+
+msgid " هم اجرا می‌شود."
+msgstr ""
 
 msgid " هم اجرا می‌شود. بهتر است فقط در یکی از آن‌ها روشن باشد تا تداخل پیش نیاید."
 msgstr ". Keep it enabled in only one to avoid conflicts."
@@ -28,8 +37,17 @@ msgstr "Yoast SEO"
 msgid "«حذف فونت‌های گوگل» خاموش شد (با میزبانی محلی ناسازگار است)."
 msgstr "\"Remove Google fonts\" was turned off (incompatible with self-hosting)."
 
+msgid "«حذف فونت‌های گوگل» خاموش شد."
+msgstr "\"Remove Google fonts\" was turned off."
+
 msgid "«میزبانی محلی فونت گوگل» خاموش شد (با حذف فونت‌ها ناسازگار است)."
 msgstr "\"Self-host Google fonts\" was turned off (incompatible with removal)."
+
+msgid "«میزبانی محلی فونت گوگل» خاموش شد."
+msgstr "\"Self-host Google fonts\" was turned off."
+
+msgid "» روشن است، غیرفعال است."
+msgstr "\" is on, this is disabled."
 
 msgid "» پیدا شد."
 msgstr "\"."
@@ -42,6 +60,9 @@ msgstr "Custom login URL"
 
 msgid "آدرس ولت (USDT/ETH)"
 msgstr "Wallet address (USDT/ETH)"
+
+msgid "آدرس ولت (شبکه پالیگان)"
+msgstr "Wallet address (Polygon network)"
 
 msgid "آدرس‌ها و نوشتار"
 msgstr "URLs & text"
@@ -63,6 +84,9 @@ msgstr "Click \"Measure before\" and open 3-4 site pages; then change settings, 
 
 msgid "ابزارهای وردپرس"
 msgstr "WordPress tools"
+
+msgid "ابزارک کلاسیک"
+msgstr "Classic widgets"
 
 msgid "ابزارک‌ها"
 msgstr "Widgets"
@@ -117,6 +141,9 @@ msgstr "Hidden notices"
 
 msgid "اعمال شود"
 msgstr "Apply"
+
+msgid "اعمال نشد."
+msgstr ""
 
 msgid "اعمال نشد. دوباره تلاش کنید."
 msgstr "Failed. Try again."
@@ -202,8 +229,14 @@ msgstr "Before/after benchmark"
 msgid "انصراف"
 msgstr "Cancel"
 
+msgid "اگر افزونه مشکلی داشت یا پیشنهادی دارید، آن را در بخش Issues گیت‌هاب ثبت کنید (نسخه‌ی وردپرس، نسخه‌ی افزونه و مراحل بروز مشکل را بنویسید)."
+msgstr ""
+
 msgid "اگر افزونه مشکلی داشت، امکانی خراب کار کرد یا پیشنهادی دارید، آن را در بخش Issues گیت‌هاب ثبت کنید. هر چه توضیح دقیق‌تر باشد، زودتر رفع می‌شود (نسخه‌ی وردپرس، نسخه‌ی افزونه و مراحل بروز مشکل را بنویسید)."
 msgstr "If something broke or you have a suggestion, open a GitHub issue. Include WordPress version, plugin version and steps to reproduce."
+
+msgid "اگر این افزونه به کارت آمد و دوستش داشتی، می‌توانی برای حمایت و ادامه‌ی توسعه هر مبلغی که دوست داشتی دونیت کنی."
+msgstr "If this plugin helped you and you liked it, you can donate any amount to support its continued development."
 
 msgid "اگر این افزونه به کارتان آمد، در گیت‌هاب ستاره بدهید"
 msgstr "If this plugin helped you, give it a star on GitHub"
@@ -223,6 +256,9 @@ msgstr "This settings file is invalid."
 msgid "این منو (تنظیمات وردپرس) قابل مخفی‌شدن نیست، چون صفحه‌ی همین افزونه داخل آن است."
 msgstr "This menu (WordPress Settings) cannot be hidden because this plugin lives inside it."
 
+msgid "این منو قابل مخفی‌شدن نیست."
+msgstr ""
+
 msgid "این کار بلافاصله اعمال می‌شود. آیا مطمئن هستید؟"
 msgstr "This applies immediately. Are you sure?"
 
@@ -234,6 +270,9 @@ msgstr "Overlaps with \""
 
 msgid "با انتخاب هر نسخه، بسته‌ی آن از گیت‌هاب نصب می‌شود. قبل از دانگرید از تنظیمات برون‌بری بگیرید."
 msgstr "Selecting a version installs its package from GitHub. Export your settings before rolling back."
+
+msgid "با سپاس فراوان از همراهی و حمایت ارزشمند شما"
+msgstr "With sincere thanks for your valuable support"
 
 msgid "بار"
 msgstr "times"
@@ -258,6 +297,9 @@ msgstr "Reset settings"
 
 msgid "بازنشانی شود"
 msgstr "Reset"
+
+msgid "بازنشانی نشد."
+msgstr ""
 
 msgid "بازنشانی نشد. دوباره تلاش کنید."
 msgstr "Reset failed. Try again."
@@ -364,6 +406,9 @@ msgstr "Login page background image"
 msgid "تغییر تصویر"
 msgstr "Change image"
 
+msgid "تغییر تصویر لوگوی صفحه ورود"
+msgstr "Custom login logo image"
+
 msgid "تغییر حالت روشن و تیره"
 msgstr "Toggle light/dark mode"
 
@@ -400,11 +445,17 @@ msgstr "Your settings are kept, but a backup is safer."
 msgid "تنظیمات فعلی با مقادیر این فایل جایگزین می‌شوند."
 msgstr "Current settings will be replaced with this file."
 
+msgid "تنظیمات فعلی جایگزین می‌شوند."
+msgstr ""
+
 msgid "تنظیمات پیشنهادی"
 msgstr "Recommended settings"
 
 msgid "تنظیمات پیشنهادی اعمال شد"
 msgstr "Recommended settings applied"
+
+msgid "توسعه‌دهنده: مهدی بینام"
+msgstr "Developer: Mehdi Binam"
 
 msgid "توقف ساخت اندازه‌های میانی تصویر"
 msgstr "Stop generating intermediate image sizes"
@@ -498,6 +549,9 @@ msgstr "Remove comment-reply script"
 
 msgid "حذف اعلان‌های WooCommerce.com"
 msgstr "Remove WooCommerce.com notices"
+
+msgid "حذف افکت بارگذاری ویرایشگر المنتور"
+msgstr "Remove Elementor editor loading effect"
 
 msgid "حذف الگوهای آماده‌ی هسته"
 msgstr "Remove core block patterns"
@@ -598,11 +652,17 @@ msgstr "Remove comment author link"
 msgid "حذف لینک بازارچه از صفحه‌ی پرداخت"
 msgstr "Remove marketplace link from payments"
 
+msgid "حذف لینک فراموشی رمز عبور"
+msgstr "Remove lost-password link"
+
 msgid "حذف لینک فیدها از سربرگ"
 msgstr "Remove feed links from head"
 
 msgid "حذف لینک نوشته‌ی قبلی و بعدی"
 msgstr "Remove previous/next post links"
+
+msgid "حذف لینک نویسنده"
+msgstr "Remove author link"
 
 msgid "حذف لینک نویسنده در وودمارت"
 msgstr "Remove author link in Woodmart"
@@ -626,6 +686,9 @@ msgid "حذف هشدار مرورگر قدیمی"
 msgstr "Remove old browser nag"
 
 msgid "حذف ویجت‌های صفحه‌ی اصلی پیشخوان"
+msgstr "Remove dashboard widgets"
+
+msgid "حذف ویجت‌های پیشخوان"
 msgstr "Remove dashboard widgets"
 
 msgid "حذف پارامتر e_search_props از آدرس‌ها"
@@ -661,11 +724,17 @@ msgstr "Remove Yoast HTML comments"
 msgid "حذف کران روزانه‌ی سلامت سایت"
 msgstr "Remove Site Health cron"
 
+msgid "حذف کوئری انتهای جستجو"
+msgstr "Remove search URL query"
+
 msgid "حذف یادآوری صفحه‌ی حریم خصوصی"
 msgstr "Remove privacy policy nag"
 
 msgid "حساسیت بالا"
 msgstr "High risk"
+
+msgid "حمایت از توسعه دهنده"
+msgstr "Support the developer"
 
 msgid "حمایت از توسعه‌ی افزونه"
 msgstr "Support the plugin"
@@ -715,11 +784,17 @@ msgstr "Disable new product editor"
 msgid "خروج خودکار از حالت تمام‌صفحه"
 msgstr "Exit fullscreen editor mode"
 
+msgid "دارک مود ادمین"
+msgstr "Admin dark mode"
+
 msgid "دانگرید"
 msgstr "Rollback"
 
 msgid "دانگرید (بازگشت به نسخه‌ی قبلی)"
 msgstr "Rollback (previous version)"
+
+msgid "دانگرید (۵ نسخه‌ی آخر)"
+msgstr "Rollback (last 5 versions)"
 
 msgid "دانگرید به نسخه‌ی "
 msgstr "Roll back to "
@@ -861,6 +936,9 @@ msgstr "Admin speed"
 
 msgid "سپاس از حمایت شما"
 msgstr "Thank you for your support"
+
+msgid "شرایط نمایش پیشرفته (Visibility Conditions)"
+msgstr "Advanced visibility conditions"
 
 msgid "شماره کارت بلوبانک"
 msgstr "Blubank card number"
@@ -1012,6 +1090,9 @@ msgstr "Settings export downloaded"
 msgid "فایل خارجی حذف‌شده"
 msgstr "External files removed"
 
+msgid "فروشگاه"
+msgstr ""
+
 msgid "فروشگاه (سمت بازدیدکننده)"
 msgstr "Storefront (frontend)"
 
@@ -1054,6 +1135,9 @@ msgstr "Could not fetch releases."
 msgid "فهرست نسخه‌ها دریافت نشد. اتصال به گیت‌هاب را بررسی کنید."
 msgstr "Could not fetch releases. Check GitHub connectivity."
 
+msgid "فهرست پیشنهادها خالی می‌شود و دوباره یاد گرفته می‌شود."
+msgstr ""
+
 msgid "فهرست پیشنهادهای شناسایی‌شده خالی می‌شود و دوباره از نو یاد گرفته می‌شود."
 msgstr "Detected suggestions will be cleared and re-learned."
 
@@ -1065,6 +1149,9 @@ msgstr "Fonts & plugins"
 
 msgid "فونت وزیرمتن در سایت"
 msgstr "Vazirmatn font on frontend"
+
+msgid "فونت وزیرمتن در سایت و پیشخوان"
+msgstr "Vazirmatn font on site & admin"
 
 msgid "فونت‌های گوگل"
 msgstr "Google fonts"
@@ -1219,6 +1306,9 @@ msgstr "Admin sidebar menus"
 msgid "موارد نوار مدیریت که مخفی شوند"
 msgstr "Admin bar items to hide"
 
+msgid "مورد «نیازمند بررسی» هستند؛ بعد از اعمال سایت را ببینید."
+msgstr ""
+
 msgid "مورد از آن‌ها «نیازمند بررسی» هستند و ممکن است ظاهر یا کارکرد سایت را تغییر بدهند. بعد از اعمال، سایت را یک بار ببینید."
 msgstr "of them are \"review needed\" and may change site appearance or behavior. Check the site afterwards."
 
@@ -1357,6 +1447,9 @@ msgstr "Failed logins locked"
 msgid "وضعیت امکان‌های فعال و اطلاعات سایت."
 msgstr "Status of active features and site info."
 
+msgid "وقتی «"
+msgstr "When \""
+
 msgid "ووکامرس"
 msgstr "WooCommerce"
 
@@ -1374,6 +1467,9 @@ msgstr "Block editor (Gutenberg)"
 
 msgid "ویرایشگر و ابزارک‌ها"
 msgstr "Editor & widgets"
+
+msgid "پالت"
+msgstr ""
 
 msgid "پالت جدید"
 msgstr "New palette"
@@ -1441,6 +1537,9 @@ msgstr "pixels"
 msgid "چه کسانی می‌توانند از REST API استفاده کنند؟"
 msgstr "Who can use the REST API?"
 
+msgid "چیزی پیدا نشد."
+msgstr ""
+
 msgid "چیزی پیدا نشد. کلمه‌ی ساده‌تری بنویسید، مثلاً «فید» یا «دیدگاه»."
 msgstr "Nothing found. Try a simpler word, e.g. \"feed\" or \"comments\"."
 
@@ -1449,6 +1548,9 @@ msgstr "Decrease"
 
 msgid "کتابخانه‌ی رسانه در دسترس نیست."
 msgstr "Media library unavailable."
+
+msgid "کد دعوت"
+msgstr "Invite code"
 
 msgid "کد دعوت بلوبانک"
 msgstr "Blubank invite code"
@@ -1474,8 +1576,17 @@ msgstr "Shorten trash retention"
 msgid "کپی"
 msgstr "Copy"
 
+msgid "کپی آدرس ولت"
+msgstr "Copy wallet address"
+
 msgid "کپی شد"
 msgstr "Copied"
+
+msgid "کپی شماره کارت"
+msgstr "Copy card number"
+
+msgid "کپی کد دعوت"
+msgstr "Copy invite code"
 
 msgid "گزارش تأثیر (۳۰ روز اخیر)"
 msgstr "Impact report (last 30 days)"
@@ -1491,6 +1602,9 @@ msgstr "Sensitive options were not enabled: "
 
 msgid "گزینه‌هایی که الان روشن کرده‌اید خاموش نمی‌شوند."
 msgstr "Options you already enabled stay on."
+
+msgid "گیت‌هاب"
+msgstr "GitHub"
 
 msgid "یادگیری خودکار دامنه‌های خارجی"
 msgstr "Auto-learn external domains"

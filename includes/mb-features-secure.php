@@ -417,6 +417,7 @@ function mb_clean_title($t) {
     $pat = '#<span\b[^>]*class="[^"]*(?:update-plugins|awaiting-mod|plugin-count|pending-count|count-\d+|ab-icon|dashicons|screen-reader-text)[^"]*"[^>]*>(?:(?!<span\b).)*?</span>#is';
     while (preg_match($pat, $t)) $t = preg_replace($pat, '', $t);
     $t = html_entity_decode(wp_strip_all_tags($t), ENT_QUOTES, 'UTF-8');
+    $t = preg_replace('/\([\d۰-۹]+\)|[\d۰-۹]+/u', '', $t);
     return trim(preg_replace('/\s+/u', ' ', $t));
 }
 
@@ -464,7 +465,7 @@ function mb_apply_menus($o) {
                 unset($row['slug']);
             }
             $GLOBALS['mb_menu_snapshot'] = $out;
-        }, 99998);
+        }, PHP_INT_MAX - 2);
 
         // موارد نوار بالا: فقط منوهای سطح اول (زیرمنوها لازم نیست)
         $GLOBALS['mb_bar_nodes'] = [];
@@ -480,59 +481,61 @@ function mb_apply_menus($o) {
         add_action('wp_before_admin_bar_render', function () use ($gather) { global $wp_admin_bar; if ($wp_admin_bar) $gather($wp_admin_bar); }, 1);
     }
 
-    // جابه‌جایی/زیرمجموعه‌کردن منوها (درگ‌دراپ)
+    // جابه‌جایی/زیرمجموعه‌کردن منوها (درگ‌دراپ) — هم در admin_menu و هم admin_head
+    // تا زیرمنوهایی که افزونه‌ها دیر ثبت می‌کنند (مثل Elementor MCP) هم گرفته شوند.
+    $apply_order = function () use ($order) {
+        global $menu, $submenu;
+        foreach ((array) (isset($order['move']) ? $order['move'] : []) as $key => $target) {
+            if (strpos($key, 's:') !== 0) continue;
+            $parts = explode('|', substr($key, 2), 2);
+            if (count($parts) !== 2) continue;
+            list($parent, $slug) = $parts;
+            if ($slug === MB_SLUG) continue;
+            $item = null;
+            foreach ((array) (isset($submenu[$parent]) ? $submenu[$parent] : []) as $i => $s) {
+                if (isset($s[2]) && $s[2] === $slug) { $item = $s; unset($submenu[$parent][$i]); break; }
+            }
+            if (!$item) continue;
+            if ($target === 'root') {
+                $menu[] = [$item[0], isset($item[1]) ? $item[1] : 'read', $slug, '', 'menu-top mb-moved'];
+            } elseif (strpos($target, 'm:') === 0) {
+                $tp = substr($target, 2);
+                $submenu[$tp][] = $item;
+            }
+        }
+        $seq = (array) (isset($order['seq']) ? $order['seq'] : []);
+        if ($seq) {
+            $byKey = [];
+            $rest = [];
+            foreach ((array) $menu as $m) {
+                $slug = isset($m[2]) ? $m[2] : '';
+                if ($slug !== '' && strpos($slug, 'separator') !== 0) $byKey['m:' . $slug] = $m;
+                else $rest[] = $m;
+            }
+            $new = [];
+            foreach ($seq as $k) { if (isset($byKey[$k])) { $new[] = $byKey[$k]; unset($byKey[$k]); } }
+            foreach ($byKey as $m) $new[] = $m;
+            $menu = array_merge($new, $rest);
+        }
+    };
+    $apply_hide = function () use ($hidden) {
+        foreach ($hidden as $k) {
+            if ($k === 'm:options-general.php' || strpos($k, MB_SLUG) !== false) continue;
+            if (strpos($k, 'm:') === 0) remove_menu_page(substr($k, 2));
+            elseif (strpos($k, 's:') === 0) {
+                $parts = explode('|', substr($k, 2), 2);
+                if (count($parts) === 2) remove_submenu_page($parts[0], $parts[1]);
+            }
+        }
+    };
     if (!empty($order['seq']) || !empty($order['move'])) {
-        add_action('admin_menu', function () use ($order) {
-            global $menu, $submenu;
-            // جابه‌جایی زیرمنوها بین منوها یا ارتقا به منوی اصلی
-            foreach ((array) (isset($order['move']) ? $order['move'] : []) as $key => $target) {
-                if (strpos($key, 's:') !== 0) continue;
-                $parts = explode('|', substr($key, 2), 2);
-                if (count($parts) !== 2) continue;
-                list($parent, $slug) = $parts;
-                if ($slug === MB_SLUG || $parent === 'options-general.php' && $slug === MB_SLUG) continue;
-                $item = null;
-                foreach ((array) (isset($submenu[$parent]) ? $submenu[$parent] : []) as $i => $s) {
-                    if (isset($s[2]) && $s[2] === $slug) { $item = $s; unset($submenu[$parent][$i]); break; }
-                }
-                if (!$item) continue;
-                if ($target === 'root') {
-                    $menu[] = [$item[0], isset($item[1]) ? $item[1] : 'read', $slug, '', 'menu-top mb-moved'];
-                } elseif (strpos($target, 'm:') === 0) {
-                    $tp = substr($target, 2);
-                    if ($tp !== $parent) $submenu[$tp][] = $item;
-                    else $submenu[$parent][] = $item;
-                }
-            }
-            // ترتیب منوهای اصلی
-            $seq = (array) (isset($order['seq']) ? $order['seq'] : []);
-            if ($seq) {
-                $byKey = [];
-                $rest = [];
-                foreach ((array) $menu as $m) {
-                    $slug = isset($m[2]) ? $m[2] : '';
-                    if ($slug !== '' && strpos($slug, 'separator') !== 0) $byKey['m:' . $slug] = $m;
-                    else $rest[] = $m;
-                }
-                $new = [];
-                foreach ($seq as $k) { if (isset($byKey[$k])) { $new[] = $byKey[$k]; unset($byKey[$k]); } }
-                foreach ($byKey as $m) $new[] = $m;
-                $menu = array_merge($new, $rest);
-            }
-        }, 99990);
+        add_action('admin_menu', $apply_order, PHP_INT_MAX - 4);
+        add_action('admin_head', $apply_order, PHP_INT_MAX - 1);
     }
-
     if ($hidden) {
-        add_action('admin_menu', function () use ($hidden) {
-            foreach ($hidden as $k) {
-                if ($k === 'm:options-general.php' || strpos($k, MB_SLUG) !== false) continue; // تنظیمات و منوی خود افزونه قابل مخفی‌شدن نیست
-                if (strpos($k, 'm:') === 0) remove_menu_page(substr($k, 2));
-                elseif (strpos($k, 's:') === 0) {
-                    $parts = explode('|', substr($k, 2), 2);
-                    if (count($parts) === 2) remove_submenu_page($parts[0], $parts[1]);
-                }
-            }
-        }, 99999);
+        // مخفی‌سازی بعد از snapshot تا فهرست تنظیمات همه‌ی منوها را نشان دهد
+        add_action('admin_menu', $apply_hide, PHP_INT_MAX);
+        add_action('admin_head', $apply_hide, PHP_INT_MAX);
 
         // مخفی‌سازی = غیرفعال‌سازی: دسترسی مستقیم به صفحه‌ی منوی مخفی هم بسته می‌شود
         add_action('admin_init', function () use ($hidden) {
@@ -563,8 +566,7 @@ function mb_apply_menus($o) {
                 }
             }
         }, 0);
-    }
-    if ($bar) {
+    }    if ($bar) {
         add_action('admin_bar_menu', function ($b) use ($bar) { mb_bar_hide($b, $bar); }, 99999);
         add_action('wp_before_admin_bar_render', function () use ($bar) {
             global $wp_admin_bar;
@@ -604,29 +606,29 @@ function mb_bar_learn_hook() {
     }, 99999);
 }
 
-/** یادگیری هوشمند ویجت‌های داشبورد (ووکامرس، Rank Math و هر افزونه‌ی دیگر) از بازدید واقعی پیشخوان */
+/** یادگیری هوشمند ویجت‌های داشبورد از بازدید واقعی پیشخوان (فهرست هر بار بازسازی می‌شود تا ویجت افزونه‌های حذف‌شده باقی نماند) */
 function mb_dash_learn_hook() {
     if (!is_admin()) return;
     add_action('wp_dashboard_setup', function () {
         $last = (int) get_option('mb_dash_learned_at', 0);
-        if (time() - $last < HOUR_IN_SECONDS) return;
+        if (time() - $last < 10 * MINUTE_IN_SECONDS) return;
         global $wp_meta_boxes;
         if (empty($wp_meta_boxes['dashboard'])) return;
-        $cur = get_option('mb_dash_learned', []);
-        if (!is_array($cur)) $cur = [];
-        $changed = false;
+        $fresh = [];
         foreach ($wp_meta_boxes['dashboard'] as $ctx => $prio) {
             foreach ((array) $prio as $items) {
                 foreach ((array) $items as $id => $box) {
                     if (!is_array($box) || empty($box['title'])) continue;
+                    if ($id === 'mb_dash') continue;
                     $t = mb_clean_title($box['title']);
                     if ($t === '') continue;
-                    if (!isset($cur[$id]) || $cur[$id] !== $t) { $cur[$id] = $t; $changed = true; }
+                    $fresh[$id] = $t;
                 }
             }
         }
-        if ($changed) {
-            update_option('mb_dash_learned', array_slice($cur, 0, 120, true), false);
+        $cur = get_option('mb_dash_learned', []);
+        if (!is_array($cur) || $cur !== $fresh) {
+            update_option('mb_dash_learned', array_slice($fresh, 0, 120, true), false);
             update_option('mb_dash_learned_at', time(), false);
         }
     }, 99999);

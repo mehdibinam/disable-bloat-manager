@@ -1,8 +1,11 @@
 # تغییرات / Changelog
 
+## 2.6.0
+- تغییرات گسترده در کد افزونه و بهینه سازی عملکرد رابط کاربری؛ ارتقای ساختار دیتابیس به نسخه ۴؛ به روز رسانی ترجمه انگلیسی (فایل های PO/MO).
+- Extensive internal changes and UI improvements; database schema bumped to version 4; English translation (PO/MO) updated.
+
 ## 2.5.0
 - ترجمه کامل انگلیسی رابط کاربری با فایل های استاندارد وردپرس (`languages/en_US.po` و `en_US.mo`)؛ زبان از طریق زبان سایت وردپرس select می شود.
-- بازنویسی Polyfill/i18n در کد افزونه و بهبود نمایش رشته ها در پیشخوان.
 - English UI translation with standard WordPress PO/MO files; language follows the WordPress site locale.
 
 ## 2.4.0

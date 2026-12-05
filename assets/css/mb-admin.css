@@ -97,7 +97,7 @@ a.mb-star:hover{filter:brightness(.97)}
 .mb-badge.ext{background:transparent;color:var(--accent-ink);border:1px dashed var(--accent);cursor:help}
 .mb-tip{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1;cursor:help;background:var(--surface2)}
 .mb-tip:hover,.mb-tip:focus-visible{color:#fff;background:var(--primary);border-color:var(--primary)}
-.mb-tipbox{position:fixed;z-index:100002;width:300px;max-width:calc(100vw - 16px);padding:10px 12px;border-radius:10px;background:#0E1621;color:#E7EDF2;border:1px solid #263646;font-size:12.5px;line-height:1.8;text-align:right;box-shadow:0 8px 24px rgba(0,0,0,.28);pointer-events:none}
+.mb-tipbox{position:fixed;z-index:100002;width:max-content;min-width:140px;max-width:300px;padding:10px 12px;border-radius:10px;background:#0E1621;color:#E7EDF2;border:1px solid #263646;font-size:12.5px;line-height:1.8;text-align:right;box-shadow:0 8px 24px rgba(0,0,0,.28);pointer-events:none}
 .mb-tipbox[hidden]{display:none}
 .mb-layer{position:fixed;inset:0;z-index:100000;pointer-events:none}
 .mb-layer .mb-modal-bg{pointer-events:auto}
@@ -358,3 +358,43 @@ a.mb-star:hover{filter:brightness(.97)}
 .mb-pal-name{max-width:160px}
 .mb-pal-c{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
 .mb-pal-c .mb-clr{width:30px;height:30px;padding:2px}
+
+/* ───── ۲٫۶: سلکتور بدون سرریز، دکمه‌های قطعه‌ای، درگ منو، حمایت ───── */
+.mb-sel{max-width:100%}
+.mb-fld.wide .mb-sel{width:100%;min-width:0}
+.mb-extra>.mb-fld.wide{flex:1 0 100%}
+.mb-btns{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mb-seg{border:0;background:var(--surface2);color:var(--text);padding:8px 16px;cursor:pointer;font-size:12.5px;border-inline-start:1px solid var(--line)}
+.mb-seg:first-child{border-inline-start:0}
+.mb-seg.on{background:var(--primary);color:#fff;font-weight:600}
+.mb-seg:hover:not(.on){background:var(--primary-soft)}
+.mb-btns.is-disabled{opacity:.5;pointer-events:none}
+.mb-toggle-all{min-width:88px}
+.mb-tree-head{display:inline-flex;align-items:center;gap:4px;cursor:grab}
+.mb-tree-head .mb-grip{display:inline-flex;color:var(--muted)}
+.mb-tree-head.dragging{opacity:.4}
+.mb-hn .mb-found-r .mb-hn-t{flex:1}
+.mb-hn .mb-found-r .mb-ibtn{margin-inline-start:auto}
+
+/* پاپ‌آپ حمایت از توسعه‌دهنده */
+.mb-sup-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--primary);color:#fff;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.mb-sup-dev{display:flex;align-items:center;gap:8px;font-weight:700}
+.mb-sup-dev svg{stroke:var(--accent)}
+.mb-sup-gh{display:inline-flex;align-items:center;gap:6px;color:#fff;background:rgba(255,255,255,.16);border-radius:8px;padding:5px 10px;font-size:12px;text-decoration:none}
+.mb-sup-gh:hover{background:rgba(255,255,255,.28)}
+.mb-sup-msg{display:flex;align-items:flex-start;gap:8px;background:var(--accent-soft);color:var(--accent-ink);border-radius:10px;padding:12px 14px;line-height:1.9;margin-bottom:12px}
+.mb-sup-msg svg{flex:none;margin-top:3px;stroke:var(--danger);fill:var(--danger)}
+.mb-sup-box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;background:var(--surface)}
+.mb-sup-box.crypto{border-color:var(--accent)}
+.mb-sup-box-h{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px}
+.mb-sup-box-h svg{color:var(--primary)}
+.mb-tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 8px;margin-inline-start:auto}
+.mb-tag.blue{background:#E2EFF1;color:#124A53}
+.mb-tag.yellow{background:var(--accent-soft);color:var(--accent-ink)}
+.mb-sup-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.mb-sup-lbl{color:var(--muted);font-size:12px;min-width:64px}
+.mb-sup-val{flex:1;font-weight:700;font-family:ui-monospace,Consolas,monospace;font-size:15px;letter-spacing:1px;word-break:break-all}
+.mb-sup-val.small{font-size:12px;letter-spacing:0}
+.mb-btn.block{width:100%;justify-content:center}
+.mb-sup-th{text-align:center;color:var(--muted);margin:14px 0 0;line-height:1.9}
+.mb-modal h3 .mb-ibtn{margin-inline-start:auto}

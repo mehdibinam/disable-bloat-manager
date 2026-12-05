@@ -83,16 +83,6 @@ function mb_apply_more($o, $on) {
             foreach ($types as $t) { remove_post_type_support($t, 'comments'); remove_post_type_support($t, 'trackbacks'); }
         }, 100);
     }
-    if ($on('close_comments')) {
-        $d = (int) $o['close_comments_days'];
-        add_filter('pre_option_close_comments_for_old_posts', '__return_true');
-        add_filter('pre_option_close_comments_days_old', function () use ($d) { return $d; });
-    }
-    if ($on('paginate_comments')) {
-        $n = (int) $o['paginate_comments_num'];
-        add_filter('pre_option_page_comments', '__return_true');
-        add_filter('pre_option_comments_per_page', function () use ($n) { return $n; });
-    }
     if ($on('default_ping_status')) {
         add_filter('pre_option_default_ping_status', function () { return 'closed'; });
         add_filter('pre_option_default_pingback_flag', '__return_zero');
@@ -157,7 +147,7 @@ function mb_apply_more($o, $on) {
                . 'var src=id||cls;'
                . 'if(!src)src=(el.textContent||"").replace(/[0-9\u06F0-\u06F9]+/g,"#").replace(/\s+/g," ").trim().slice(0,160);'
                . 'return h(src)}'
-               . 'document.querySelectorAll(".notice,.updated,.error,.update-nag").forEach(function(el){if(el.classList.contains("mb-keep")||el.closest(".mb-app"))return;'
+               . 'document.querySelectorAll(".notice,.updated,.error,.update-nag").forEach(function(el){if(el.dataset.mbN)return;el.dataset.mbN="1";if(el.classList.contains("mb-keep")||el.classList.contains("inline")||el.closest(".mb-app")||el.closest(".plugin-update-tr"))return;'
                . 'var tx=(el.textContent||"").replace(/\s+/g," ").trim();var k=key(el);var old=h(tx.slice(0,200));'
                . 'if(c.hidden.indexOf(k)>-1||c.hidden.indexOf(old)>-1){el.style.display="none";return}'
                . 'var bar=document.createElement("p"),b1=document.createElement("button"),b2=document.createElement("button");'
@@ -228,6 +218,16 @@ function mb_apply_more($o, $on) {
     if ($on('login_logo_url')) add_filter('login_headerurl', function () { return home_url('/'); });
     if ($on('login_logo_title')) add_filter('login_headertext', function () { return get_bloginfo('name'); });
     if ($on('login_lang_switcher')) add_filter('login_display_language_dropdown', '__return_false');
+    if ($on('login_lostpass_off')) {
+        add_filter('lostpassword_url', function () { return ''; }, 99);
+        add_action('login_head', function () { echo '<style>#login #nav a[href*="lostpassword"],.login .lostpassword{display:none!important}</style>'; });
+    }
+    if ($on('login_logo_img') && !empty($o['login_logo_img_url'])) {
+        $logo = esc_url($o['login_logo_img_url']);
+        add_action('login_head', function () use ($logo) {
+            echo '<style>#login h1 a{background-image:url("' . $logo . '")!important;background-size:contain;background-repeat:no-repeat;background-position:center;width:240px;height:80px;display:block}</style>';
+        });
+    }
     if ($on('autosave_off')) add_action('admin_init', function () { wp_deregister_script('autosave'); });
     if ($on('trash_days')) {
         $days = (int) $o['trash_days_num'];
@@ -404,11 +404,6 @@ function mb_apply_woo($o, $on) {
             }
         }, 999);
     }
-    if ($on('wc_widgets')) {
-        add_action('widgets_init', function () {
-            foreach (['WC_Widget_Products', 'WC_Widget_Product_Categories', 'WC_Widget_Product_Tag_Cloud', 'WC_Widget_Cart', 'WC_Widget_Layered_Nav', 'WC_Widget_Layered_Nav_Filters', 'WC_Widget_Price_Filter', 'WC_Widget_Product_Search', 'WC_Widget_Recently_Viewed', 'WC_Widget_Recent_Reviews', 'WC_Widget_Top_Rated_Products', 'WC_Widget_Rating_Filter'] as $w) unregister_widget($w);
-        }, 99);
-    }
     if ($on('wc_reviews')) {
         add_filter('pre_option_woocommerce_enable_reviews', function () { return 'no'; });
         add_filter('comments_open', function ($open, $id) { return get_post_type($id) === 'product' ? false : $open; }, 20, 2);
@@ -445,7 +440,6 @@ function mb_apply_third($o, $on) {
         add_filter('wpseo_show_premium_upgrade_admin_notice', '__return_false');
         add_action('admin_menu', function () { remove_submenu_page('wpseo_dashboard', 'wpseo_licenses'); }, 999);
     }
-    if ($on('yoast_admin_bar')) add_filter('wpseo_enable_admin_bar_menu', '__return_false');
     if ($on('yoast_comments')) add_filter('wpseo_debug_markers', '__return_false');
     // ویجت داشبورد Yoast به انتخاب‌گر هوشمند ویجت‌ها منتقل شده است
     if ($on('cf7_assets')) { add_filter('wpcf7_load_js', '__return_false'); add_filter('wpcf7_load_css', '__return_false'); }
@@ -453,7 +447,6 @@ function mb_apply_third($o, $on) {
     if ($on('wpml_meta')) {
         add_action('wp_head', function () { if (isset($GLOBALS['sitepress'])) remove_action('wp_head', [$GLOBALS['sitepress'], 'meta_generator_tag']); }, 0);
     }
-    if ($on('updraftplus_bar') && !defined('UPDRAFTPLUS_ADMINBAR_DISABLE')) define('UPDRAFTPLUS_ADMINBAR_DISABLE', true);
     // منوی SkyVerge، ویجت‌های WP Desk و منوی Flexible Shipping به مدیریت منوها / انتخاب‌گر ویجت‌ها منتقل شده‌اند
 
     /* هوش مصنوعی */

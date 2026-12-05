@@ -94,7 +94,7 @@ function mb_releases_list($force = false) {
     $slug = mb_repo_slug();
     if ($slug !== '') {
         $GLOBALS['mb_updating'] = true;
-        $r = wp_remote_get('https://api.github.com/repos/' . $slug . '/releases?per_page=20', [
+        $r = wp_remote_get('https://api.github.com/repos/' . $slug . '/releases?per_page=5', [
             'timeout' => 6,
             'headers' => ['Accept' => 'application/vnd.github+json', 'User-Agent' => 'MB-Updater'],
         ]);
@@ -116,6 +116,7 @@ function mb_releases_list($force = false) {
             }
         }
     }
+    $out = array_slice($out, 0, 5);
     set_site_transient('mb_releases', $out, 6 * HOUR_IN_SECONDS);
     return $out;
 }
