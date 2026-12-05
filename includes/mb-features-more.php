@@ -22,6 +22,7 @@ function mb_widget_options() {
             $out[$id] = $name;
         }
     }
+    foreach ($out as $k => $v) if (is_string($v)) $out[$k] = __($v, 'disable-bloat-manager');
     return $out;
 }
 
@@ -326,6 +327,7 @@ function mb_apply_more($o, $on) {
     mb_apply_secure($o, $on);
     mb_apply_net($o, $on);
     mb_apply_menus($o);
+    mb_apply_snippets($o, $on);
 }
 
 /* ───── ثبت اعلان مخفی‌شده ───── */

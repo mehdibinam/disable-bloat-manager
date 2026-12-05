@@ -71,7 +71,8 @@
   };
   function icon(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || '') + '</svg>'; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function fa(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+  var FA_DIGITS = /^fa/.test(D.locale || (D.rtl ? 'fa_IR' : 'en_US'));
+  function fa(n) { n = String(n); return FA_DIGITS ? n.replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }) : n; }
   function isOn(f) {
     var v = values[f.id];
     if (f.type === 'select') return v !== f['default'];
@@ -105,7 +106,7 @@
       return g || [w];
     });
     return function (f) {
-      if (f.cat === 'menus') return false;
+      if (f.cat === 'menus' && f.type === 'tree') return false;
       var hay = norm(f.title + ' ' + f.tip + ' ' + (f.kw || '') + ' ' + f.id.replace(/_/g, ' '));
       return groups.every(function (g) { return g.some(function (t) { return hay.indexOf(t) > -1; }); });
     };
@@ -120,12 +121,13 @@
     if (cat === 'menus') {
       var present = menuKeysPresent(), n = 0;
       ['menus_hide', 'menus_bar'].forEach(function (id) { (values[id] || []).forEach(function (k) { if (present[k]) n++; }); });
+      feats.forEach(function (f) { if (f.cat === 'menus' && f.type !== 'tree' && isOn(f)) n++; });
       return n;
     }
     return feats.filter(function (f) { return f.cat === cat && isOn(f); }).length;
   }
   function totalIn(cat) {
-    if (cat === 'menus') return (D.menus.menus || []).length + (D.menus.bar || []).length;
+    if (cat === 'menus') return (D.menus.menus || []).length + (D.menus.bar || []).length + feats.filter(function (f) { return f.cat === 'menus' && f.type !== 'tree'; }).length;
     return feats.filter(function (f) { return f.cat === cat; }).length;
   }
   function findDef(id) { var r = null; allFeats.forEach(function (x) { if (x.id === id) r = x; (x.fields || []).forEach(function (fl) { if (fl.id === id) r = fl; }); }); return r; }
@@ -151,7 +153,7 @@
     var item = saveQueue.shift();
     var v = item.val;
     post('mb_save', { key: item.id, value: (Array.isArray(v) || (v && typeof v === 'object')) ? JSON.stringify(v) : v })
-      .then(function () { /* حالت خوش‌بینانه حفظ می‌شود */ })
+      .then(function () { if (!saveQueue.length) toast(T('ذخیره شد')); })
       .catch(function () {
         values[item.id] = item.prev;
         refreshRow(item.id);
@@ -450,7 +452,7 @@
     if (f.available === false) req = '<span class="mb-req">' + esc(T('نیازمند ')) + esc(f.requires.label) + '</span>';
     else if (f.disabled_when && String(values[f.disabled_when]) === '1') req = '<span class="mb-req">' + esc(T('وقتی «')) + esc((byId[f.disabled_when] || {}).title || '') + esc(T('» روشن است، غیرفعال است.')) + '</span>';
     var cat = showCat ? '<span class="mb-res-c">' + esc((catOf(f.cat) || {}).title || '') + '</span>' : '';
-    var head = f.cat === 'menus' ? '' : '<div class="mb-row-t"><span class="mb-title">' + esc(f.title) + '</span>' + badgeHtml(f) + tipHtml(f) + req + cat + '</div>';
+    var head = f.type === 'tree' ? '' : '<div class="mb-row-t"><span class="mb-title">' + esc(f.title) + '</span>' + badgeHtml(f) + tipHtml(f) + req + cat + '</div>';
     return '<div class="mb-row' + (forceWide || isWide(f) ? ' mb-wide' : '') + (disabled ? ' is-off-plugin' : '') + '" data-row="' + f.id + '">' +
       head + (ctl ? '<div class="mb-ctl">' + ctl + '</div>' : '') + extraHtml(f) + '</div>';
   }
@@ -497,7 +499,6 @@
       '<button class="mb-icon-btn" id="mb-theme"></button>' +
       '<input type="file" id="mb-file" accept="application/json,.json" hidden></div></header>';
   }
-  function bulkables(id) { return feats.filter(function (f) { return f.cat === id && f.type === 'toggle' && f.bulk !== false && f.badge !== 'danger' && !isDisabled(f); }); }
   function impactHtml() {
     var st = D.stats || { totals: {}, days: [] }, TT = st.totals || {};
     var labels = [['http', T('درخواست خروجی مسدودشده')], ['fw', T('درخواست مشکوک مسدودشده')], ['login', T('ورود ناموفقِ قفل‌شده')], ['spam', T('دیدگاه اسپم ردشده')], ['assets', T('فایل خارجی حذف‌شده')]];
@@ -513,13 +514,12 @@
       if (!s) { s = { name: f.section, items: [] }; sections.push(s); }
       s.items.push(f);
     });
-    var bulk = bulkables(id), allOn = bulk.length && bulk.every(isOn);
     var em = id === 'domains' ? '<button class="mb-btn ' + (String(values.net_emergency) === '1' ? 'danger' : 'danger-o') + '" data-emergency>' + icon('power') + esc(String(values.net_emergency) === '1' ? T('قطع اضطراری فعال است — بازگردانی') : T('قطع اضطراری اتصال‌های خارجی')) + '</button>' : '';
     var html = '<div class="mb-head"><div class="mb-head-r"><h1>' + esc(c.title) + '</h1><p>' + esc(c.desc || '') + '</p></div>' +
-      '<div class="mb-head-a">' + em + (bulk.length ? '<button class="mb-btn" data-bulk="' + id + '">' + esc(allOn ? T('غیرفعال‌سازی همه') : T('فعال‌سازی همه')) + '</button>' : '') + '</div></div>';
+      (em ? '<div class="mb-head-a">' + em + '</div>' : '') + '</div>';
     if (id === 'domains') html += impactHtml();
     sections.forEach(function (s) {
-      var secTip = id === 'menus' ? tipHtml(s.items[0]) : '';
+      var secTip = (id === 'menus' && s.items[0].type === 'tree') ? tipHtml(s.items[0]) : '';
       html += '<section class="mb-card"><div class="mb-card-h">' + esc(s.name) + secTip + '</div>' + rowsHtml(s.items) + '</section>';
     });
     return html;
@@ -552,8 +552,21 @@
     return html;
   }
   /* ───── رندر ───── */
-  function theme() { return localStorage.getItem('mbTheme') === 'dark' ? 'dark' : 'light'; }
+  // تم صفحه: انتخاب صریح کاربر در همین صفحه اولویت دارد؛ وگرنه از دارک مود ادمین پیروی می‌کند
+  function theme() {
+    var s = localStorage.getItem('mbTheme');
+    if (s === 'dark' || s === 'light') return s;
+    if (D.dark || document.body.classList.contains('dark-mode')) return 'dark';
+    return 'light';
+  }
   function applyTheme() { var t = theme(); root.setAttribute('data-theme', t); var b = document.getElementById('mb-theme'); if (b) b.innerHTML = icon(t === 'dark' ? 'sun' : 'moon'); }
+  // تغییر زنده‌ی دارک مود ادمین (دکمه‌ی نوار بالا) بدون رفرش روی این صفحه هم اعمال می‌شود
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      var s = localStorage.getItem('mbTheme');
+      if (s !== 'dark' && s !== 'light') applyTheme();
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
   function mainHtml() { if (query.trim()) return searchHtml(); if (route === 'overview') return overviewHtml(); return categoryHtml(route); }
   function render(animate) {
     var focusQ = document.activeElement && document.activeElement.id === 'mb-q';
@@ -663,14 +676,6 @@
     }
     if (t.id === 'mb-import') { var fi = document.getElementById('mb-file'); if (fi) fi.click(); return; }
     if (t.hasAttribute('data-dd')) { var did = t.getAttribute('data-dd'); ddOpen[did] = !ddOpen[did]; return refreshRow(did); }
-    if (t.hasAttribute('data-bulk')) {
-      var cid = t.getAttribute('data-bulk'), list = bulkables(cid), allOn = list.every(isOn);
-      var go1 = function () { post('mb_bulk', { cat: cid, value: allOn ? 0 : 1 }).then(function (d) { values = d.values; toast(allOn ? T('همه خاموش شدند') : T('همه روشن شدند')); if (!allOn && d.skipped && d.skipped.length) toast(T('گزینه‌های حساس روشن نشدند: ') + d.skipped.join('، ')); render(); }).catch(function () { toast(T('اعمال نشد.'), true); }); };
-      if (allOn) return go1();
-      var off = list.filter(function (x) { return !isOn(x); });
-      var caution = off.filter(function (x) { return x.badge === 'caution'; }).length;
-      return confirmBox(T('فعال‌سازی همه'), [fa(off.length) + ' ' + T('امکان در این بخش روشن می‌شود.'), caution ? fa(caution) + ' ' + T('مورد «نیازمند بررسی» هستند؛ بعد از اعمال سایت را ببینید.') : '', T('گزینه‌های «حساسیت بالا» هرگز گروهی روشن نمی‌شوند.')], T('روشن شود'), go1);
-    }
     if (t.hasAttribute('data-preset')) { var pid = t.getAttribute('data-preset'), pf = findDef(pid); var cur = String(values[pid] || '').split('\n').filter(Boolean); pf.presets[+t.getAttribute('data-pi')].items.forEach(function (h) { if (cur.indexOf(h) < 0) cur.push(h); }); var pv = values[pid]; values[pid] = cur.join('\n'); enqueueSave(pid, values[pid], pv); return render(); }
     if (t.hasAttribute('data-add')) {
       var to = t.getAttribute('data-to'), hh = t.getAttribute('data-add');

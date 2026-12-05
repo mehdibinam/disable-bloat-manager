@@ -1,0 +1,3249 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Disable Bloat Manager 2.7.0\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Mehdi Binam\n"
+"Language-Team: English\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: disable-bloat-manager\n"
+
+msgid " (فقط سمت سایت)"
+msgstr " (front end only)"
+
+msgid " آماده است."
+msgstr " is ready."
+
+msgid " هم اجرا می‌شود."
+msgstr " also provides this."
+
+msgid "%1$s امکان از %2$s امکان فعال است."
+msgstr "%1$s of %2$s features are active."
+
+msgid "ACF و دیگر"
+msgstr "ACF & others"
+
+msgid "Cloudflare (CF-Connecting-IP)"
+msgstr "Cloudflare (CF-Connecting-IP)"
+
+msgid "Contact Form 7"
+msgstr "Contact Form 7"
+
+msgid "Dashicons مجموعه آیکن‌های پیشخوان وردپرس است و بازدیدکنندگان معمولاً به آن نیاز ندارند. فقط برای کاربرانی که وارد نشده‌اند حذف می‌شود."
+msgstr "Dashicons is the WordPress admin icon set; visitors usually don't need it. Removed only for logged-out users."
+
+msgid "Heartbeat هر چند ثانیه با سرور ارتباط می‌گیرد (برای ذخیره‌ی خودکار، قفل نوشته و اعلان‌ها). در حالت «کم‌کردن درخواست‌ها» و «فقط در صفحه‌ی ویرایش» می‌توانید فاصله‌ی زمانی را هم تعیین کنید. اگر «غیرفعال» را انتخاب کنید، ذخیره‌ی خودکار و قفل نوشته هم کار نمی‌کند."
+msgstr "Heartbeat talks to the server every few seconds (autosave, post lock, notices). In \"Reduce requests\" and \"Editor only\" modes you can also set the interval. Choosing \"Disabled\" also stops autosave and post locking."
+
+msgid "Heartbeat هر چند ثانیه با سرور ارتباط می‌گیرد (برای ذخیره‌ی خودکار، قفل نوشته و اعلان‌ها). روی هاست‌های ضعیف فشار زیادی می‌آورد. اگر «غیرفعال» را انتخاب کنید، ذخیره‌ی خودکار و قفل نوشته هم کار نمی‌کند."
+msgstr "Heartbeat talks to the server every few seconds (autosave, post lock, notices). It puts heavy load on weak hosts. Choosing \"Disabled\" also stops autosave and post locking."
+
+msgid "IRR"
+msgstr "IRR"
+
+msgid "Jetpack"
+msgstr "Jetpack"
+
+msgid "REST API راهی است که برنامه‌ها، ویرایشگر بلوک و افزونه‌ها از طریق آدرس /wp-json داده‌ی سایت را می‌خوانند و تغییر می‌دهند. اگر لازم ندارید که مهمان‌ها به آن دسترسی داشته باشند، می‌توانید محدودش کنید؛ ویرایشگر بلوک برای کاربران مجاز همچنان کار می‌کند."
+msgstr "The REST API is how apps, the block editor and plugins read and change site data via /wp-json. If guests don't need access you can restrict it; the block editor keeps working for allowed users."
+
+msgid "REST API راهی است که برنامه‌ها، ویرایشگر بلوک و افزونه‌ها از طریق آدرس /wp-json داده‌ی سایت را می‌خوانند و تغییر می‌دهند. می‌توانید دسترسی را فقط برای مدیران یا فقط برای کاربران واردشده نگه دارید. فرم‌های Contact Form 7 و فروشگاه ووکامرس مستثنا هستند."
+msgstr "The REST API is how apps, the block editor and plugins read and change site data via /wp-json. You can keep access for admins only or logged-in users only. Contact Form 7 forms and the WooCommerce store are exempt."
+
+msgid "Rank Math"
+msgstr "Rank Math"
+
+msgid "WPML"
+msgstr "WPML"
+
+msgid "WordPress.org"
+msgstr "WordPress.org"
+
+msgid "Yoast SEO"
+msgstr "Yoast SEO"
+
+msgid "example.com"
+msgstr "example.com"
+
+msgid "example.ir"
+msgstr "example.ir"
+
+msgid "exe,zip,psd"
+msgstr "exe,zip,psd"
+
+msgid "{m} دقیقه و {s} ثانیه"
+msgstr "{m} min {s} sec"
+
+msgid "{s} ثانیه"
+msgstr "{s} sec"
+
+msgid "«حذف فونت‌های گوگل» خاموش شد."
+msgstr "\"Remove Google fonts\" was turned off."
+
+msgid "«میزبانی محلی فونت گوگل» خاموش شد."
+msgstr "\"Self-host Google fonts\" was turned off."
+
+msgid "» روشن است، غیرفعال است."
+msgstr "\" is on, this is disabled."
+
+msgid "» پیدا شد."
+msgstr "\"."
+
+msgid "» که فعال است هم‌پوشانی دارد؛ لازم نیست هر دو را روشن نگه دارید."
+msgstr "\" which is active; you do not need both."
+
+msgid "آدرس جدید را حتماً یادداشت کنید. در شبکه‌های چندسایتی کار نمی‌کند."
+msgstr "Be sure to write down the new URL. Does not work on multisite networks."
+
+msgid "آدرس خط دوم"
+msgstr "Address line 2"
+
+msgid "آدرس خط دوم (ارسال)"
+msgstr "Address line 2 (shipping)"
+
+msgid "آدرس سفارشی صفحه‌ی ورود"
+msgstr "Custom login URL"
+
+msgid "آدرس فایل‌های استاتیک ثابت می‌شود و کش مرورگر/CDN بهتر کار می‌کند."
+msgstr "Static file URLs stay constant, so browser/CDN caching works better."
+
+msgid "آدرس فیدها (RSS) بسته می‌شود و خبرخوان‌ها دیگر محتوای سایت را دریافت نمی‌کنند."
+msgstr "Feed URLs (RSS) are closed and readers no longer receive your content."
+
+msgid "آدرس نوشته‌ها و برگه‌ها به‌جای کدهای درصدی (%D8%...) با حروف فارسی خوانا نمایش داده می‌شود. فقط نمایش لینک‌ها تغییر می‌کند؛ خود آدرس‌ها همان می‌مانند."
+msgstr "Post and page URLs are shown with readable Persian characters instead of percent codes (%D8%...). Only link display changes; the actual URLs stay the same."
+
+msgid "آدرس ورود مخفی می‌شود؛ ربات‌ها wp-login.php را پیدا نمی‌کنند."
+msgstr "The login URL is hidden; bots can't find wp-login.php."
+
+msgid "آدرس ولت (شبکه پالیگان)"
+msgstr "Wallet address (Polygon network)"
+
+msgid "آدرس‌ها و نوشتار"
+msgstr "URLs & text"
+
+msgid "آدرس‌های بایگانی نویسنده به صفحه‌ی اصلی هدایت می‌شود."
+msgstr "Author archive URLs redirect to the home page."
+
+msgid "آدرس‌های تکراری کش نمی‌شوند؛ کش موثرتر."
+msgstr "Duplicate URLs are not cached; caching is more effective."
+
+msgid "آدرس‌هایی که کاربران در دیدگاه می‌نویسند خودکار لینک نمی‌شود و اسپم کمتر می‌شود."
+msgstr "URLs typed in comments are not auto-linked, reducing spam."
+
+msgid "آمار و رهگیری"
+msgstr "Analytics & tracking"
+
+msgid "آموزش"
+msgstr "Learn"
+
+msgid "آواتار و حریم خصوصی"
+msgstr "Avatars & privacy"
+
+msgid "آپلود کامل شد، در حال نصب…"
+msgstr "Upload complete, installing…"
+
+msgid "آیکن افزونه‌ها در فهرست دیده می‌شود."
+msgstr "Plugin icons are visible in the list."
+
+msgid "آیکن خالی برای سایت‌های بدون favicon"
+msgstr "Blank favicon for sites without one"
+
+msgid "آی‌پی مستقیم (بدون پروکسی)"
+msgstr "Direct IP (no proxy)"
+
+msgid "آی‌پی‌های مجاز (هرگز قفل نمی‌شوند)"
+msgstr "Allowed IPs (never locked)"
+
+msgid "ابزار Content AI در Rank Math حذف می‌شود."
+msgstr "The Content AI tool in Rank Math is removed."
+
+msgid "ابزار تبلیغات Blaze در پیشخوان نمایش داده نمی‌شود."
+msgstr "The Blaze advertising tool is not shown in the dashboard."
+
+msgid "ابزار تغییر اندازه‌ی متن نوشته‌ها"
+msgstr "Post text size tool"
+
+msgid "ابزار تولید متن AI حذف می‌شود."
+msgstr "The AI text generation tool is removed."
+
+msgid "ابزار وردپرس (AbzarWP)"
+msgstr "AbzarWP"
+
+msgid "ابزارهای حریم خصوصی از منو حذف می‌شوند."
+msgstr "Privacy tools are removed from the menu."
+
+msgid "ابزارهای صادرکردن و پاک‌کردن داده‌های شخصی کاربران غیرفعال می‌شود."
+msgstr "Personal data export and erasure tools are disabled."
+
+msgid "ابزارهای وردپرس"
+msgstr "WordPress tools"
+
+msgid "ابزارک کلاسیک"
+msgstr "Classic widgets"
+
+msgid "ابزارک‌ها"
+msgstr "Widgets"
+
+msgid "اجازه‌ی این کار را ندارید."
+msgstr "You are not allowed to do that."
+
+msgid "ادامه‌ی مطالعه"
+msgstr "Resume reading position"
+
+msgid "ارتفاع دلخواه ویرایشگر کلاسیک"
+msgstr "Custom classic editor height"
+
+msgid "ارتفاع ویرایشگر مطابق سلیقه‌ی شما."
+msgstr "Editor height matches your preference."
+
+msgid "ارتفاع کادر نوشتن در ویرایشگر کلاسیک را تنظیم می‌کند."
+msgstr "Sets the height of the classic editor writing area."
+
+msgid "ارسال فرم از سایت‌های دیگر رد می‌شود."
+msgstr "Form submissions from other sites are rejected."
+
+msgid "ارسال فرم دیدگاه و ورود از سایت‌های دیگر رد می‌شود."
+msgstr "Comment and login form submissions from other sites are rejected."
+
+msgid "ارسال هدرهای امنیتی"
+msgstr "Send security headers"
+
+msgid "استان"
+msgstr "State"
+
+msgid "استایل بلوک‌های ووکامرس از سمت سایت حذف می‌شود."
+msgstr "WooCommerce block styles are removed from the front end."
+
+msgid "استایل بلوک‌های ووکامرس از ویرایشگر حذف می‌شود."
+msgstr "WooCommerce block styles are removed from the editor."
+
+msgid "استایل بلوک‌های ووکامرس در سمت بازدیدکننده حذف می‌شود."
+msgstr "WooCommerce block styles are removed for visitors."
+
+msgid "استایل بلوک‌های ووکامرس در ویرایشگر برداشته می‌شود."
+msgstr "WooCommerce block styles are removed in the editor."
+
+msgid "استایل‌های inline قالب بلوکی و SVGهای duotone از صفحه حذف می‌شوند."
+msgstr "Block-theme inline styles and duotone SVGs are removed from the page."
+
+msgid "استفاده از GD برای پردازش تصویر"
+msgstr "Force GD image editor"
+
+msgid "استفاده از این تصویر"
+msgstr "Use this image"
+
+msgid "اسپم با نام لاتین رد می‌شود."
+msgstr "Spam with Latin names is rejected."
+
+msgid "اسپمرها جایی برای لینک ندارند."
+msgstr "Spammers have nowhere to put a link."
+
+msgid "اسکرول بی‌نهایت"
+msgstr "Infinite scroll"
+
+msgid "اسکریپت سنگین سنجش رمز عبور در صفحه‌ی حساب کاربری حذف می‌شود."
+msgstr "The heavy password-strength script is removed from the account page."
+
+msgid "اسکریپت سنگین نقشه‌ی گوگل لود نمی‌شود؛ چند درخواست خارجی کمتر."
+msgstr "The heavy Google Maps script is not loaded; fewer external requests."
+
+msgid "اسکریپت سنگینی که قدرت رمز را در فرم‌های ثبت‌نام و پروفایل نشان می‌دهد. اگر به آن نیاز ندارید حذفش کنید."
+msgstr "A heavy script that shows password strength on registration and profile forms. Remove it if you don't need it."
+
+msgid "اسکریپت و استایل فرم فقط در صفحه‌هایی بارگذاری می‌شود که شورت‌کد فرم دارند. بهتر از حذف کامل است."
+msgstr "Form scripts and styles load only on pages that contain the form shortcode. Better than removing them entirely."
+
+msgid "اسکریپت پاسخ تو‌در‌توی دیدگاه‌ها را فقط در صفحاتی نگه می‌دارد که واقعاً لازم است."
+msgstr "The nested-comment reply script is kept only on pages that actually need it."
+
+msgid "اسکریپت‌ها و استایل‌ها"
+msgstr "Scripts & styles"
+
+msgid "اسکریپت‌ها و استایل‌های ووکامرس در برگه‌ها و نوشته‌های عادی بارگذاری نمی‌شوند."
+msgstr "WooCommerce scripts and styles are not loaded on regular pages and posts."
+
+msgid "اسکریپت‌ها و استایل‌های ووکامرس در صفحات غیرفروشگاهی لود نمی‌شوند؛ چندین فایل کمتر."
+msgstr "WooCommerce scripts and styles are not loaded on non-shop pages; several fewer files."
+
+msgid "اسکریپت‌های Stripe فقط در صفحات لازم لود می‌شوند."
+msgstr "Stripe scripts load only where needed."
+
+msgid "اسکریپت‌های Stripe فقط در محصول، سبد خرید و تسویه‌حساب بارگذاری می‌شود."
+msgstr "Stripe scripts load only on product, cart and checkout pages."
+
+msgid "اسکنرهای شناخته‌شده پیش از پردازش رد می‌شوند."
+msgstr "Known scanners are rejected before processing."
+
+msgid "اطلاعات سایت"
+msgstr "Site info"
+
+msgid "اطلاعات کاربر"
+msgstr "User info"
+
+msgid "اعتبارسنجی موبایل ایران در Gravity Forms"
+msgstr "Iranian mobile validation (Gravity Forms)"
+
+msgid "اعتبارسنجی موبایل ایران در فرم‌های المنتور پرو"
+msgstr "Iranian mobile validation (Elementor Pro forms)"
+
+msgid "اعتبارسنجی نام فارسی در فرم‌های المنتور پرو"
+msgstr "Persian name validation in Elementor Pro forms"
+
+msgid "اعلان (متنی ذخیره نشده است)"
+msgstr "Notice (no text stored)"
+
+msgid "اعلان به‌روزرسانی برای غیرمدیران رندر نمی‌شود."
+msgstr "The update notice is not rendered for non-admins."
+
+msgid "اعلان دوباره نمایش داده می‌شود"
+msgstr "Notice will be shown again"
+
+msgid "اعلان‌ها"
+msgstr "Notices"
+
+msgid "اعلان‌ها و منوی تبلیغاتی پرمیوم مخفی می‌شود."
+msgstr "Premium ads and the promotional menu are hidden."
+
+msgid "اعلان‌های اتصال به حساب WooCommerce.com و تمدید اشتراک مخفی می‌شود."
+msgstr "WooCommerce.com connection and subscription-renewal notices are hidden."
+
+msgid "اعلان‌های تبلیغاتی Jetpack رندر نمی‌شوند."
+msgstr "Jetpack promotional notices are not rendered."
+
+msgid "اعلان‌های تبلیغاتی افزونه‌ها را مخفی کنید. حالت «انتخابی» کنار هر اعلان دکمه‌ی «مخفی» اضافه می‌کند."
+msgstr "Hide promotional plugin notices. \"Selective\" mode adds a \"Hide\" button next to each notice."
+
+msgid "اعلان‌های تبلیغاتی پرمیوم رندر نمی‌شوند."
+msgstr "Premium promotional notices are not rendered."
+
+msgid "اعلان‌های خطا و هشدار مهم هم ممکن است پنهان شوند."
+msgstr "Important error and warning notices may also be hidden."
+
+msgid "اعلان‌های مخفی‌شده"
+msgstr "Hidden notices"
+
+msgid "اعمال شود"
+msgstr "Apply"
+
+msgid "اعمال نشد."
+msgstr "Could not apply."
+
+msgid "افزودن font-display: swap"
+msgstr "Add font-display: swap"
+
+msgid "افزودن دسته‌بندی به برگه‌ها"
+msgstr "Add categories to pages"
+
+msgid "افزودن سریع:"
+msgstr "Quick add:"
+
+msgid "افزودن منبع هنگام کپی متن"
+msgstr "Add source credit on copy"
+
+msgid "افزودن منوهای پیشخوان به نوار بالا"
+msgstr "Add dashboard menus to the admin bar"
+
+msgid "افزودن پالت"
+msgstr "Add palette"
+
+msgid "افزونه هنگام بازدیدهای عادی (و درخواست‌های خود سایت به سرویس‌های بیرونی) دامنه‌های خارجی را شناسایی و در «پیشنهادها» ذخیره می‌کند. نیازی به اسکن دستی نیست و فشاری به سرور نمی‌آورد."
+msgstr "During normal visits (and the site's own requests to external services) the plugin detects external domains and stores them in \"Suggestions\". No manual scan is needed and there is no server load."
+
+msgid "افزونه هنگام بازدیدهای عادی از صفحه‌های سایت (و پیشخوان) گاهی‌گاهی دامنه‌های خارجی را شناسایی و در «پیشنهادها» ذخیره می‌کند. نیازی به اسکن دستی نیست و فشاری به سرور نمی‌آورد، چون فقط از بخش کوچکی از بازدیدها نمونه می‌گیرد."
+msgstr "During normal visits to site pages (and the dashboard) the plugin occasionally detects external domains and stores them in \"Suggestions\". No manual scan is needed and there is no server load, because only a small sample of visits is checked."
+
+msgid "افزونه‌ها"
+msgstr "Plugins"
+
+msgid "افزونه‌ها تا وقتی خودتان نخواهید به‌روزرسانی نمی‌شوند."
+msgstr "Plugins are not updated until you decide to."
+
+msgid "افزونه‌های فعال"
+msgstr "Active plugins"
+
+msgid "افزونه‌های پیشنهادی ووکامرس در صفحه‌های محصول و تنظیمات نشان داده نمی‌شود."
+msgstr "WooCommerce plugin suggestions are not shown on product and settings pages."
+
+msgid "افزونه‌ی PHP ZipArchive روی سرور فعال نیست."
+msgstr "The PHP ZipArchive extension is not enabled on the server."
+
+msgid "افکت بزرگ‌نمایی (Zoom) و باز‌شدن تصویر در لایت‌باکس در صفحه‌ی محصول غیرفعال می‌شود؛ اسکریپت‌های اضافه‌ی گالری لود نمی‌شوند."
+msgstr "Zoom and lightbox effects on the product page are disabled; the extra gallery scripts are not loaded."
+
+msgid "افکت لودینگ ویرایشگر حذف می‌شود؛ ویرایشگر زودتر قابل استفاده است."
+msgstr "The editor loading effect is removed; the editor becomes usable sooner."
+
+msgid "افکت محو‌شدن هنگام رفتن از یک صفحه‌ی پیشخوان به صفحه‌ی دیگر را حذف می‌کند."
+msgstr "Removes the fade effect when moving between dashboard pages."
+
+msgid "المنتور"
+msgstr "Elementor"
+
+msgid "المنتور در آدرس نتایج جستجو پارامتر e_search_props را اضافه می‌کند که آدرس‌های تکراری و کش اضافه می‌سازد. با این گزینه به آدرس بدون آن پارامتر هدایت می‌شود."
+msgstr "Elementor appends the e_search_props parameter to search result URLs, creating duplicates and extra caching. This option redirects to the URL without that parameter."
+
+msgid "المنتور فونت‌های گوگل را از اینترنت نمی‌گیرد."
+msgstr "Elementor does not fetch Google fonts from the internet."
+
+msgid "المنتور پرو"
+msgstr "Elementor Pro"
+
+msgid "الگوهای (Pattern) پیش‌فرض وردپرس از ویرایشگر برداشته می‌شود."
+msgstr "WordPress core patterns are removed from the editor."
+
+msgid "امتیازدهی و نظرات محصولات خاموش می‌شود."
+msgstr "Product ratings and reviews are turned off."
+
+msgid "امنیت"
+msgstr "Security"
+
+msgid "امکان استفاده از کد تخفیف در سبد خرید و تسویه‌حساب و منوی «کدهای تخفیف» حذف می‌شود."
+msgstr "Coupon usage in cart and checkout and the \"Coupons\" menu are removed."
+
+msgid "امکان ساخت رمز مخصوص برنامه‌ها (Application Passwords) برای دسترسی REST خاموش می‌شود."
+msgstr "Application Passwords for REST access are turned off."
+
+msgid "امکان فعال"
+msgstr "Active features"
+
+msgid "امکان موجود"
+msgstr "Available features"
+
+msgid "امکانات فعال"
+msgstr "Active features"
+
+msgid "امکانات ویژه"
+msgstr "Special features"
+
+msgid "امکان‌های کم‌خطر و پیشنهادی روشن می‌شوند."
+msgstr "Low-risk recommended features will be enabled."
+
+msgid "انتخاب از رسانه‌ها"
+msgstr "Choose from media"
+
+msgid "انتخاب تصویر"
+msgstr "Select image"
+
+msgid "انتخاب تصویر از رسانه‌ها"
+msgstr "Choose an image from the media library"
+
+msgid "انتخاب تصویر جایگزین از رسانه‌ها (اختیاری)"
+msgstr "Choose a replacement image from the media library (optional)"
+
+msgid "انتخاب تصویر لوگو"
+msgstr "Choose a logo image"
+
+msgid "انتخاب همه"
+msgstr "Select all"
+
+msgid "انتخابگرهای CSS"
+msgstr "CSS selectors"
+
+msgid "انتخابی (دکمه‌ی مخفی‌کردن)"
+msgstr "Selective (hide buttons)"
+
+msgid "انتشار و به‌روزرسانی بدون بارگذاری مجدد (Ajax)"
+msgstr "Ajax publish/update (no reload)"
+
+msgid "انجام نشد."
+msgstr "Failed."
+
+msgid "انجمن پشتیبانی"
+msgstr "Support forums"
+
+msgid "اندازه متن"
+msgstr "Text size"
+
+msgid "انصراف"
+msgstr "Cancel"
+
+msgid "اولین بازدید ممکن است کمی کند باشد، چون فایل‌ها باید دانلود شوند. هاست باید به گوگل دسترسی داشته باشد."
+msgstr "The first visit may be a bit slow because files must be downloaded. The host must be able to reach Google."
+
+msgid "اپلیکیشن React ووکامرس ادمین (چند صد کیلوبایت JS) لود نمی‌شود؛ پیشخوان بسیار سبک‌تر."
+msgstr "The WooCommerce Admin React app (several hundred KB of JS) is not loaded; the dashboard is much lighter."
+
+msgid "اپلیکیشن موبایل وردپرس و افزونه‌هایی مثل Jetpack که از XML-RPC استفاده می‌کنند از کار می‌افتند."
+msgstr "The WordPress mobile app and plugins like Jetpack that use XML-RPC will stop working."
+
+msgid "اگر از بلوک‌های سبد خرید و تسویه‌حساب ووکامرس استفاده می‌کنید، ظاهرشان در ویرایشگر به هم می‌ریزد."
+msgstr "If you use the WooCommerce cart and checkout blocks, their appearance in the editor will break."
+
+msgid "اگر از سرویسی برای ارسال خودکار دیدگاه یا ورود از دامنه‌ی دیگر استفاده می‌کنید، مسدود می‌شود."
+msgstr "If you use a service that submits comments or logins from another domain, it will be blocked."
+
+msgid "اگر افزونه مشکلی داشت یا پیشنهادی دارید، آن را در بخش Issues گیت‌هاب ثبت کنید (نسخه‌ی وردپرس، نسخه‌ی افزونه و مراحل بروز مشکل را بنویسید)."
+msgstr "If the plugin has a problem or you have a suggestion, file it in GitHub Issues (include your WordPress version, plugin version and steps to reproduce)."
+
+msgid "اگر افزونه‌ی دیگری lazy load نکند، صفحه‌ها سنگین‌تر و کندتر بارگذاری می‌شوند."
+msgstr "If no other plugin lazy-loads, pages will be heavier and slower."
+
+msgid "اگر افزونه‌ی سئو نقشه‌ی سایت نسازد، موتورهای جستجو صفحات شما را دیرتر پیدا می‌کنند."
+msgstr "If your SEO plugin doesn't build a sitemap, search engines will find your pages later."
+
+msgid "اگر این افزونه به کارت آمد و دوستش داشتی، می‌توانی برای حمایت و ادامه‌ی توسعه هر مبلغی که دوست داشتی دونیت کنی."
+msgstr "If this plugin helped you and you liked it, you can donate any amount to support its continued development."
+
+msgid "اگر این افزونه به کارتان آمد، در گیت‌هاب ستاره بدهید"
+msgstr "If this plugin helped you, give it a star on GitHub"
+
+msgid "اگر برای سایت آیکن (favicon) نگذاشته‌اید، مرورگرها یک درخواست اضافه می‌فرستند و خطای ۴۰۴ می‌گیرند. این گزینه یک آیکن خالی معرفی می‌کند. اگر برای سایت آیکن تعیین کرده باشید اثری ندارد."
+msgstr "If your site has no favicon, browsers send an extra request and get a 404. This option serves a blank icon. It has no effect if you already set a site icon."
+
+msgid "اگر برای نوشته‌ها و صفحات از ویرایشگر بلوک (گوتنبرگ) استفاده می‌کنید، ظاهر بلوک‌ها به هم می‌ریزد."
+msgstr "If you use the block editor (Gutenberg) for posts and pages, block appearance will break."
+
+msgid "اگر در صفحه‌ها از آیکن‌های Font Awesome استفاده کرده‌اید، ناپدید می‌شوند. بعد از فعال‌سازی صفحات را بررسی کنید."
+msgstr "If you use Font Awesome icons on your pages, they will disappear. Check your pages after enabling."
+
+msgid "اگر دکمه‌ی خرید یا محصول را در برگه‌ی عادی نمایش می‌دهید، کار نمی‌کند."
+msgstr "If you show buy buttons or products on regular pages, they won't work."
+
+msgid "اگر سایت را با ویرایشگر کلاسیک یا صفحه‌ساز (مثل المنتور) می‌سازید، این استایل‌ها لازم نیستند و حذفشان صفحه را سبک‌تر می‌کند."
+msgstr "If you build the site with the classic editor or a page builder (like Elementor), these styles are not needed and removing them makes pages lighter."
+
+msgid "اگر سایت پشت CDN یا پروکسی (مثل Cloudflare) است، منبع تشخیص آی‌پی را درست انتخاب کنید؛ وگرنه همه‌ی بازدیدکنندگان یک آی‌پی دیده می‌شوند و ممکن است با هم مسدود شوند."
+msgstr "If the site is behind a CDN or proxy (like Cloudflare), choose the right IP detection source; otherwise all visitors appear as one IP and may be blocked together."
+
+msgid "اگر سایت چندنویسنده دارید و صفحه‌ی نویسنده‌ها را لازم دارید، روشن نکنید."
+msgstr "If you run a multi-author site and need author pages, don't enable this."
+
+msgid "اگر سرویس یا برنامه‌ای با متدهای دیگر به سایت درخواست می‌دهد، مسدود می‌شود."
+msgstr "If a service or app sends requests with other methods, it will be blocked."
+
+msgid "اگر سرویسی دیر جواب بدهد، بیشتر از این مدت منتظرش نمی‌ماند تا سایت و پیشخوان کند نشود."
+msgstr "If a service is slow to respond, it is not waited on longer than this, so the site and dashboard don't slow down."
+
+msgid "اگر طبق قانون باید داده‌ی کاربران را صادر یا پاک کنید، این را روشن نکنید."
+msgstr "If you are legally required to export or erase user data, don't enable this."
+
+msgid "اگر فروشگاه با بلوک‌ها ساخته شده، ظاهرش به هم می‌ریزد."
+msgstr "If the store is built with blocks, its appearance will break."
+
+msgid "اگر قالب برای ووکامرس استایل نداشته باشد، فروشگاه بی‌شکل نمایش داده می‌شود."
+msgstr "If the theme has no WooCommerce styles, the store will look unstyled."
+
+msgid "اگر قالب شما از این ابزارک‌ها استفاده کند، نمایششان از بین می‌رود."
+msgstr "If your theme uses these widgets, they will disappear."
+
+msgid "اگر قالب یا افزونه‌ای از این آیکن‌ها در سایت استفاده کند، آیکن‌ها ناپدید می‌شوند. بعد از فعال‌سازی صفحات را بررسی کنید."
+msgstr "If a theme or plugin uses these icons on the front end, the icons will disappear. Check your pages after enabling."
+
+msgid "اگر مرورگر ببندد یا برق برود، متن ذخیره‌نشده‌ی شما از بین می‌رود."
+msgstr "If the browser closes or power goes out, your unsaved text is lost."
+
+msgid "اگر کاربر واردشده قبلاً این محصول را خریده باشد، دکمه‌ی خرید حذف و پیام سبزرنگ «قبلاً خریده‌اید» نمایش داده می‌شود؛ مناسب محصولات دانلودی."
+msgstr "If the logged-in user already bought this product, the buy button is removed and a green \"Already purchased\" message is shown; great for digital products."
+
+msgid "اگر کرون واقعی روی هاست تنظیم نکنید، انتشار زمان‌بندی‌شده، پاک‌سازی‌ها و به‌روزرسانی‌های خودکار انجام نمی‌شود."
+msgstr "If you don't set up a real cron on the host, scheduled publishing, cleanups and auto-updates won't run."
+
+msgid "اگر یک آی‌پی در بازه‌ی کوتاه درخواست زیادی بفرستد، موقتاً با خطای ۴۲۹ مسدود می‌شود. کاربران واردشده محدود نمی‌شوند."
+msgstr "If one IP sends too many requests in a short window, it is temporarily blocked with a 429 error. Logged-in users are not limited."
+
+msgid "ایمیل"
+msgstr "Email"
+
+msgid "ایمیل‌ها"
+msgstr "Emails"
+
+msgid "ایمیل‌های آموزشی و تبلیغاتی ووکامرس برای مدیر ارسال نمی‌شود."
+msgstr "WooCommerce tutorial and marketing emails are not sent to the admin."
+
+msgid "ایمیل‌های آموزشی/تبلیغاتی ووکامرس ارسال نمی‌شوند."
+msgstr "WooCommerce tutorial/marketing emails are not sent."
+
+msgid "ایمیل‌های اطلاع‌رسانی به‌روزرسانی خودکار هسته، افزونه‌ها و قالب‌ها برای مدیر ارسال نمی‌شود."
+msgstr "Auto-update notification emails for core, plugins and themes are not sent to the admin."
+
+msgid "این امکان همزمان توسط "
+msgstr "This is also handled by "
+
+msgid "این برچسب فقط برای برنامه‌های قدیمیِ نوشتن از راه دور لازم بود. اگر با چنین برنامه‌ای مطلب منتشر نمی‌کنید، حذفش امن است."
+msgstr "This tag was only needed by old remote-publishing apps. If you don't publish with such an app, removing it is safe."
+
+msgid "این فایل تنظیمات معتبر نیست."
+msgstr "This settings file is invalid."
+
+msgid "این منو قابل مخفی‌شدن نیست."
+msgstr "This menu cannot be hidden."
+
+msgid "این کار بلافاصله اعمال می‌شود. آیا مطمئن هستید؟"
+msgstr "This applies immediately. Are you sure?"
+
+msgid "این کار قابل بازگشت نیست."
+msgstr "This cannot be undone."
+
+msgid "با «"
+msgstr "Overlaps with \""
+
+msgid "با انتخاب هر نسخه، بسته‌ی آن از گیت‌هاب نصب می‌شود. قبل از دانگرید از تنظیمات برون‌بری بگیرید."
+msgstr "Selecting a version installs its package from GitHub. Export your settings before rolling back."
+
+msgid "با خاموش‌شدن این بخش، لینک ویدیو یا توییت در نوشته‌ها خودکار به پخش‌کننده تبدیل نمی‌شود و دیگران هم نمی‌توانند نوشته‌های شما را در سایت خودشان جاسازی کنند."
+msgstr "With this off, video or tweet links in posts are not auto-converted to players, and others cannot embed your posts on their sites."
+
+msgid "با خاموش‌کردن تست‌ها و REST، ابزارهای عیب‌یابی هاست و برخی افزونه‌ها دیگر گزارش سلامت نمی‌گیرند."
+msgstr "With tests and REST off, host troubleshooting tools and some plugins no longer get health reports."
+
+msgid "با سپاس فراوان از همراهی و حمایت ارزشمند شما"
+msgstr "With sincere thanks for your valuable support"
+
+msgid "با یک کلیک (و تأیید دوباره) همه‌ی درخواست‌های خروجی سایت و مرورگر به دامنه‌های بیرونی قطع می‌شود؛ مناسب شرایط اضطراری مثل قطعی اینترنت یا حمله. درخواست‌های خود سایت و به‌روزرسانی خود افزونه باز می‌مانند."
+msgstr "With one click (and a second confirmation) all outbound site and browser requests to external domains are cut; for emergencies like internet outages or attacks. Requests to the site itself and this plugin's own updates stay open."
+
+msgid "بار"
+msgstr "times"
+
+msgid "بارگذاری Stripe فقط در صفحه‌های لازم"
+msgstr "Load Stripe only where needed"
+
+msgid "بارگذاری استایل بلوک‌ها فقط در صورت استفاده"
+msgstr "Load block styles on demand"
+
+msgid "بارگذاری فونت‌ها و فایل‌های خارجی ممکن است کمی دیرتر شروع شود. بعد از فعال‌سازی سرعت سایت را بسنجید."
+msgstr "Loading of fonts and external files may start a bit later. Measure your site speed after enabling."
+
+msgid "بارگذاری ناهمگام Font Awesome"
+msgstr "Async-load Font Awesome"
+
+msgid "بارگذاری هوشمند Contact Form 7"
+msgstr "Smart-load Contact Form 7"
+
+msgid "بارگذاری ووکامرس فقط در صفحه‌های فروشگاه"
+msgstr "Load Woo assets only on shop pages"
+
+msgid "باز کردن تنظیمات"
+msgstr "Open settings"
+
+msgid "بازخورد"
+msgstr "Feedback"
+
+msgid "بازدیدکننده به ادامه‌ی مطالعه برمی‌گردد."
+msgstr "The visitor returns to where they left off reading."
+
+msgid "بازدیدکنندگان نمی‌توانند در سایت جستجو کنند. اگر سایت محتوایی بزرگ دارید روشن نکنید."
+msgstr "Visitors cannot search the site. Don't enable this on large content sites."
+
+msgid "بازنشانی اندازه متن"
+msgstr "Reset text size"
+
+msgid "بازنشانی تنظیمات"
+msgstr "Reset settings"
+
+msgid "بازنشانی شود"
+msgstr "Reset"
+
+msgid "بازنشانی نشد."
+msgstr "Reset failed."
+
+msgid "بازنشانی چیدمان"
+msgstr "Reset layout"
+
+msgid "بازگرداندن اتصال‌های خارجی"
+msgstr "Restore external connections"
+
+msgid "بازگرداندن منوی ابزارک‌ها"
+msgstr "Restore Widgets menu"
+
+msgid "بازگردانی شود"
+msgstr "Restore"
+
+msgid "بازگشت به نسخه‌ی قبلی (دانگرید)"
+msgstr "Roll back to a previous version"
+
+msgid "بالای فهرست دسته‌بندی‌ها/برچسب‌ها در صفحه‌ی ویرایش نوشته و محصول یک کادر جستجو اضافه می‌شود تا سریع مورد دلخواه را پیدا کنید."
+msgstr "A search box is added above the category/tag checklist on post and product edit screens so you can find items fast."
+
+msgid "بالای متن هر نوشته سه دکمه‌ی A− / A / A+ اضافه می‌شود تا بازدیدکننده اندازه‌ی متن را کم/زیاد کند؛ انتخاب او در مرورگرش ذخیره می‌شود."
+msgstr "Three buttons A− / A / A+ are added above each post so visitors can shrink/enlarge the text; their choice is saved in their browser."
+
+msgid "بخش تبلیغ اپلیکیشن از ایمیل‌ها حذف می‌شود."
+msgstr "The app promotion section is removed from emails."
+
+msgid "بخش دیدگاه‌ها را محدود یا کاملاً خاموش کنید."
+msgstr "Limit or fully disable comments."
+
+msgid "بخش‌های اضافه"
+msgstr "Extras"
+
+msgid "بخش‌های اضافه‌ی ویرایشگر گوتنبرگ و ابزارک‌های (ویجت‌های) وردپرس را خاموش کنید."
+msgstr "Turn off Gutenberg and WordPress widget extras."
+
+msgid "بخش‌هایی از «سلامت سایت» که انتخاب می‌کنید خاموش می‌شوند. توصیه: فقط «مخفی‌کردن منو» را روشن بگذارید تا عیب‌یابی هاست ممکن بماند."
+msgstr "The parts of \"Site Health\" you select are turned off. Recommendation: keep only \"Hide menu\" on so host troubleshooting stays possible."
+
+msgid "بدون به‌روزرسانی امنیتی، سایت در برابر حفره‌های شناخته‌شده آسیب‌پذیرتر می‌شود. خودتان مرتب به‌روزرسانی کنید."
+msgstr "Without security updates the site is more vulnerable to known exploits. Update regularly yourself."
+
+msgid "برای حذف کامل، خروجی صفحه یک‌بار بررسی می‌شود (کمی پردازش اضافه)."
+msgstr "For complete removal, the page output is scanned once (a little extra processing)."
+
+msgid "برای فروشگاه‌های کالای فیزیکی که نیاز به بررسی/بسته‌بندی دارند مناسب نیست؛ وضعیت پردازش رد می‌شود."
+msgstr "Not suitable for physical-goods stores that need review/packing; the processing status is skipped."
+
+msgid "برای نام کاربری اشتباه و رمز اشتباه یک پیام یکسان نمایش داده می‌شود تا نام‌های کاربری معتبر لو نروند."
+msgstr "The same message is shown for a wrong username and a wrong password so valid usernames don't leak."
+
+msgid "بررسی الگوهای حمله"
+msgstr "Attack signature firewall"
+
+msgid "بررسی به‌روزرسانی خودکار افزونه‌ها اجرا نمی‌شود."
+msgstr "Plugin auto-update checks do not run."
+
+msgid "بررسی به‌روزرسانی خودکار قالب‌ها اجرا نمی‌شود."
+msgstr "Theme auto-update checks do not run."
+
+msgid "بررسی تغییر متن حریم خصوصی در هر بار پیشخوان اجرا نمی‌شود."
+msgstr "The privacy-policy text change check does not run on every dashboard load."
+
+msgid "بررسی دوره‌ای ایمیل مدیر اجرا نمی‌شود."
+msgstr "The periodic admin email check does not run."
+
+msgid "بررسی فایل‌های بارگذاری‌شده"
+msgstr "Scan uploaded files"
+
+msgid "بررسی نسخه‌ی جدید هسته، افزونه‌ها و قالب‌ها از سرور وردپرس متوقف می‌شود تا پیشخوان معطل نماند."
+msgstr "New-version checks for core, plugins and themes against the WordPress server stop, so the dashboard doesn't wait."
+
+msgid "بررسی هم‌مبدأ‌بودن فرم‌ها"
+msgstr "Same-origin form check"
+
+msgid "بررسی کران در هر بازدید حذف می‌شود؛ پاسخ‌دهی سریع‌تر."
+msgstr "The cron check on every visit is removed; faster responses."
+
+msgid "برنامه‌هایی که با این رمزها به سایت وصل هستند دیگر دسترسی ندارند."
+msgstr "Apps connected with these passwords lose access."
+
+msgid "برون‌بری XML تکی از نوشته و برگه"
+msgstr "Single post/page XML export"
+
+msgid "برون‌بری اکسل کاربران"
+msgstr "Export users to Excel"
+
+msgid "برون‌بری تنظیمات"
+msgstr "Export settings"
+
+msgid "برون‌بری تکی بدون بازکردن ابزار برون‌بری."
+msgstr "Single-item export without opening the export tool."
+
+msgid "برچسب generator همه‌ی افزونه‌ها از کد صفحه حذف می‌شود."
+msgstr "All plugins' generator tags are removed from the page source."
+
+msgid "برچسب نسخه از فیدها حذف می‌شود."
+msgstr "The version tag is removed from feeds."
+
+msgid "برچسب نسخه‌ی WPML از کد صفحه حذف می‌شود."
+msgstr "The WPML version tag is removed from the page source."
+
+msgid "برچسب و سرایند REST از صفحه حذف می‌شود."
+msgstr "The REST tag and header are removed from the page."
+
+msgid "برچسب و سرایندی که REST API را معرفی می‌کند از صفحه حذف می‌شود. خود REST API همچنان کار می‌کند."
+msgstr "The tag and header that advertise the REST API are removed from the page. The REST API itself keeps working."
+
+msgid "برچسب‌های محصولات ووکامرس و منوی آن‌ها حذف می‌شود."
+msgstr "WooCommerce product tags and their menu are removed."
+
+msgid "برچسب‌های موجود برای محصولات دیگر نمایش داده نمی‌شوند."
+msgstr "Existing product tags are no longer displayed."
+
+msgid "برچسب‌های موجود دیگر برای نوشته‌ها نمایش داده نمی‌شوند."
+msgstr "Existing post tags are no longer displayed."
+
+msgid "برچسب‌های نوشته (Tags) و منوی آن‌ها حذف می‌شود؛ مناسب سایت‌هایی که فقط دسته‌بندی دارند."
+msgstr "Post tags and their menu are removed; for sites that only use categories."
+
+msgid "برچسب‌های پیش‌فرض نوشته (Tags) غیرفعال می‌شود؛ مناسب سایت‌هایی که فقط دسته‌بندی دارند."
+msgstr "Default post tags are disabled; for sites that only use categories."
+
+msgid "برچسب‌هایی که نوشته‌ی قبلی و بعدی را به موتورهای جستجو معرفی می‌کردند. امروز تقریباً اثری ندارند."
+msgstr "Tags that told search engines about the previous and next posts. They have almost no effect today."
+
+msgid "برگه‌ها دسته‌بندی می‌شوند."
+msgstr "Pages get categories."
+
+msgid "برگه‌های وردپرس هم مثل نوشته‌ها دسته‌بندی پیدا می‌کنند."
+msgstr "WordPress pages get categories just like posts."
+
+msgid "بزرگ‌تر کردن متن"
+msgstr "Increase text size"
+
+msgid "بستن"
+msgstr "Close"
+
+msgid "بستن خودکار راهنمای خوش‌آمدگویی"
+msgstr "Auto-close welcome guide"
+
+msgid "بستن دیدگاه برای نوع‌نوشته‌های انتخابی"
+msgstr "Close comments for selected post types"
+
+msgid "بستن مسیر batch در REST برای مهمان‌ها"
+msgstr "Block REST batch for guests"
+
+msgid "بستن مسیرهای REST سلامت سایت"
+msgstr "Block Site Health REST routes"
+
+msgid "بسته‌ی این نسخه از گیت‌هاب دانلود و جایگزین نسخه‌ی فعلی می‌شود."
+msgstr "This version will be downloaded from GitHub and replace the current one."
+
+msgid "بعد از آپدیت قالب یا افزونه، بازدیدکنندگان ممکن است تا پاک‌شدن کش مرورگر ظاهر قدیمی را ببینند."
+msgstr "After a theme or plugin update, visitors may see the old appearance until their browser cache clears."
+
+msgid "بعد از چند بار ورود اشتباه، آدرس آی‌پی برای مدتی اجازه‌ی تلاش ندارد. آی‌پی‌های مجاز (فایروال) هرگز قفل نمی‌شوند."
+msgstr "After several failed logins, the IP address is not allowed to try for a while. Allowed IPs (firewall) are never locked out."
+
+msgid "بعضی سرویس‌ها و اشتراک‌گذارها ممکن است لینک فارسی را درست پردازش نکنند. بعد از فعال‌سازی اشتراک‌گذاری را بررسی کنید."
+msgstr "Some services and share buttons may not handle Persian links correctly. Check sharing after enabling."
+
+msgid "بعضی قالب‌ها (مثل Hello Elementor) هیچ ناحیه‌ی ابزارکی نمی‌سازند و منوی «نمایش ← ابزارک‌ها» دیده نمی‌شود. این گزینه به تعداد دلخواه ناحیه می‌سازد تا منو برگردد. نواحی با شورت‌کد [mb_sidebar] در هر جای سایت (از جمله المنتور) قابل نمایش‌اند."
+msgstr "Some themes (like Hello Elementor) register no widget areas, so \"Appearance → Widgets\" is missing. This option creates as many areas as you want to bring the menu back. Areas can be shown anywhere (including Elementor) with the [mb_sidebar] shortcode."
+
+msgid "بعضی قالب‌ها و افزونه‌های قدیمی بدون این فایل خراب می‌شوند. بعد از فعال‌سازی سایت را بررسی کنید."
+msgstr "Some old themes and plugins break without this file. Check your site after enabling."
+
+msgid "بلوک‌های انتخابی از فهرست ویرایشگر حذف می‌شوند؛ JS کمتر."
+msgstr "Selected blocks are removed from the editor list; less JS."
+
+msgid "بلوک‌های گوتنبرگ"
+msgstr "Gutenberg blocks"
+
+msgid "بلوک‌هایی که انتخاب می‌کنید از ویرایشگر حذف می‌شوند. فهرست خودکار با افزونه‌های نصب‌شده به‌روز می‌شود. محتوای قبلی که این بلوک‌ها را دارد همچنان نمایش داده می‌شود."
+msgstr "The blocks you select are removed from the editor. The list updates automatically with installed plugins. Existing content using these blocks still displays."
+
+msgid "به تب «پیشرفته‌ی» هر سکشن، کانتینر، ستون و ویجت المنتور یک بخش «شرایط نمایش» اضافه می‌کند: نمایش/مخفی‌سازی بر اساس وضعیت ورود، نقش کاربر، دستگاه، مرورگر، بازه‌ی تاریخ، روزهای هفته و آدرس صفحه. مخفی‌سازی واقعی است (عنصر رندر نمی‌شود) نه فقط display:none؛ با گزینه‌ی «نگه‌داشتن HTML» می‌توانید فقط با CSS پنهان کنید."
+msgstr "Adds a \"Visibility conditions\" section to the Advanced tab of every Elementor section, container, column and widget: show/hide by login state, user role, device, browser, date range, weekdays and page URL. Hiding is real (the element is not rendered), not just display:none; with \"Keep HTML\" you can hide with CSS only."
+
+msgid "به مرورگر می‌گوید یک سال فقط با HTTPS به سایت وصل شود."
+msgstr "Tells the browser to connect only via HTTPS for one year."
+
+msgid "به ویدئوهای داخل محتوا preload=\"none\" اضافه می‌شود؛ تا وقتی کاربر دکمه‌ی پخش را نزند، فایل ویدئو دانلود نمی‌شود."
+msgstr "preload=\"none\" is added to videos in content; the video file is not downloaded until the user presses play."
+
+msgid "به‌جای wordpress.org روی لوگو به صفحه‌ی اصلی خودتان می‌رود."
+msgstr "The logo links to your own home page instead of wordpress.org."
+
+msgid "به‌جای یک فایل استایل بزرگ برای همه‌ی بلوک‌ها، هر بلوک فقط وقتی در صفحه باشد استایل خودش را می‌آورد."
+msgstr "Instead of one big stylesheet for all blocks, each block brings its own style only when present on the page."
+
+msgid "به‌روزرسانی"
+msgstr "Update"
+
+msgid "به‌روزرسانی خودکار"
+msgstr "Auto updates"
+
+msgid "به‌روزرسانی خودکار هسته اجرا نمی‌شود."
+msgstr "Core auto-updates do not run."
+
+msgid "به‌روزرسانی‌ها"
+msgstr "Updates"
+
+msgid "تأیید نهایی"
+msgstr "Final confirmation"
+
+msgid "تا وقتی فونت بارگذاری نشده، متن با فونت جایگزین نمایش داده می‌شود و بازدیدکننده صفحه‌ی خالی نمی‌بیند."
+msgstr "Until the font loads, text is shown with a fallback font so visitors never see a blank page."
+
+msgid "تبدیل‌نشدن آدرس‌های متن دیدگاه به لینک"
+msgstr "Disable auto-linking in comments"
+
+msgid "تبلیغات، بخش‌های اضافه و اسکریپت‌های سنگین ووکامرس را کنترل کنید."
+msgstr "Control WooCommerce ads, extras and heavy scripts."
+
+msgid "تست‌های async و کران روزانه‌ی سلامت سایت اجرا نمی‌شوند؛ یک درخواست ایجکس سنگین کمتر در هر پیشخوان."
+msgstr "Site Health async tests and the daily cron do not run; one heavy AJAX request less per dashboard load."
+
+msgid "تسویه‌حساب و پرداخت"
+msgstr "Checkout & payment"
+
+msgid "تصاویر بسیار بزرگ بدون تغییر ذخیره می‌شوند؛ فضای بیشتری مصرف می‌شود."
+msgstr "Very large images are stored unchanged; more disk space is used."
+
+msgid "تصاویر بندانگشتی قالب و افزونه‌ها ممکن است از بین بروند یا تصویر اصلی (سنگین) نمایش داده شود."
+msgstr "Theme and plugin thumbnails may disappear or the (heavy) original image may be shown."
+
+msgid "تصاویر و بارگذاری"
+msgstr "Images & loading"
+
+msgid "تصویر جایگزین محصولات بدون تصویر"
+msgstr "Placeholder image for products without an image"
+
+msgid "تصویر شاخص بدون بازکردن نوشته دیده می‌شود."
+msgstr "The featured image is visible without opening the post."
+
+msgid "تصویر محصول در تسویه‌حساب"
+msgstr "Product image at checkout"
+
+msgid "تصویر پس‌زمینه‌ی صفحه‌ی ورود"
+msgstr "Login page background image"
+
+msgid "تصویرها در موبایل و صفحه‌های کوچک ممکن است سنگین‌تر بارگذاری شوند."
+msgstr "Images may load heavier on mobile and small screens."
+
+msgid "تغییر به حالت تیره"
+msgstr "Switch to dark mode"
+
+msgid "تغییر به حالت روشن"
+msgstr "Switch to light mode"
+
+msgid "تغییر تصویر"
+msgstr "Change image"
+
+msgid "تغییر تصویر لوگوی صفحه ورود"
+msgstr "Custom login logo image"
+
+msgid "تغییر عرض ستون جدول‌های پیشخوان"
+msgstr "Resize dashboard table columns"
+
+msgid "تغییر عنوان لوگوی ورود به نام سایت"
+msgstr "Login logo title = site name"
+
+msgid "تغییر فاصله‌ی ذخیره‌ی خودکار"
+msgstr "Change autosave interval"
+
+msgid "تغییر لینک لوگوی ورود به صفحه‌ی اصلی سایت"
+msgstr "Login logo link = home page"
+
+msgid "تلاش مجاز"
+msgstr "allowed attempts"
+
+msgid "تلفن"
+msgstr "Phone"
+
+msgid "تله‌ی ربات‌ها (Honeypot و زمان)"
+msgstr "Bot trap (honeypot + time)"
+
+msgid "تماس با ما"
+msgstr "Contact us"
+
+msgid "تنظیمات"
+msgstr "Settings"
+
+msgid "تنظیمات بازنشانی شد"
+msgstr "Settings reset"
+
+msgid "تنظیمات درون‌ریزی شد"
+msgstr "Settings imported"
+
+msgid "تنظیمات شما حفظ می‌شود؛ ولی اگر فایل پشتیبان دارید، مطمئن‌تر است."
+msgstr "Your settings are kept, but a backup is safer."
+
+msgid "تنظیمات فعلی جایگزین می‌شوند."
+msgstr "Current settings will be replaced."
+
+msgid "تنظیمات پیشنهادی"
+msgstr "Recommended settings"
+
+msgid "تنظیمات پیشنهادی اعمال شد"
+msgstr "Recommended settings applied"
+
+msgid "توسعه‌دهنده: مهدی بینام"
+msgstr "Developer: Mehdi Binam"
+
+msgid "توضیحات سفارش"
+msgstr "Order notes"
+
+msgid "توقف ساخت اندازه‌های میانی تصویر"
+msgstr "Stop generating intermediate image sizes"
+
+msgid "تکثیر منوها"
+msgstr "Duplicate menus"
+
+msgid "تکثیر نوشته، برگه و محتوای دیگر"
+msgstr "Duplicate posts, pages and more"
+
+msgid "تکمیل خودکار سفارش‌های پرداخت‌شده"
+msgstr "Auto-complete paid orders"
+
+msgid "تیره (همیشه)"
+msgstr "Dark (always)"
+
+msgid "تیک بزنید تا منو یا زیرمنو غیرفعال شود (دسترسی مستقیم هم بسته می‌شود). با درگ‌دراپ ترتیب را عوض کنید؛ رها کردن روی یک منو آن را زیرمجموعه می‌کند. افزونه‌ی تازه‌نصب‌شده خودکار در همین فهرست پیدا می‌شود."
+msgstr "Check to disable a menu or submenu (direct access is blocked too). Drag & drop to reorder; dropping onto a menu makes it a submenu. Newly installed plugins appear in this list automatically."
+
+msgid "ثانیه"
+msgstr "seconds"
+
+msgid "ثانیه (بازه)"
+msgstr "seconds (window)"
+
+msgid "ثانیه (مدت انسداد)"
+msgstr "seconds (block duration)"
+
+msgid "ثبت الگوهای پیش‌فرض هسته حذف می‌شود؛ حافظه‌ی کمتر."
+msgstr "Core default pattern registration is removed; less memory."
+
+msgid "ثبت سفارش بدون مرحله‌ی پرداخت"
+msgstr "Orders without payment step"
+
+msgid "ثبت و پردازش ابزارک‌های هسته حذف می‌شود."
+msgstr "Core widget registration and processing is removed."
+
+msgid "ثبت گزارش در گیت‌هاب"
+msgstr "Report on GitHub"
+
+msgid "جای اسکرول بازدیدکننده در هر نوشته در مرورگرش ذخیره می‌شود و دفعه‌ی بعد به همان‌جا برمی‌گردد."
+msgstr "The visitor's scroll position in each post is saved in their browser and restored next time."
+
+msgid "جدول دیدگاه‌ها سبک می‌ماند."
+msgstr "The comments table stays lean."
+
+msgid "جدول‌ها مطابق نیاز شما چیده می‌شوند."
+msgstr "Tables are laid out the way you need."
+
+msgid "جدید (+)"
+msgstr "New (+)"
+
+msgid "جستجو"
+msgstr "Search"
+
+msgid "جستجو در دسته‌بندی‌ها هنگام ویرایش"
+msgstr "Search categories while editing"
+
+msgid "جستجوی بلوک‌های افزونه‌ای از اینترنت در ویرایشگر حذف می‌شود."
+msgstr "Searching plugin blocks from the internet in the editor is removed."
+
+msgid "جستجوی تنظیمات"
+msgstr "Search settings"
+
+msgid "جستجوی سایت (?s=) غیرفعال و به صفحه‌ی اصلی هدایت می‌شود؛ فرم جستجو هم حذف می‌شود. کوئری سنگین جستجو دیگر اجرا نمی‌شود. جستجوی پیشخوان دست‌نخورده می‌ماند."
+msgstr "Site search (?s=) is disabled and redirects to the home page; the search form is removed too. The heavy search query no longer runs. Dashboard search is untouched."
+
+msgid "جستجوی سریع (Ctrl+K)"
+msgstr "Quick search (Ctrl+K)"
+
+msgid "جستجو…"
+msgstr "Search…"
+
+msgid "جلوگیری از ترکیب چند کد تخفیف توسط مشتری."
+msgstr "Prevents customers from stacking multiple coupons."
+
+msgid "جلوگیری از دریافت الگوها از اینترنت"
+msgstr "Block remote block patterns"
+
+msgid "جلوگیری از ساخت تصویر کوچک برای PDF"
+msgstr "Disable PDF thumbnail generation"
+
+msgid "جلوگیری از پیش‌بارگذاری ویدئوها"
+msgstr "Prevent video preloading"
+
+msgid "جلوگیری از پینگ‌بک به خودِ سایت"
+msgstr "Block self-pingbacks"
+
+msgid "جلوگیری از کشف نام کاربری"
+msgstr "Prevent username enumeration"
+
+msgid "جمله‌ی تشکر از وردپرس و شماره‌ی نسخه از پایین صفحه‌های پیشخوان حذف می‌شود."
+msgstr "The WordPress thank-you line and version number are removed from the bottom of dashboard pages."
+
+msgid "حالت تمام‌صفحه غیرفعال می‌شود."
+msgstr "Fullscreen mode is disabled."
+
+msgid "حالت تیره برای کل پیشخوان وردپرس (منوها، فرم‌ها، جدول‌ها، ویرایشگرها و صفحه‌ی همین افزونه). هر کاربر می‌تواند با دکمه‌ی ماه/خورشید در نوار بالا یا از «پروفایل ← دارک مود» حالت تیره، روشن یا خودکار (مطابق سیستم‌عامل) را انتخاب کند."
+msgstr "Dark mode for the whole WordPress dashboard (menus, forms, tables, editors and this plugin's own page). Each user can pick dark, light or auto (follow the OS) with the moon/sun button in the admin bar or via \"Profile → Dark mode\"."
+
+msgid "حالت سخت‌گیرانه (بررسی کل خروجی صفحه)"
+msgstr "Strict mode (scan full page output)"
+
+msgid "حالت و فهرست‌ها"
+msgstr "Mode & lists"
+
+msgid "حالت کنترل درخواست‌ها"
+msgstr "Request control mode"
+
+msgid "حداقل نویسه"
+msgstr "min characters"
+
+msgid "حدود {t} مانده"
+msgstr "About {t} left"
+
+msgid "حذف ?ver از آدرس فایل‌ها"
+msgstr "Remove ?ver from asset URLs"
+
+msgid "حذف Dashicons برای بازدیدکنندگان"
+msgstr "Remove Dashicons for visitors"
+
+msgid "حذف WLW Manifest"
+msgstr "Remove WLW Manifest"
+
+msgid "حذف jQuery Migrate"
+msgstr "Remove jQuery Migrate"
+
+msgid "حذف آیکن‌های اختصاصی المنتور (eicons) هم"
+msgstr "Also remove Elementor's own icons (eicons)"
+
+msgid "حذف استایل بلوک‌های ووکامرس"
+msgstr "Remove Woo block styles (frontend)"
+
+msgid "حذف استایل بلوک‌های گوتنبرگ"
+msgstr "Remove Gutenberg block library styles"
+
+msgid "حذف استایل‌های سراسری قالب بلوکی"
+msgstr "Remove block theme global styles"
+
+msgid "حذف اسکریپت و استایل Contact Form 7"
+msgstr "Remove Contact Form 7 assets"
+
+msgid "حذف اسکریپت و استایل ایموجی"
+msgstr "Remove emoji scripts and styles"
+
+msgid "حذف اسکریپت پاسخ به دیدگاه"
+msgstr "Remove comment-reply script"
+
+msgid "حذف اعلان‌های WooCommerce.com"
+msgstr "Remove WooCommerce.com notices"
+
+msgid "حذف افکت بارگذاری ویرایشگر المنتور"
+msgstr "Remove Elementor editor loading effect"
+
+msgid "حذف الگوهای آماده‌ی هسته"
+msgstr "Remove core block patterns"
+
+msgid "حذف انتخاب زبان از صفحه‌ی ورود"
+msgstr "Remove login language switcher"
+
+msgid "حذف انیمیشن جابه‌جایی صفحه‌ها در پیشخوان"
+msgstr "Remove admin view transitions"
+
+msgid "حذف بخش بازاریابی"
+msgstr "Remove Marketing hub"
+
+msgid "حذف برچسب Generator از فیدها"
+msgstr "Remove generator tag from feeds"
+
+msgid "حذف برچسب Generator افزونه‌ی WPML"
+msgstr "Remove WPML generator tag"
+
+msgid "حذف برچسب Generator همه‌ی افزونه‌ها"
+msgstr "Remove all plugins’ generator tags"
+
+msgid "حذف برچسب RSD"
+msgstr "Remove RSD link"
+
+msgid "حذف برچسب‌ها از نوشته‌ها"
+msgstr "Remove tags from posts"
+
+msgid "حذف برچسب‌های پرکاربرد افزونه‌ها"
+msgstr "Remove popular plugin tags"
+
+msgid "حذف بلوک‌های ووکامرس در پیشخوان"
+msgstr "Remove Woo block styles in admin"
+
+msgid "حذف تبلیغ ویرایشگر جدید"
+msgstr "Remove Try Gutenberg promo"
+
+msgid "حذف تبلیغات نسخه‌ی پرمیوم"
+msgstr "Remove premium upsell ads"
+
+msgid "حذف تبلیغات و اعلان‌های Jetpack"
+msgstr "Remove Jetpack ads and notices"
+
+msgid "حذف تصاویر قابل بازگشت نیست. فقط تصاویری حذف می‌شوند که در محصول دیگری استفاده نشده باشند."
+msgstr "Image deletion cannot be undone. Only images not used by another product are deleted."
+
+msgid "حذف تصاویر محصول هنگام حذف محصول"
+msgstr "Delete product images when the product is deleted"
+
+msgid "حذف جمله‌ی «اپلیکیشن را دریافت کنید» از ایمیل‌ها"
+msgstr "Remove app promo from emails"
+
+msgid "حذف خوش‌آمدگویی از نوار بالا"
+msgstr "Remove Howdy greeting"
+
+msgid "حذف دکمه Code Snippet از ویرایشگر"
+msgstr "Remove Code Snippet button from editor"
+
+msgid "حذف دکمه‌ی «تنظیمات صفحه»"
+msgstr "Remove Screen Options button"
+
+msgid "حذف دکمه‌ی خرید برای خریداران قبلی"
+msgstr "Hide buy button for previous buyers"
+
+msgid "حذف زبانه‌ی «راهنما»"
+msgstr "Remove Help tabs"
+
+msgid "حذف زوم و لایت‌باکس گالری محصول"
+msgstr "Remove product gallery zoom and lightbox"
+
+msgid "حذف فایل‌های خارجی مسدودشده از صفحه"
+msgstr "Strip blocked external assets from pages"
+
+msgid "حذف فهرست بلوک‌های خارجی"
+msgstr "Remove external block directory"
+
+msgid "حذف فونت گوگل المنتور"
+msgstr "Remove Elementor Google fonts"
+
+msgid "حذف فونت‌آیکون‌های المنتور (Font Awesome)"
+msgstr "Remove Elementor icon fonts (Font Awesome)"
+
+msgid "حذف فونت‌های افزونه ابزار وردپرس"
+msgstr "Remove AbzarWP plugin fonts"
+
+msgid "حذف فونت‌های گوگل"
+msgstr "Remove Google fonts"
+
+msgid "حذف فیلد «وب‌سایت» از فرم دیدگاه"
+msgstr "Remove website field from comment form"
+
+msgid "حذف فیلد ایمیل از فرم دیدگاه"
+msgstr "Remove email field from comment form"
+
+msgid "حذف فیلد تعداد محصول"
+msgstr "Remove quantity field"
+
+msgid "حذف فیلدهای فرم تسویه‌حساب"
+msgstr "Remove checkout fields"
+
+msgid "حذف لیست مرتب‌سازی محصولات"
+msgstr "Remove the product sorting dropdown"
+
+msgid "حذف لینک REST API از سربرگ"
+msgstr "Remove REST API links from head"
+
+msgid "حذف لینک از نام نویسنده‌ی دیدگاه"
+msgstr "Remove comment author link"
+
+msgid "حذف لینک بازارچه از صفحه‌ی پرداخت"
+msgstr "Remove marketplace link from payments"
+
+msgid "حذف لینک فراموشی رمز عبور"
+msgstr "Remove lost-password link"
+
+msgid "حذف لینک فیدها از سربرگ"
+msgstr "Remove feed links from head"
+
+msgid "حذف لینک نوشته‌ی قبلی و بعدی"
+msgstr "Remove previous/next post links"
+
+msgid "حذف لینک نویسنده"
+msgstr "Remove author link"
+
+msgid "حذف لینک کوتاه (Shortlink)"
+msgstr "Remove shortlink"
+
+msgid "حذف متن پایین پیشخوان"
+msgstr "Remove admin footer text"
+
+msgid "حذف نمایشگر قدرت رمز عبور"
+msgstr "Remove password strength meter"
+
+msgid "حذف نمایشگر قدرت رمز عبور ووکامرس"
+msgstr "Remove Woo password strength meter"
+
+msgid "حذف هشدار مرورگر قدیمی"
+msgstr "Remove old browser nag"
+
+msgid "حذف ویجت‌های پیشخوان"
+msgstr "Remove dashboard widgets"
+
+msgid "حذف پیام «به سبد خرید اضافه شد»"
+msgstr "Remove the \"Added to cart\" message"
+
+msgid "حذف پیشنهاد افزونه‌ها در صفحه‌ی افزودن"
+msgstr "Remove plugin suggestions tabs"
+
+msgid "حذف پیشنهاد درگاه‌های پرداخت"
+msgstr "Remove payment gateway suggestions"
+
+msgid "حذف پیشنهاد روش‌های ارسال"
+msgstr "Remove shipping suggestions"
+
+msgid "حذف پیشنهادهای بازارچه"
+msgstr "Remove marketplace suggestions"
+
+msgid "حذف پیش‌اتصال دامنه‌ها (DNS Prefetch)"
+msgstr "Remove DNS prefetch hints"
+
+msgid "حذف کامل پشتیبانی از ابزارک‌ها"
+msgstr "Remove widget support entirely"
+
+msgid "حذف کامنت HTML Yoast از صفحه"
+msgstr "Remove Yoast HTML comments"
+
+msgid "حذف کران روزانه‌ی سلامت سایت"
+msgstr "Remove Site Health cron"
+
+msgid "حذف کوئری انتهای جستجو"
+msgstr "Remove search URL query"
+
+msgid "حذف یادآوری صفحه‌ی حریم خصوصی"
+msgstr "Remove privacy policy nag"
+
+msgid "حساب کاربری"
+msgstr "My account"
+
+msgid "حساسیت بالا"
+msgstr "High risk"
+
+msgid "حمایت از توسعه دهنده"
+msgstr "Support the developer"
+
+msgid "حمایت مالی"
+msgstr "Donate"
+
+msgid "حملات حدس رمز پس از چند تلاش ناموفق قفل می‌شوند."
+msgstr "Password-guessing attacks are locked out after a few failed attempts."
+
+msgid "خاموش"
+msgstr "Off"
+
+msgid "خاموش‌کردن Cart Fragments"
+msgstr "Disable cart fragments"
+
+msgid "خاموش‌کردن Lazy Load پیش‌فرض وردپرس"
+msgstr "Disable native lazy loading"
+
+msgid "خاموش‌کردن Speculative Loading"
+msgstr "Disable speculative loading"
+
+msgid "خاموش‌کردن WP‑Cron روی هر بازدید"
+msgstr "Disable WP-Cron on page loads"
+
+msgid "خاموش‌کردن اصلاح خودکار نوشتار WordPress"
+msgstr "Disable capital_P_dangit autocorrect"
+
+msgid "خاموش‌کردن ایمیل‌های به‌روزرسانی خودکار"
+msgstr "Turn off auto-update emails"
+
+msgid "خاموش‌کردن ایمیل‌های راهنمای ووکامرس"
+msgstr "Disable Woo merchant guide emails"
+
+msgid "خاموش‌کردن به‌روزرسانی خودکار افزونه‌ها"
+msgstr "Disable plugin auto-updates"
+
+msgid "خاموش‌کردن به‌روزرسانی خودکار قالب‌ها"
+msgstr "Disable theme auto-updates"
+
+msgid "خاموش‌کردن به‌روزرسانی خودکار هسته"
+msgstr "Disable core auto-updates"
+
+msgid "خاموش‌کردن تأیید دوره‌ای ایمیل مدیر"
+msgstr "Disable admin email verification prompt"
+
+msgid "خاموش‌کردن تست‌های سلامت"
+msgstr "Disable health tests"
+
+msgid "خاموش‌کردن ویرایشگر جدید محصول"
+msgstr "Disable new product editor"
+
+msgid "خاموش‌کردن کش نقشه‌ی سایت Rank Math"
+msgstr "Turn off Rank Math sitemap caching"
+
+msgid "خبرخوان‌ها و سرویس‌هایی که از فید سایت شما محتوا می‌گیرند از کار می‌افتند."
+msgstr "Readers and services that pull content from your feed will stop working."
+
+msgid "خروج"
+msgstr "Log out"
+
+msgid "خروج خودکار از حالت تمام‌صفحه"
+msgstr "Exit fullscreen editor mode"
+
+msgid "خروجی اکسل"
+msgstr "Export Excel"
+
+msgid "خرید تکراری جلوگیری می‌شود؛ دکمه‌ی خرید برای خریداران قبلی حذف می‌شود."
+msgstr "Repeat purchases are prevented; the buy button is removed for previous buyers."
+
+msgid "خرید چندعددی از یک محصول ممکن نیست؛ عملاً هر محصول «تکی» فروخته می‌شود."
+msgstr "Multi-quantity purchases are impossible; every product is effectively sold individually."
+
+msgid "خطای priceCurrency در Search Console برطرف می‌شود؛ گوگل قیمت را با واحد درست می‌خواند."
+msgstr "The priceCurrency error in Search Console is fixed; Google reads the price with the right currency."
+
+msgid "خطای حافظه‌ی Imagick دور زده می‌شود."
+msgstr "The Imagick memory error is bypassed."
+
+msgid "خوانایی بهتر برای کاربران کم‌بینا و سالمند."
+msgstr "Better readability for low-vision and elderly users."
+
+msgid "خودکار (مطابق سیستم‌عامل)"
+msgstr "Auto (follow the OS)"
+
+msgid "دارک مود"
+msgstr "Dark mode"
+
+msgid "دارک مود ادمین"
+msgstr "Admin dark mode"
+
+msgid "دارک مود خاموش شد."
+msgstr "Dark mode off."
+
+msgid "دارک مود روشن شد."
+msgstr "Dark mode on."
+
+msgid "دامنه‌های خارجی سایت خودکار شناسایی می‌شوند؛ بدون اسکن دستی."
+msgstr "The site's external domains are detected automatically; no manual scan."
+
+msgid "دامنه‌های خارجی که به‌صورت خودکار پیدا شده‌اند، به ترتیب تعداد دفعات. هر کدام را که خواستید با یک کلیک به فهرست سیاه اضافه کنید."
+msgstr "External domains found automatically, ordered by frequency. Add any of them to the blocklist with one click."
+
+msgid "دامنه‌های فهرست مسدود می‌شوند."
+msgstr "Listed domains are blocked."
+
+msgid "دانگرید (۵ نسخه‌ی آخر)"
+msgstr "Rollback (last 5 versions)"
+
+msgid "دانگرید به نسخه‌ی "
+msgstr "Roll back to "
+
+msgid "دانگرید شود"
+msgstr "Roll back"
+
+msgid "در "
+msgstr "Also active in "
+
+msgid "در «سفارشی‌سازی»، پیش‌نمایش موبایل به‌جای عرض پیش‌فرض باریک، با عرض ثابت (پیش‌فرض ۴۰۰ پیکسل) نمایش داده می‌شود."
+msgstr "In the Customizer, the mobile preview is shown at a fixed width (400px by default) instead of the narrow default."
+
+msgid "در «فهرست سیاه» فقط دامنه‌های فهرست مسدود می‌شوند. در «فهرست سفید» همه‌چیز به‌جز دامنه‌های فهرست سفید مسدود است (مناسب قطعی اینترنت بین‌الملل). درخواست‌ها به خود سایت هرگز مسدود نمی‌شود."
+msgstr "In \"Blocklist\" mode only listed domains are blocked. In \"Allowlist\" mode everything except the listed domains is blocked (useful during international internet outages). Requests to the site itself are never blocked."
+
+msgid "در تب «پیشرفته» هر سکشن، کانتینر و ستون المنتور یک فیلد «لینک کامل» اضافه می‌شود تا کل آن بخش کلیک‌پذیر شود."
+msgstr "A \"Whole link\" field is added to the Advanced tab of every Elementor section, container and column so the whole element becomes clickable."
+
+msgid "در حال آپلود و نصب…"
+msgstr "Uploading and installing…"
+
+msgid "در حال آپلود…"
+msgstr "Uploading…"
+
+msgid "در حال اتمام…"
+msgstr "Finishing…"
+
+msgid "در حال انتقال به صفحه‌ی نصب…"
+msgstr "Redirecting to the installer…"
+
+msgid "در حال دریافت فهرست نسخه‌ها از گیت‌هاب…"
+msgstr "Fetching releases from GitHub…"
+
+msgid "در حالت «اسکرول بی‌نهایت» رسانه‌ها با پایین‌رفتن بارگذاری می‌شوند؛ در حالت «دکمه‌ی بارگذاری بیشتر» با کلیک. در نمای لیست، تعداد در هر صفحه را عدد زیر تعیین می‌کند."
+msgstr "In \"Infinite scroll\" mode media loads as you scroll; in \"Load more button\" mode on click. In list view, the number below sets items per page."
+
+msgid "در حالت فهرست سفید فقط این دامنه‌ها مجاز هستند. هر دامنه در یک خط."
+msgstr "In allowlist mode only these domains are allowed. One domain per line."
+
+msgid "در حالت فهرست سفید، اتصال سایت به همه‌ی سرویس‌های بیرونی که در فهرست سفید نباشند قطع می‌شود (حتی به‌روزرسانی وردپرس)."
+msgstr "In allowlist mode the site's connection to every external service not on the list is cut (even WordPress updates)."
+
+msgid "در صفحه‌ی منوها دکمه‌ی «تکثیر منو» اضافه می‌شود و یک کپی کامل از منو (با زیرمنوها) می‌سازد."
+msgstr "A \"Duplicate menu\" button is added on the Menus screen and creates a full copy of the menu (with sub-items)."
+
+msgid "در صفحه‌ی کاربران دکمه‌ی «خروجی اکسل» اضافه می‌شود و همه‌ی کاربران را با نام، ایمیل، نقش و تعداد نوشته‌ها در فایل xlsx دانلود می‌کند."
+msgstr "An \"Export Excel\" button is added on the Users screen and downloads all users with name, email, role and post count as an xlsx file."
+
+msgid "در فهرست سفارش‌های ووکامرس یک ستون «نوع مشتری» اضافه می‌شود: مهمان یا مشتری با تعداد دفعات خرید (بر اساس حساب کاربری یا ایمیل)."
+msgstr "A \"Customer type\" column is added to the WooCommerce orders list: guest or customer with purchase count (by account or email)."
+
+msgid "در فهرست نوشته‌ها، برگه‌ها و محصولات یک ستون کوچک با تصویر شاخص نمایش داده می‌شود."
+msgstr "A small featured-image column is shown in posts, pages and products lists."
+
+msgid "در قالب‌های بلوکی، رنگ‌ها و فونت‌ها از بین می‌روند."
+msgstr "In block themes, colors and fonts will be lost."
+
+msgid "در ویرایشگر کلاسیک، دکمه‌ی انتشار/به‌روزرسانی بدون رفرش صفحه ذخیره می‌کند و آدرس مرورگر را به صفحه‌ی ویرایش تغییر می‌دهد."
+msgstr "In the classic editor, the Publish/Update button saves without a page refresh and updates the browser URL to the edit screen."
+
+msgid "درباره‌ی وردپرس"
+msgstr "About WordPress"
+
+msgid "درخواست"
+msgstr "requests"
+
+msgid "درخواست ajax get_refreshed_fragments در هر صفحه حذف می‌شود."
+msgstr "The get_refreshed_fragments AJAX request on every page is removed."
+
+msgid "درخواست hot_tags به api.wordpress.org حذف می‌شود."
+msgstr "The hot_tags request to api.wordpress.org is removed."
+
+msgid "درخواست version-check به api.wordpress.org حذف می‌شود."
+msgstr "The version-check request to api.wordpress.org is removed."
+
+msgid "درخواست به fonts.googleapis.com از المنتور حذف می‌شود."
+msgstr "Elementor's request to fonts.googleapis.com is removed."
+
+msgid "درخواست به fonts.googleapis.com و fonts.gstatic.com حذف می‌شود؛ چند درخواست خارجی کمتر."
+msgstr "Requests to fonts.googleapis.com and fonts.gstatic.com are removed; fewer external requests."
+
+msgid "درخواست به سرور gravatar.com برای عکس کاربران ارسال نمی‌شود؛ سریع‌تر و محرمانه‌تر است. اگر خالی بگذارید یک آواتار ساده نمایش داده می‌شود."
+msgstr "No request is sent to gravatar.com for user photos; faster and more private. Leave empty to show a simple avatar."
+
+msgid "درخواست به سرویس‌های آمار و خبر وردپرس (stats، news، events) متوقف می‌شود و ویجت‌های خبر هم برداشته می‌شوند."
+msgstr "Requests to WordPress stats/news/events services stop and the news widgets are removed."
+
+msgid "درخواست خارجی برای تشخیص مرورگر حذف می‌شود."
+msgstr "The external browser-detection request is removed."
+
+msgid "درخواست خارجی به api.wordpress.org برای الگوها حذف می‌شود؛ ویرایشگر سریع‌تر باز می‌شود."
+msgstr "The external request to api.wordpress.org for patterns is removed; the editor opens faster."
+
+msgid "درخواست خارجی به gravatar.com برای هر آواتار حذف می‌شود."
+msgstr "The external request to gravatar.com for each avatar is removed."
+
+msgid "درخواست خارجی به فهرست بلوک‌های وردپرس حذف می‌شود."
+msgstr "The external request to the WordPress block directory is removed."
+
+msgid "درخواست خارجی پیشنهادهای بازارچه حذف می‌شود."
+msgstr "The external marketplace-suggestions request is removed."
+
+msgid "درخواست خروجی مسدودشده"
+msgstr "Outbound requests blocked"
+
+msgid "درخواست ذخیره‌ی خودکار از هر ۶۰ ثانیه به مقدار انتخابی شما کاهش می‌یابد."
+msgstr "The autosave request drops from every 60 seconds to your chosen value."
+
+msgid "درخواست ذخیره‌ی خودکار کاملاً حذف می‌شود."
+msgstr "The autosave request is removed entirely."
+
+msgid "درخواست سنگین به‌روزرسانی مینی‌سبد خرید در هر صفحه حذف می‌شود."
+msgstr "The heavy mini-cart refresh request on every page is removed."
+
+msgid "درخواست مشکوک مسدودشده"
+msgstr "Suspicious requests blocked"
+
+msgid "درخواست پینگ‌بک به خود سایت ارسال نمی‌شود."
+msgstr "No pingback request is sent to your own site."
+
+msgid "درخواست ۴۰۴ برای favicon.ico حذف می‌شود."
+msgstr "The 404 request for favicon.ico is removed."
+
+msgid "درخواست‌های fetch/XHR به دامنه‌های مسدود هم قطع می‌شود."
+msgstr "fetch/XHR requests to blocked domains are cut too."
+
+msgid "درخواست‌های prefetch/prerender اضافی حذف می‌شوند؛ ترافیک کمتر."
+msgstr "Extra prefetch/prerender requests are removed; less traffic."
+
+msgid "درخواست‌های آمار/خبر وردپرس حذف می‌شوند؛ پیشخوان سریع‌تر."
+msgstr "WordPress stats/news requests are removed; a faster dashboard."
+
+msgid "درخواست‌های اتصال به WooCommerce.com و اعلان‌هایش حذف می‌شود."
+msgstr "WooCommerce.com connection requests and its notices are removed."
+
+msgid "درخواست‌های اتصال به حساب و سرویس‌های ابری المنتور (قالب‌های آنلاین، لایسنس) متوقف می‌شود."
+msgstr "Connection requests to Elementor's account and cloud services (online templates, licensing) stop."
+
+msgid "درخواست‌های بررسی به‌روزرسانی حذف می‌شوند؛ پیشخوان معطل نمی‌ماند."
+msgstr "Update-check requests are removed; the dashboard doesn't wait."
+
+msgid "درخواست‌های تکراری admin-ajax.php (هر ۱۵-۶۰ ثانیه) کم یا حذف می‌شوند؛ فشار CPU کمتر."
+msgstr "Recurring admin-ajax.php requests (every 15-60s) are reduced or removed; less CPU load."
+
+msgid "درخواست‌های حاوی الگوی حمله پیش از پردازش رد می‌شوند."
+msgstr "Requests containing attack patterns are rejected before processing."
+
+msgid "درخواست‌های خارجی به سرویس‌های ابری المنتور قطع می‌شود."
+msgstr "External requests to Elementor cloud services are cut."
+
+msgid "درخواست‌های خروجی به دامنه‌های فیلتر/کندکننده قطع می‌شود؛ سایت معطل نمی‌ماند."
+msgstr "Outbound requests to filtered/slow domains are cut; the site doesn't wait."
+
+msgid "درخواست‌های رهگیری Mixpanel حذف می‌شوند."
+msgstr "Mixpanel tracking requests are removed."
+
+msgid "درخواست‌های رگباری یک آی‌پی موقتاً مسدود می‌شوند؛ فشار سرور کمتر."
+msgstr "Request floods from one IP are temporarily blocked; less server load."
+
+msgid "درخواست‌های سایت و مرورگر به دامنه‌های فیلتر یا کندکننده را قطع کنید یا فقط دامنه‌های مجاز را باز بگذارید."
+msgstr "Cut site and browser requests to filtered/slow domains, or allow only whitelisted ones."
+
+msgid "درخواست‌های گروهی REST فقط برای کاربران واردشده مجاز است."
+msgstr "REST batch requests are allowed for logged-in users only."
+
+msgid "درخواست‌هایی که User-Agent خالی یا متعلق به ابزارهای شناخته‌شده‌ی حمله (sqlmap، nikto، wpscan و ...) دارند رد می‌شوند."
+msgstr "Requests with an empty User-Agent or one belonging to known attack tools (sqlmap, nikto, wpscan, ...) are rejected."
+
+msgid "درخواست‌هایی که جاوااسکریپت صفحه به دامنه‌های مسدود می‌فرستد (fetch و XHR) و تگ‌هایی که بعد از بارگذاری اضافه می‌شوند هم مسدود می‌شود."
+msgstr "Requests that page JavaScript sends to blocked domains (fetch and XHR) and tags added after load are blocked too."
+
+msgid "درصد فعال‌سازی"
+msgstr "Activation rate"
+
+msgid "درون‌ریزی انجام نشد."
+msgstr "Import failed."
+
+msgid "درون‌ریزی تنظیمات"
+msgstr "Import settings"
+
+msgid "درون‌ریزی شود"
+msgstr "Import"
+
+msgid "درگ کنید: جابه‌جایی ترتیب؛ رها روی یک منو: زیرمجموعه شدن؛ رها در کادر پایین: منوی اصلی شدن"
+msgstr "Drag: reorder; drop on a menu: make it a submenu; drop in the bottom box: promote to top level"
+
+msgid "درگاه Stripe"
+msgstr "Stripe gateway"
+
+msgid "درگاه xmlrpc.php بسته می‌شود؛ حملات حدس رمز و پینگ‌بک حذف."
+msgstr "The xmlrpc.php endpoint is closed; password-guessing and pingback attacks eliminated."
+
+msgid "درگاه قدیمی xmlrpc.php که هکرها برای حدس رمز و حمله‌ی پینگ‌بک از آن سوءاستفاده می‌کنند بسته می‌شود."
+msgstr "The legacy xmlrpc.php endpoint, abused by hackers for password guessing and pingback attacks, is closed."
+
+msgid "درگاه پرداخت، پیامک، به‌روزرسانی وردپرس و همه‌ی سرویس‌های خارجی از کار می‌افتند."
+msgstr "Payment gateways, SMS, WordPress updates and all external services will stop working."
+
+msgid "درگاه‌های پرداخت"
+msgstr "Payment gateways"
+
+msgid "دسترسی به REST API"
+msgstr "REST API access"
+
+msgid "دسترسی سریع به بخش‌های مدیریت از سمت سایت."
+msgstr "Quick access to admin sections from the front end."
+
+msgid "دسترسی مهمان‌ها به REST بسته می‌شود؛ سطح حمله‌ی کمتر."
+msgstr "Guest access to REST is closed; a smaller attack surface."
+
+msgid "دستیار AI حذف می‌شود."
+msgstr "The AI assistant is removed."
+
+msgid "دستیار AI در Jetpack خاموش می‌شود."
+msgstr "The AI assistant in Jetpack is turned off."
+
+msgid "دقیقه (بازه‌ی شمارش)"
+msgstr "minutes (count window)"
+
+msgid "دقیقه (مدت قفل)"
+msgstr "minutes (lock duration)"
+
+msgid "دو برچسب rel از سربرگ حذف می‌شود."
+msgstr "Two rel tags are removed from the head."
+
+msgid "دو برچسب فید از سربرگ حذف می‌شود."
+msgstr "Two feed tags are removed from the head."
+
+msgid "دکمه‌ها و ابزارهای AI المنتور و اتصال MCP (ابزارهای هوش مصنوعی خارجی) خاموش می‌شود."
+msgstr "Elementor's AI buttons and tools and the MCP connection (external AI tooling) are turned off."
+
+msgid "دکمه‌های تولید متن با AI در Yoast حذف می‌شود."
+msgstr "AI text-generation buttons in Yoast are removed."
+
+msgid "دکمه‌ی Code Snippet (و مشابه‌هایش) از نوار ابزار ویرایشگر کلاسیک حذف می‌شود."
+msgstr "The Code Snippet button (and similar ones) is removed from the classic editor toolbar."
+
+msgid "دکمه‌ی Code Snippet از ویرایشگر حذف می‌شود."
+msgstr "The Code Snippet button is removed from the editor."
+
+msgid "دکمه‌ی بارگذاری بیشتر"
+msgstr "Load more button"
+
+msgid "دکمه‌ی تنظیمات صفحه بالای جدول‌های پیشخوان پنهان می‌شود."
+msgstr "The Screen Options button above dashboard tables is hidden."
+
+msgid "دکمه‌ی منو (موبایل)"
+msgstr "Menu toggle (mobile)"
+
+msgid "دیدگاه اسپم ردشده"
+msgstr "Spam comments rejected"
+
+msgid "دیدگاه و پینگ‌بک در کل سایت بسته می‌شود و منوی دیدگاه‌ها از پیشخوان پنهان می‌شود."
+msgstr "Comments and pingbacks are closed site-wide and the Comments menu is hidden from the dashboard."
+
+msgid "دیدگاه‌ها"
+msgstr "Comments"
+
+msgid "دیدگاه‌های اسپم که از مدت مشخصی در پوشه‌ی اسپم مانده‌اند به‌صورت خودکار حذف می‌شوند."
+msgstr "Spam comments that have stayed in the spam folder for a set time are deleted automatically."
+
+msgid "دیدگاه‌های اسپم که بیشتر از تعداد روزِ انتخابی در پوشه‌ی اسپم مانده‌اند خودکار برای همیشه حذف می‌شوند."
+msgstr "Spam comments older than the chosen number of days in the spam folder are permanently deleted automatically."
+
+msgid "دیدگاه‌های موجود نمایش داده نمی‌شوند و کسی نمی‌تواند دیدگاه جدید بگذارد."
+msgstr "Existing comments are not displayed and nobody can post new ones."
+
+msgid "دیگر خبری از نسخه‌ی جدید و به‌روزرسانی امنیتی نمی‌گیرید. فقط روی سایت‌های ثابت و آزمایشی مناسب است."
+msgstr "You will no longer hear about new versions and security updates. Suitable only for static and test sites."
+
+msgid "دیگر خبری از نسخه‌ی جدید و به‌روزرسانی امنیتی نمی‌گیرید. هر چند وقت یک بار آن را خاموش کنید و به‌روزرسانی کنید."
+msgstr "You will no longer hear about new versions and security updates. Turn this off every now and then and update."
+
+msgid "دیگر هنگام آپلود فایل بزرگ نمی‌مانید که چه خبر است."
+msgstr "No more guessing what's happening during a big upload."
+
+msgid "ذخیره بدون رفرش صفحه؛ سریع‌تر و بدون پرش."
+msgstr "Saving without a page refresh; faster and no jump."
+
+msgid "ذخیره شد"
+msgstr "Saved"
+
+msgid "ذخیره نشد. دوباره تلاش کنید."
+msgstr "Not saved. Try again."
+
+msgid "ذخیره‌ی تنظیمات انجام نشد."
+msgstr "The preference could not be saved."
+
+msgid "ذخیره‌ی تنظیمات دارک مود انجام نشد؛ حالت قبلی برگردانده شد."
+msgstr "Dark mode preference could not be saved; your previous setting was restored."
+
+msgid "ذخیره‌ی نوشته‌ها"
+msgstr "Post saving"
+
+msgid "رابط جدید و سنگین ووکامرس (تحلیل‌ها، داشبورد و ...) خاموش می‌شود و پیشخوان کلاسیک می‌ماند."
+msgstr "WooCommerce's heavy new UI (analytics, dashboard, ...) is turned off and the classic dashboard remains."
+
+msgid "ربات‌ها بدون کپچا و بدون درخواست خارجی فیلتر می‌شوند."
+msgstr "Bots are filtered without a captcha and without external requests."
+
+msgid "رسانه"
+msgstr "Media"
+
+msgid "رشد جدول نوشته‌ها کند می‌شود؛ دیتابیس سبک‌تر."
+msgstr "The posts table grows slower; a lighter database."
+
+msgid "رندر زبانه‌های راهنما حذف می‌شود."
+msgstr "Help tab rendering is removed."
+
+msgid "رندر پنجره‌ی آموزشی حذف می‌شود."
+msgstr "The welcome guide rendering is removed."
+
+msgid "رنگ اعلان"
+msgstr "Notice color"
+
+msgid "رنگ برجسته"
+msgstr "Accent color"
+
+msgid "رنگ لینک"
+msgstr "Link color"
+
+msgid "رنگ پنل مدیریت مطابق برند شما."
+msgstr "Admin panel colors match your brand."
+
+msgid "رها کردن اینجا ← تبدیل به منوی اصلی"
+msgstr "Drop here ← promote to top-level menu"
+
+msgid "روز"
+msgstr "days"
+
+msgid "روز نگه‌داری"
+msgstr "days to keep"
+
+msgid "روشن (همیشه)"
+msgstr "Light (always)"
+
+msgid "رویدادهای مسدودشده در ۱۴ روز اخیر"
+msgstr "Blocked events in the last 14 days"
+
+msgid "زباله‌دان زودتر خالی می‌شود؛ دیتابیس سبک‌تر."
+msgstr "Trash empties sooner; a lighter database."
+
+msgid "زبانه‌های «ویژه» و «محبوب» و لیست پیشنهادی از صفحه‌ی افزودن افزونه حذف می‌شود."
+msgstr "The \"Featured\" and \"Popular\" tabs and the suggestion list are removed from the Add Plugin screen."
+
+msgid "زبانه‌ی راهنمای وردپرس بالای صفحه‌های پیشخوان حذف می‌شود."
+msgstr "The WordPress Help tab at the top of dashboard pages is removed."
+
+msgid "زمینه‌ی منو"
+msgstr "Menu background"
+
+msgid "سئو"
+msgstr "SEO"
+
+msgid "ساخت فایل اکسل ناموفق بود."
+msgstr "Creating the Excel file failed."
+
+msgid "ساخت فایل موقت امکان‌پذیر نیست."
+msgstr "Creating a temporary file is not possible."
+
+msgid "ساخت همه‌ی اندازه‌های میانی تصویر متوقف می‌شود؛ فضای دیسک و CPU کمتر."
+msgstr "All intermediate image sizes stop being generated; less disk space and CPU."
+
+msgid "سایت و المنتور"
+msgstr "Site & Elementor"
+
+msgid "ستون تصویر شاخص در فهرست‌ها"
+msgstr "Featured image column"
+
+msgid "ستون لوگو در فهرست افزونه‌ها"
+msgstr "Plugin logo column"
+
+msgid "ستون نوع مشتری در فهرست سفارش‌ها"
+msgstr "Customer type column in the orders list"
+
+msgid "سخت‌سازی وردپرس"
+msgstr "WordPress hardening"
+
+msgid "سخت‌سازی وردپرس، محافظت از ورود و فایروال، همه در یک‌جا."
+msgstr "WordPress hardening, login protection and firewall, all in one place."
+
+msgid "سربرگ صفحه"
+msgstr "Page head"
+
+msgid "سرعت پیشخوان"
+msgstr "Admin speed"
+
+msgid "سرویس آنالیز Mixpanel که بعضی افزونه‌ها بارگذاری می‌کنند در هر حالت مسدود می‌شود."
+msgstr "The Mixpanel analytics service that some plugins load is blocked in every mode."
+
+msgid "سرویس‌های وردپرس"
+msgstr "WordPress services"
+
+msgid "سرویس‌های وردپرس و ووکامرس"
+msgstr "WordPress & WooCommerce services"
+
+msgid "سرویس‌های کند بیشتر از حد مشخص معطل نمی‌کنند."
+msgstr "Slow services don't stall you beyond the set limit."
+
+msgid "سفارشی‌سازی"
+msgstr "Customize"
+
+msgid "سفارش‌ها بدون هیچ پرداختی ثبت می‌شوند. فقط اگر پرداخت را خارج از سایت دریافت می‌کنید روشن کنید."
+msgstr "Orders are placed without any payment. Enable only if you collect payment outside the site."
+
+msgid "سفارش‌های پرداخت‌شده خودکار تکمیل می‌شوند؛ بدون کلیک دستی."
+msgstr "Paid orders auto-complete; no manual clicks."
+
+msgid "سفارش‌هایی که پرداختشان موفق است خودکار به وضعیت «تکمیل‌شده» می‌روند؛ بدون کلیک دستی."
+msgstr "Orders with successful payment automatically move to \"Completed\"; no manual clicks."
+
+msgid "شبکه‌های اجتماعی"
+msgstr "Social networks"
+
+msgid "شرایط نمایش پیشرفته (Visibility Conditions)"
+msgstr "Advanced visibility conditions"
+
+msgid "شماره کارت بلوبانک"
+msgstr "Blubank card number"
+
+msgid "شماره‌ی نامعتبر در فرم رد می‌شود؛ ارقام فارسی خودکار انگلیسی."
+msgstr "Invalid numbers are rejected in the form; Persian digits are converted automatically."
+
+msgid "شماره‌ی نسخه از انتهای آدرس فایل‌های CSS و جاوااسکریپت برداشته می‌شود تا نسخه‌ها لو نروند. بعد از آپدیت قالب یا افزونه ممکن است مرورگرها فایل قدیمی را نگه دارند."
+msgstr "The version number is stripped from CSS and JavaScript URLs so versions don't leak. After a theme or plugin update, browsers may keep the old file."
+
+msgid "شناسه‌ی صفحه‌ها با کاما، مثلاً 14,88"
+msgstr "Page IDs separated by commas, e.g. 14,88"
+
+msgid "شهر"
+msgstr "City"
+
+msgid "شورت‌کد قالب المنتور با یک کلیک درج می‌شود."
+msgstr "Insert an Elementor template shortcode with one click."
+
+msgid "صفحه‌ی ابزارک‌ها به شکل کلاسیک نمایش داده می‌شود."
+msgstr "The Widgets screen is shown in classic form."
+
+msgid "صفحه‌ی افزودن افزونه دیگر به api.wordpress.org درخواست نمی‌زند؛ چند ثانیه سریع‌تر باز می‌شود."
+msgstr "The Add Plugin page no longer requests api.wordpress.org; it opens seconds faster."
+
+msgid "صفحه‌ی بایگانی نویسنده رندر نمی‌شود؛ یک صفحه‌ی کم‌ارزش کمتر برای خزش."
+msgstr "The author archive page is not rendered; one less low-value page to crawl."
+
+msgid "صفحه‌ی ورود"
+msgstr "Login page"
+
+msgid "صفحه‌ی ورود به آدرس مخفی شما منتقل می‌شود و wp-login.php و wp-admin برای افراد واردنشده «۴۰۴» می‌دهد. اگر قفل شدید، در wp-config.php این خط را اضافه کنید: define( 'MB_DISABLE_LOGIN_URL', true );"
+msgstr "The login page moves to your secret URL and wp-login.php and wp-admin return \"404\" for logged-out people. If you get locked out, add this line to wp-config.php: define( 'MB_DISABLE_LOGIN_URL', true );"
+
+msgid "صفحه‌ی ویرایش محصول به شکل کلاسیک نمایش داده می‌شود."
+msgstr "The product edit screen is shown in classic form."
+
+msgid "صندوق ایمیل مدیر از پیام‌های تکراری به‌روزرسانی خلوت می‌شود."
+msgstr "The admin's inbox gets fewer repetitive update messages."
+
+msgid "ضد اسپم"
+msgstr "Anti-spam"
+
+msgid "ظاهر صفحه‌ی ورود شخصی‌سازی می‌شود."
+msgstr "The login page appearance is customized."
+
+msgid "ظاهر پیشخوان"
+msgstr "Dashboard appearance"
+
+msgid "عبارت «سلام» کنار نام کاربری حذف می‌شود و فقط نام و عکس می‌ماند."
+msgstr "The \"Howdy\" greeting next to the username is removed; only the name and photo remain."
+
+msgid "عبارت تبلیغ اپلیکیشن ووکامرس از پایین ایمیل‌ها برداشته می‌شود."
+msgstr "The WooCommerce app promotion line is removed from the bottom of emails."
+
+msgid "علاوه بر خاموش‌کردن بخش‌های اضافه، چند امکان کاربردی هم اضافه کنید: تکثیر، برون‌بری، فونت وزیرمتن، پالت رنگ و موارد دیگر."
+msgstr "Beyond disabling bloat: duplication, export, Vazirmatn font, color palettes and more."
+
+msgid "عنوان صفحه‌ها"
+msgstr "Page titles"
+
+msgid "عنوان لوگو نام سایت شما می‌شود."
+msgstr "The logo title becomes your site name."
+
+msgid "عنوان نوشته‌ها"
+msgstr "Post titles"
+
+msgid "غیرفعال برای غیر-مدیران"
+msgstr "Disabled for non-admins"
+
+msgid "غیرفعال برای کاربران خارج شده"
+msgstr "Disabled for guests"
+
+msgid "غیرفعال در همه‌جا"
+msgstr "Disable everywhere"
+
+msgid "غیرفعال‌سازی Gravatar"
+msgstr "Disable Gravatar"
+
+msgid "غیرفعال‌سازی REST API"
+msgstr "Restrict REST API access"
+
+msgid "غیرفعال‌سازی XML-RPC"
+msgstr "Disable XML-RPC"
+
+msgid "غیرفعال‌سازی srcset تصاویر"
+msgstr "Disable image srcset"
+
+msgid "غیرفعال‌سازی استایل پیش‌فرض ووکامرس"
+msgstr "Disable default WooCommerce styles"
+
+msgid "غیرفعال‌سازی برچسب محصول"
+msgstr "Disable product tags"
+
+msgid "غیرفعال‌سازی برچسب نوشته‌ها (وردپرس)"
+msgstr "Disable post tags (WordPress)"
+
+msgid "غیرفعال‌سازی جاسازی خودکار (oEmbed)"
+msgstr "Disable oEmbed auto-embedding"
+
+msgid "غیرفعال‌سازی جستجوی وردپرس"
+msgstr "Disable WordPress search"
+
+msgid "غیرفعال‌سازی رمزهای برنامه"
+msgstr "Disable application passwords"
+
+msgid "غیرفعال‌سازی صفحه‌ی نویسنده"
+msgstr "Disable author archive pages"
+
+msgid "غیرفعال‌سازی مقیاس‌بندی تصاویر بزرگ"
+msgstr "Disable big image scaling"
+
+msgid "غیرفعال‌سازی نقشه‌ی سایت پیش‌فرض وردپرس"
+msgstr "Disable core XML sitemap"
+
+msgid "غیرفعال‌سازی هوش مصنوعی وردپرس"
+msgstr "Disable WordPress AI"
+
+msgid "غیرفعال‌سازی ووکامرس ادمین"
+msgstr "Disable WooCommerce Admin"
+
+msgid "غیرفعال‌سازی ویرایشگر فایل قالب و افزونه"
+msgstr "Disable theme/plugin file editor"
+
+msgid "غیرفعال‌سازی پینگ‌بک و ترک‌بک"
+msgstr "Disable pingbacks and trackbacks"
+
+msgid "غیرفعال‌سازی کامل دیدگاه‌ها"
+msgstr "Disable comments completely"
+
+msgid "غیرفعال‌سازی کامل سلامت سایت"
+msgstr "Disable Site Health"
+
+msgid "غیرفعال‌سازی کامل فیدها"
+msgstr "Disable feeds completely"
+
+msgid "غیرفعال‌سازی کدهای تخفیف"
+msgstr "Disable coupons"
+
+msgid "غیرفعال‌سازی گوتنبرگ"
+msgstr "Disable Gutenberg (block editor)"
+
+msgid "غیرفعال‌سازی گوگل مپ"
+msgstr "Disable Google Maps"
+
+msgid "غیرفعال‌کردن Blaze"
+msgstr "Disable Blaze"
+
+msgid "غیرفعال‌کردن ابزارهای حریم خصوصی وردپرس"
+msgstr "Disable WordPress privacy tools"
+
+msgid "غیرفعال‌کردن ابزارک‌های انتخابی"
+msgstr "Disable selected widgets"
+
+msgid "غیرفعال‌کردن بلوک‌های انتخابی گوتنبرگ"
+msgstr "Disable selected Gutenberg blocks"
+
+msgid "غیرفعال‌کردن نظرات محصول"
+msgstr "Disable product reviews"
+
+msgid "غیرفعال‌کردن همه‌ی ابزارک‌های هسته"
+msgstr "Disable all core widgets"
+
+msgid "غیرفعال‌کردن هوش مصنوعی Jetpack"
+msgstr "Disable Jetpack AI"
+
+msgid "غیرفعال‌کردن هوش مصنوعی Rank Math"
+msgstr "Disable Rank Math AI"
+
+msgid "غیرفعال‌کردن هوش مصنوعی Yoast"
+msgstr "Disable Yoast AI"
+
+msgid "غیرفعال‌کردن هوش مصنوعی المنتور (AI + MCP)"
+msgstr "Disable Elementor AI (+ MCP)"
+
+msgid "غیرفعال‌کردن ویرایشگر قالب"
+msgstr "Disable template editor"
+
+msgid "غیرفعال‌کردن کامل ذخیره‌ی خودکار"
+msgstr "Disable autosave completely"
+
+msgid "فاصله‌ی ذخیره‌ی خودکار پیش‌نویس در حالت عادی ۶۰ ثانیه است. عدد بزرگ‌تر یعنی درخواست کمتر به سرور."
+msgstr "The draft autosave interval is normally 60 seconds. A bigger number means fewer requests to the server."
+
+msgid "فایروال"
+msgstr "Firewall"
+
+msgid "فایل Font Awesome نمایش صفحه را مسدود نمی‌کند."
+msgstr "The Font Awesome file does not block page rendering."
+
+msgid "فایل comment-reply.min.js فقط در صفحات لازم لود می‌شود."
+msgstr "comment-reply.min.js loads only on pages that need it."
+
+msgid "فایل dashicons.min.css (حدود ۵۰ کیلوبایت) برای مهمان‌ها لود نمی‌شود."
+msgstr "dashicons.min.css (~50 KB) is not loaded for guests."
+
+msgid "فایل jquery-migrate.min.js لود نمی‌شود؛ ۱ درخواست کمتر."
+msgstr "jquery-migrate.min.js is not loaded; 1 fewer request."
+
+msgid "فایل wp-block-library.css لود نمی‌شود؛ چند ده کیلوبایت کمتر."
+msgstr "wp-block-library.css is not loaded; tens of KB less."
+
+msgid "فایل wp-embed.min.js لود نمی‌شود؛ ۱ درخواست کمتر در هر صفحه."
+msgstr "wp-embed.min.js is not loaded; 1 fewer request per page."
+
+msgid "فایل wp-emoji-release.min.js و استایل ایموجی در هر صفحه لود نمی‌شود؛ ۲ درخواست کمتر."
+msgstr "wp-emoji-release.min.js and the emoji style are not loaded on any page; 2 fewer requests."
+
+msgid "فایل استایل Font Awesome بدون مسدودکردن نمایش صفحه بارگذاری می‌شود."
+msgstr "The Font Awesome stylesheet loads without blocking page rendering."
+
+msgid "فایل اکسل ساخته نشد."
+msgstr "The Excel file was not created."
+
+msgid "فایل برون‌بری تنظیمات دریافت شد"
+msgstr "Settings export downloaded"
+
+msgid "فایل خارجی حذف‌شده"
+msgstr "External files removed"
+
+msgid "فایل سنگین zxcvbn.min.js (حدود ۴۰۰ کیلوبایت) لود نمی‌شود."
+msgstr "The heavy zxcvbn.min.js (~400 KB) is not loaded."
+
+msgid "فایل سنگین سنجش رمز از حساب کاربری حذف می‌شود."
+msgstr "The heavy password-strength file is removed from the account page."
+
+msgid "فایلی مربوط به نرم‌افزار قدیمی Windows Live Writer که سال‌هاست پشتیبانی نمی‌شود. حذفش به ظاهر و کارکرد سایت آسیبی نمی‌زند."
+msgstr "A file for the old Windows Live Writer software, unsupported for years. Removing it does not harm the site's appearance or function."
+
+msgid "فایل‌های CSS، جاوااسکریپت و iframe که از دامنه‌ی مسدودشده می‌آیند از کد صفحه (سایت و پیشخوان) حذف می‌شوند تا صفحه منتظر آن‌ها نماند."
+msgstr "CSS, JavaScript and iframe files coming from blocked domains are removed from the page source (site and dashboard) so the page doesn't wait for them."
+
+msgid "فایل‌های Font Awesome المنتور در سمت بازدیدکننده لود نمی‌شوند. در ویرایشگر و پیش‌نمایش المنتور دست‌نخورده می‌ماند تا آیکن‌ها هنگام طراحی دیده شوند."
+msgstr "Elementor's Font Awesome files are not loaded for visitors. They stay intact in the Elementor editor and preview so icons are visible while designing."
+
+msgid "فایل‌های JS ویرایشگر بلوکی ابزارک‌ها لود نمی‌شوند."
+msgstr "The widgets block editor JS files are not loaded."
+
+msgid "فایل‌های JS/CSS فرم در صفحات بدون فرم لود نمی‌شوند."
+msgstr "The form's JS/CSS files are not loaded on pages without a form."
+
+msgid "فایل‌های zoom/lightbox/photoswipe لود نمی‌شوند؛ صفحه‌ی محصول سبک‌تر."
+msgstr "zoom/lightbox/photoswipe files are not loaded; a lighter product page."
+
+msgid "فایل‌های اجرایی/مخرب پیش از ذخیره رد می‌شوند."
+msgstr "Executable/malicious files are rejected before saving."
+
+msgid "فایل‌های افزونه در همه‌ی صفحات حذف می‌شود. فقط اگر فرم ندارید یا خودتان در صفحه‌ی فرم بارگذاری می‌کنید روشن کنید."
+msgstr "The plugin's files are removed on all pages. Enable only if you have no forms or load them yourself on the form page."
+
+msgid "فایل‌های با پسوند ممنوع پیش از ذخیره رد می‌شوند."
+msgstr "Files with forbidden extensions are rejected before saving."
+
+msgid "فایل‌های خارجی مسدودشده از کد صفحه حذف می‌شوند؛ صفحه منتظر آن‌ها نمی‌ماند."
+msgstr "Blocked external files are removed from the page source; the page doesn't wait for them."
+
+msgid "فایل‌های سنگین ویرایشگر بلوک لود نمی‌شوند؛ ویرایشگر کلاسیک سبک‌تر است."
+msgstr "The heavy block editor files are not loaded; the classic editor is lighter."
+
+msgid "فایل‌های فرم فقط در صفحات دارای فرم لود می‌شوند؛ ۲ فایل کمتر در بقیه‌ی صفحات."
+msgstr "Form files load only on pages with a form; 2 fewer files elsewhere."
+
+msgid "فایل‌های فونت افزونه‌های فارسی‌ساز ابزار وردپرس (abzarwp) از صفحه حذف می‌شود تا فونت اضافه روی سایت شما بارگذاری نشود."
+msgstr "Font files of the AbzarWP Persianizer plugins are removed from the page so no extra font loads on your site."
+
+msgid "فایل‌های ویرایشگر بلوکی محصول لود نمی‌شوند."
+msgstr "The product block editor files are not loaded."
+
+msgid "فایل‌هایی با پسوند اجرایی (حتی پسوند دوگانه مثل .php.jpg) یا حاوی کد PHP مسدود می‌شود."
+msgstr "Files with executable extensions (even double ones like .php.jpg) or containing PHP code are blocked."
+
+msgid "فرم و کوئری دیدگاه برای نوع‌نوشته‌های انتخابی حذف می‌شود."
+msgstr "The comment form and queries are removed for the selected post types."
+
+msgid "فرم‌ها ممکن است ظاهرشان به هم بریزد یا ارسال نشوند."
+msgstr "Forms may look broken or fail to submit."
+
+msgid "فروشگاه"
+msgstr "Store"
+
+msgid "فروشگاه (سمت بازدیدکننده)"
+msgstr "Storefront (frontend)"
+
+msgid "فعال‌سازی HSTS"
+msgstr "Enable HSTS"
+
+msgid "فقط GET، POST، HEAD و OPTIONS مجاز است (برای REST: PUT، PATCH و DELETE هم)."
+msgstr "Only GET, POST, HEAD and OPTIONS are allowed (plus PUT, PATCH and DELETE for REST)."
+
+msgid "فقط ابزارک‌های انتخابی حذف می‌شوند."
+msgstr "Only the selected widgets are removed."
+
+msgid "فقط ابزارک‌هایی که تیک می‌زنید حذف می‌شوند."
+msgstr "Only the widgets you check are removed."
+
+msgid "فقط استایل بلوک‌های استفاده‌شده لود می‌شود؛ CSS کمتر در هر صفحه."
+msgstr "Only styles of blocks actually used are loaded; less CSS per page."
+
+msgid "فقط برای نوع‌نوشته‌هایی که انتخاب می‌کنید دیدگاه بسته می‌شود؛ بقیه عادی می‌مانند."
+msgstr "Comments are closed only for the post types you select; the rest stay normal."
+
+msgid "فقط دامنه‌های مجاز متصل می‌شوند؛ مناسب قطعی اینترنت بین‌الملل."
+msgstr "Only allowed domains connect; useful during international internet outages."
+
+msgid "فقط در شرایط اضطراری (قطعی اینترنت، حمله) استفاده کنید."
+msgstr "Use only in emergencies (internet outage, attack)."
+
+msgid "فقط در صفحه‌ی ویرایش نوشته"
+msgstr "Only in post editor"
+
+msgid "فقط وقتی روشن کنید که همه‌ی صفحات دامنه با HTTPS کار می‌کنند؛ برگشت از آن در مرورگر کاربران زمان‌بر است."
+msgstr "Enable only when every page on the domain works over HTTPS; undoing it in users' browsers takes time."
+
+msgid "فهرست به‌صورت هوشمند و فقط از ویجت‌های واقعی سایت شما ساخته می‌شود (یک‌بار صفحه‌ی اصلی پیشخوان را باز کنید تا شناسایی شوند). بعد از روشن‌کردن، خودتان انتخاب می‌کنید کدام ویجت‌ها برداشته شوند."
+msgstr "The list is built smartly from your site's real widgets only (open the main dashboard page once so they are detected). After enabling, you choose which widgets to remove."
+
+msgid "فهرست سفید (فقط دامنه‌های مجاز)"
+msgstr "Whitelist (allowed domains only)"
+
+msgid "فهرست سفید دامنه‌ها"
+msgstr "Domain whitelist"
+
+msgid "فهرست سیاه (مسدودکردن دامنه‌های انتخابی)"
+msgstr "Blacklist (block selected domains)"
+
+msgid "فهرست سیاه دامنه‌ها"
+msgstr "Domain blacklist"
+
+msgid "فهرست نسخه‌ها دریافت نشد."
+msgstr "Could not fetch releases."
+
+msgid "فهرست نسخه‌ها دریافت نشد. اتصال به گیت‌هاب را بررسی کنید."
+msgstr "Could not fetch releases. Check GitHub connectivity."
+
+msgid "فهرست پیشنهادها خالی می‌شود و دوباره یاد گرفته می‌شود."
+msgstr "The suggestions list is emptied and learned again."
+
+msgid "فهرستی پیدا نشد. یک بار این صفحه را دوباره باز کنید."
+msgstr "No list found. Reopen this page once."
+
+msgid "فهرست‌ها"
+msgstr "Menus"
+
+msgid "فونت و CDN خارجی"
+msgstr "External fonts & CDNs"
+
+msgid "فونت و افزونه‌ها"
+msgstr "Fonts & plugins"
+
+msgid "فونت وزیرمتن (همراه افزونه، از روی هاست خودتان) روی بخش‌های انتخابی سایت و همچنین پیشخوان اعمال می‌شود."
+msgstr "The Vazirmatn font (bundled with the plugin, served from your own host) is applied to the selected parts of the site and to the dashboard."
+
+msgid "فونت وزیرمتن از هاست خودتان؛ بدون درخواست خارجی."
+msgstr "Vazirmatn from your own host; no external requests."
+
+msgid "فونت وزیرمتن در سایت و پیشخوان"
+msgstr "Vazirmatn font on site & admin"
+
+msgid "فونت‌ها از هاست خودتان می‌آیند؛ بدون درخواست خارجی و مستقل از فیلترینگ."
+msgstr "Fonts come from your own host; no external requests and immune to filtering."
+
+msgid "فونت‌های گوگل"
+msgstr "Google fonts"
+
+msgid "فونت‌های گوگل در سایت نمایش داده نمی‌شوند و جایش فونت پیش‌فرض می‌آید."
+msgstr "Google fonts are not shown on the site; the default font is used instead."
+
+msgid "فونت‌های گوگل و المنتور را اول ببینید؛ بعد تبلیغات و بخش‌های اضافه‌ی افزونه‌های پرکاربرد را پنهان کنید. اگر افزونه‌ای نصب نباشد، گزینه‌هایش غیرفعال نمایش داده می‌شود."
+msgstr "Google fonts and Elementor first; then hide ads and extras of popular plugins. Options of uninstalled plugins appear disabled."
+
+msgid "فونت‌های گوگل که قالب استفاده می‌کند یک بار روی هاست خودتان ذخیره می‌شود و دیگر به سرور گوگل درخواست نمی‌رود."
+msgstr "The Google fonts your theme uses are downloaded once to your own host; no more requests to Google's servers."
+
+msgid "فید و نقشه‌ی سایت"
+msgstr "Feeds & sitemap"
+
+msgid "فیلد آدرس وب‌سایت از فرم دیدگاه برداشته می‌شود؛ اسپمرها دیگر جایی برای گذاشتن لینک ندارند."
+msgstr "The website field is removed from the comment form; spammers have nowhere to put a link."
+
+msgid "فیلد ایمیل از فرم دیدگاه برداشته می‌شود؛ ثبت دیدگاه ساده‌تر. برای دیدگاه‌های بدون ایمیل یک نشانی مهمان ثبت می‌شود."
+msgstr "The email field is removed from the comment form; commenting is simpler. A guest address is recorded for comments without email."
+
+msgid "فیلد تعداد از صفحه‌ی محصول و سبد خرید حذف می‌شود؛ هر سفارش حداکثر یک عدد از هر محصول (مناسب محصولات دانلودی/تکی)."
+msgstr "The quantity field is removed from product and cart pages; each order contains at most one of each product (for digital/single items)."
+
+msgid "فیلد تعداد حذف می‌شود؛ تسویه‌حساب ساده‌تر."
+msgstr "The quantity field is removed; a simpler checkout."
+
+msgid "فیلدهای انتخاب‌شده از فرم تسویه‌حساب برداشته می‌شوند تا خرید کوتاه‌تر شود."
+msgstr "The selected fields are removed from the checkout form to shorten the purchase."
+
+msgid "فیلدهای تلفن Gravity Forms فقط شماره‌ی موبایل ایران را می‌پذیرند و ارقام فارسی انگلیسی می‌شوند."
+msgstr "Gravity Forms phone fields accept only Iranian mobile numbers and convert Persian digits."
+
+msgid "فیلدهای تلفن فرم‌های المنتور فقط شماره‌ی موبایل ایران (۰۹xxxxxxxxx) را می‌پذیرند و ارقام فارسی خودکار انگلیسی می‌شوند."
+msgstr "Elementor form phone fields accept only Iranian mobile numbers (09xxxxxxxxx) and convert Persian digits automatically."
+
+msgid "فیلدهای نام در فرم‌های المنتور فقط حروف فارسی را می‌پذیرند؛ مناسب سایت‌های کاملاً فارسی."
+msgstr "Name fields in Elementor forms accept only Persian letters; for fully Persian sites."
+
+msgid "فیلدهای کمتری رندر و اعتبارسنجی می‌شوند؛ تسویه‌حساب سریع‌تر."
+msgstr "Fewer fields are rendered and validated; a faster checkout."
+
+msgid "فیلدهایی که روش ارسال یا درگاه به آن‌ها نیاز دارد (مثل استان و شهر) را حذف نکنید."
+msgstr "Don't remove fields that shipping methods or gateways need (like state and city)."
+
+msgid "قابلیت‌های AI هسته و صفحه‌ی Connectors حذف می‌شوند."
+msgstr "Core AI features and the Connectors page are removed."
+
+msgid "قابلیت‌های هوش مصنوعی داخلی وردپرس خاموش می‌شود و صفحه‌ی اتصال‌دهنده‌ها (Connectors) هم از منوی تنظیمات برداشته می‌شود."
+msgstr "WordPress's built-in AI features are turned off and the Connectors page is removed from the Settings menu."
+
+msgid "قابلیت‌های هوش مصنوعیِ وردپرس و افزونه‌ها را خاموش کنید."
+msgstr "Turn off AI features of WordPress and plugins."
+
+msgid "قالب فعال"
+msgstr "Active theme"
+
+msgid "قالب و نمایش"
+msgstr "Theme & appearance"
+
+msgid "قالب‌ها"
+msgstr "Themes"
+
+msgid "قالب‌ها تا وقتی خودتان نخواهید به‌روزرسانی نمی‌شوند."
+msgstr "Themes are not updated until you decide to."
+
+msgid "قالب‌های المنتور در ویرایشگر کلاسیک"
+msgstr "Elementor templates in classic editor"
+
+msgid "قالب‌هایی که سایدبار دارند، آن بخش را خالی نشان می‌دهند."
+msgstr "Themes with sidebars will show that area empty."
+
+msgid "قبل از فعال‌سازی"
+msgstr "Before enabling"
+
+msgid "قطع اتصال به حساب Elementor"
+msgstr "Block Elementor account/cloud services"
+
+msgid "قطع ارسال اطلاعات و خبرهای وردپرس"
+msgstr "Block WordPress telemetry/news"
+
+msgid "قطع اضطراری اتصال‌های خارجی"
+msgstr "Emergency external cut"
+
+msgid "قطع اضطراری فعال است — بازگردانی"
+msgstr "Emergency cut active — restore"
+
+msgid "قطع اضطراری همه‌ی اتصال‌های خارجی"
+msgstr "Emergency: cut all external connections"
+
+msgid "قطع بررسی به‌روزرسانی از سرور بیرونی"
+msgstr "Block external update checks"
+
+msgid "قطع شود"
+msgstr "Cut now"
+
+msgid "قطع کامل بررسی به‌روزرسانی هسته"
+msgstr "Disable core update checks"
+
+msgid "قفل"
+msgstr "locked"
+
+msgid "لایه‌ی لودینگ تمام‌صفحه‌ی ویرایشگر المنتور نمایش داده نمی‌شود؛ روی اینترنت کند ویرایشگر زودتر قابل استفاده می‌شود."
+msgstr "The Elementor editor's fullscreen loading layer is not shown; on slow connections the editor becomes usable sooner."
+
+msgid "لغو همه"
+msgstr "Clear all"
+
+msgid "لوگوی بالای فرم ورود وردپرس نمایش داده نمی‌شود."
+msgstr "The logo above the WordPress login form is not shown."
+
+msgid "لوگوی وردپرس"
+msgstr "WordPress logo"
+
+msgid "لوگوی وردپرس از صفحه‌ی ورود حذف می‌شود."
+msgstr "The WordPress logo is removed from the login page."
+
+msgid "لیست انتخاب زبان پایین فرم ورود برداشته می‌شود."
+msgstr "The language selector below the login form is removed."
+
+msgid "لیست کشویی «مرتب‌سازی» بالای فهرست محصولات فروشگاه حذف می‌شود."
+msgstr "The \"Sort by\" dropdown above the shop product list is removed."
+
+msgid "لینک «افزودن روش پرداخت» به بازارچه در صفحه‌ی پرداخت‌ها پنهان می‌شود."
+msgstr "The \"Add payment method\" marketplace link on the Payments screen is hidden."
+
+msgid "لینک «رمز عبور را گم کرده‌اید؟» از صفحه‌ی ورود برداشته می‌شود. مسیر بازیابی رمز همچنان از طریق ایمیل کار می‌کند."
+msgstr "The \"Lost your password?\" link is removed from the login page. Password recovery via email still works."
+
+msgid "لینک اسپمرها از نام نویسنده حذف می‌شود."
+msgstr "Spammers' links are removed from author names."
+
+msgid "لینک بازارچه از صفحه‌ی پرداخت حذف می‌شود."
+msgstr "The marketplace link is removed from the Payments screen."
+
+msgid "لینک خبرخوان‌ها (RSS) از کد صفحه برداشته می‌شود، ولی خود فیدها همچنان کار می‌کنند."
+msgstr "The RSS links are removed from the page source, but the feeds themselves keep working."
+
+msgid "لینک لوگو به سایت خودتان می‌رود."
+msgstr "The logo links to your own site."
+
+msgid "لینک یوتیوب، توییتر و مانند آن‌ها در نوشته‌ها دیگر خودکار به پخش‌کننده تبدیل نمی‌شود."
+msgstr "YouTube, Twitter and similar links in posts are no longer auto-converted to players."
+
+msgid "لینک‌های وردپرس"
+msgstr "WordPress links"
+
+msgid "متدهای غیرمجاز رد می‌شوند."
+msgstr "Disallowed methods are rejected."
+
+msgid "متن بلافاصله با فونت جایگزین دیده می‌شود؛ بدون صفحه‌ی خالی."
+msgstr "Text is visible immediately with a fallback font; no blank page."
+
+msgid "متن راهنمای لوگو نام سایت شما می‌شود."
+msgstr "The logo tooltip becomes your site name."
+
+msgid "متن پاورقی پیشخوان حذف می‌شود."
+msgstr "The dashboard footer text is removed."
+
+msgid "متن؛ {title} {url} {site}"
+msgstr "Text; {title} {url} {site}"
+
+msgid "متوجه شدم، فعال شود"
+msgstr "Understood, enable"
+
+msgid "مثلاً my-panel (فقط حروف انگلیسی و عدد)"
+msgstr "e.g. my-panel (letters and numbers only)"
+
+msgid "محافظت از ورود"
+msgstr "Login protection"
+
+msgid "محتوای نوشته‌ها"
+msgstr "Post content"
+
+msgid "محتوایی که با بلوک نوشته‌اید در ویرایشگر کلاسیک به‌صورت کد دیده می‌شود."
+msgstr "Content written with blocks appears as code in the classic editor."
+
+msgid "محدودکردن زمان انتظار درخواست‌های خارجی"
+msgstr "Limit external request timeout"
+
+msgid "محدودکردن متدهای HTTP"
+msgstr "Restrict HTTP methods"
+
+msgid "محدودیت تعداد درخواست"
+msgstr "Rate limiting"
+
+msgid "محدود‌کردن تلاش‌های ناموفق ورود"
+msgstr "Limit failed login attempts"
+
+msgid "محدود‌کردن نسخه‌های پیشین نوشته‌ها"
+msgstr "Limit post revisions"
+
+msgid "مخفی برای غیرمدیران"
+msgstr "Hide for non-admins"
+
+msgid "مخفی برای همه (حتی مدیران)"
+msgstr "Hide for everyone (incl. admins)"
+
+msgid "مخفی‌کردن فرم کد تخفیف پس از اعمال"
+msgstr "Hide the coupon form after a coupon is applied"
+
+msgid "مخفی‌کردن منو و ویجت داشبورد"
+msgstr "Hide menu & dashboard widget"
+
+msgid "مخفی‌کردن نوار بالا برای غیرمدیران"
+msgstr "Hide admin bar for non-admins"
+
+msgid "مخفی‌کردن نوار بالای سایت"
+msgstr "Hide the admin bar"
+
+msgid "مخفی‌کردن همه"
+msgstr "Hide all"
+
+msgid "مخفی‌کردن کد محصول (SKU)"
+msgstr "Hide product SKU"
+
+msgid "مدیریت اعلان‌های پیشخوان"
+msgstr "Manage admin notices"
+
+msgid "مدیریت منو و ویجت‌ها"
+msgstr "Menus & widgets manager"
+
+msgid "مدیریت کارایی وردپرس"
+msgstr "WP Performance Manager"
+
+msgid "مرحله‌ی انتخاب و پرداخت از تسویه‌حساب برداشته می‌شود و سفارش بدون پرداخت آنلاین ثبت می‌شود (مناسب سفارش با تماس یا پرداخت حضوری)."
+msgstr "The selection and payment step is removed from checkout and orders are placed without online payment (for phone orders or pay-on-delivery)."
+
+msgid "مرحله‌ی اول تأیید"
+msgstr "Confirm (step 1)"
+
+msgid "مرحله‌ی پرداخت حذف می‌شود."
+msgstr "The payment step is removed."
+
+msgid "مرز ستون‌های جدول‌های پیشخوان (نوشته‌ها، محصولات و ...) با درگ قابل تغییر می‌شود و اندازه‌ها برای هر صفحه ذخیره می‌مانند. دابل‌کلیک روی مرز، عرض‌ها را به حالت اول برمی‌گرداند."
+msgstr "Dashboard table column borders (posts, products, ...) can be resized by dragging, and widths are saved per screen. Double-click a border to reset widths."
+
+msgid "مرورگر فقط با HTTPS وصل می‌شود."
+msgstr "The browser connects only via HTTPS."
+
+msgid "مرورگرهای امروزی ایموجی را خودشان نمایش می‌دهند. با این گزینه فایل‌های اضافه‌ای که وردپرس برای ایموجی در هر صفحه بارگذاری می‌کند حذف می‌شود."
+msgstr "Modern browsers render emoji themselves. This option removes the extra files WordPress loads for emoji on every page."
+
+msgid "مزیت:"
+msgstr "Benefit:"
+
+msgid "مستندات"
+msgstr "Documentation"
+
+msgid "مسدود کردن"
+msgstr "Block"
+
+msgid "مسدودسازی دامنه‌ها"
+msgstr "Domain blocking"
+
+msgid "مسدودکردن Mixpanel"
+msgstr "Block Mixpanel"
+
+msgid "مسدودکردن اسکنرهای آسیب‌پذیری"
+msgstr "Block vulnerability scanners"
+
+msgid "مسدودکردن انواع فایل در آپلود"
+msgstr "Block file types on upload"
+
+msgid "مسدودکردن درخواست‌های مرورگر"
+msgstr "Block browser requests (fetch/XHR)"
+
+msgid "مسیر batch برای مهمان‌ها بسته می‌شود."
+msgstr "The batch route is closed for guests."
+
+msgid "مسیر ورود رمزهای برنامه بسته می‌شود."
+msgstr "The application-passwords route is closed."
+
+msgid "مسیرهای wp-sitemap غیرفعال می‌شوند."
+msgstr "wp-sitemap routes are disabled."
+
+msgid "مسیرهای کشف نام کاربری بسته می‌شوند."
+msgstr "Username-discovery routes are closed."
+
+msgid "مشاهده"
+msgstr "View"
+
+msgid "مشاهده‌ی بایگانی"
+msgstr "View archive"
+
+msgid "مشتری · %s بار خرید"
+msgstr "Customer · %s purchases"
+
+msgid "مشتریان نمی‌توانند برای محصولات نظر یا امتیاز بگذارند."
+msgstr "Customers cannot leave reviews or ratings on products."
+
+msgid "مشتریان وفادار در یک نگاه شناخته می‌شوند."
+msgstr "Loyal customers are recognizable at a glance."
+
+msgid "مصرف پهنای باند بازدیدکننده و سرور به‌شدت کمتر می‌شود."
+msgstr "Visitor and server bandwidth usage drops dramatically."
+
+msgid "مقدار نامعتبر."
+msgstr "Unrecognised value."
+
+msgid "مقیاس‌بندی خودکار تصاویر بزرگ متوقف می‌شود."
+msgstr "Automatic scaling of big images stops."
+
+msgid "ممکن است افزونه‌هایی که از REST در سمت بازدیدکننده استفاده می‌کنند از کار بیفتند. فرم‌های Contact Form 7 و فروشگاه ووکامرس مستثنا هستند."
+msgstr "Plugins that use REST on the front end may stop working. Contact Form 7 forms and the WooCommerce store are exempt."
+
+msgid "ممکن است درخواست‌های درست (مثلاً نوشتن کد در فرم‌های عمومی) را اشتباهی مسدود کند. بعد از فعال‌سازی فرم‌ها را امتحان کنید."
+msgstr "It may wrongly block legitimate requests (e.g. writing code in public forms). Test your forms after enabling."
+
+msgid "منبع تشخیص آی‌پی"
+msgstr "IP detection source"
+
+msgid "منبع سایت هنگام کپی متن اضافه می‌شود."
+msgstr "The site source is appended when text is copied."
+
+msgid "منو و دسترسی مستقیم به آن غیرفعال می‌شود؛ پیشخوان خلوت‌تر."
+msgstr "The menu and direct access to it are disabled; a cleaner dashboard."
+
+msgid "منو و پردازش بخش بازاریابی حذف می‌شود."
+msgstr "The Marketing menu and its processing are removed."
+
+msgid "منوها و زیرمنوهای پیشخوان و نوار بالا را پنهان کنید، با درگ‌دراپ جابه‌جا کنید یا زیرمجموعه‌ی منوی دیگری کنید. ویجت‌های صفحه‌ی اصلی پیشخوان را هم از همین‌جا انتخاب و حذف کنید. مخفی‌سازی یعنی غیرفعال‌سازی: دسترسی مستقیم به صفحه هم بسته می‌شود. فهرست با نصب افزونه‌های جدید خودکار به‌روز می‌شود."
+msgstr "Hide dashboard menus/submenus and admin-bar items, drag & drop to reorder or make them a submenu of another menu. Select and remove main-dashboard widgets here too. Hiding means disabling: direct access to the page is blocked as well. The list updates automatically with newly installed plugins."
+
+msgid "منوها و زیرمنوهایی که مخفی شوند"
+msgstr "Menus and submenus to hide"
+
+msgid "منوهای انتخابی پیشخوان (نوشته‌ها، رسانه، ووکامرس و ...) به نوار بالای سایت اضافه می‌شوند تا از سمت سایت هم به آن‌ها دسترسی داشته باشید. فهرست یک‌بار با بازکردن صفحه‌ی «مدیریت منو و ویجت‌ها» شناسایی می‌شود."
+msgstr "Selected dashboard menus (Posts, Media, WooCommerce, ...) are added to the site's admin bar so you can reach them from the front end. The list is detected once you open the \"Menus & widgets manager\" page."
+
+msgid "منوی ابزارک‌ها از پیشخوان برداشته می‌شود و قالب دیگر سایدبار ابزارکی ندارد. فقط برای سایت‌های بدون سایدبار."
+msgstr "The Widgets menu is removed from the dashboard and the theme no longer has widget sidebars. Only for sites without sidebars."
+
+msgid "منوی ابزارک‌ها برمی‌گردد؛ بدون افزونه‌ی اضافه و بدون فایل JS/CSS اضافی در سایت."
+msgstr "The Widgets menu comes back; no extra plugin and no extra JS/CSS on the site."
+
+msgid "منوی بازاریابی ووکامرس و پیشنهادهایش حذف می‌شود."
+msgstr "The WooCommerce Marketing menu and its suggestions are removed."
+
+msgid "منوی کناری پیشخوان"
+msgstr "Admin sidebar menus"
+
+msgid "مهمان"
+msgstr "Guest"
+
+msgid "موارد نوار بالا (مثل سایت‌های من، دیدگاه‌ها و منوی افزونه‌ها) را پنهان کنید. فهرست خودکار با افزونه‌های نصب‌شده به‌روز می‌شود."
+msgstr "Hide admin-bar items (like My Sites, Comments and plugin menus). The list updates automatically with installed plugins."
+
+msgid "موارد نوار بالا حذف می‌شوند؛ نوار خلوت‌تر."
+msgstr "Admin-bar items are removed; a cleaner bar."
+
+msgid "موارد نوار مدیریت که مخفی شوند"
+msgstr "Admin bar items to hide"
+
+msgid "مورد انتخاب شده"
+msgstr "selected"
+
+msgid "مورد برای «"
+msgstr "results for \""
+
+msgid "مورد در هر صفحه‌ی لیست"
+msgstr "items per list page"
+
+msgid "میزبانی محلی فونت‌های گوگل"
+msgstr "Self-host Google fonts"
+
+msgid "مینی‌سبد خرید بدون بارگذاری مجدد صفحه به‌روز نمی‌شود."
+msgstr "The mini-cart does not update without a page reload."
+
+msgid "ناحیه"
+msgstr "areas"
+
+msgid "نام"
+msgstr "Name"
+
+msgid "نام را فقط با حروف فارسی بنویسید."
+msgstr "Please write your name using Persian letters only."
+
+msgid "نام سایت"
+msgstr "Site name"
+
+msgid "نام شرکت"
+msgstr "Company name"
+
+msgid "نام شرکت (ارسال)"
+msgstr "Company name (shipping)"
+
+msgid "نام فارسی در دیدگاه"
+msgstr "Persian-only comment author names"
+
+msgid "نام نویسنده به‌جای لینک، متن ساده می‌شود. این کار انگیزه‌ی اسپمرها را برای نوشتن دیدگاه تبلیغاتی کم می‌کند."
+msgstr "The author name becomes plain text instead of a link. This reduces spammers' incentive to post promotional comments."
+
+msgid "نام نویسنده به‌صورت متن ساده نمایش داده می‌شود و به بایگانی نویسنده لینک نمی‌شود. اگر قالب وودمارت فعال باشد، به‌صورت هوشمند از روش سازگار با آن استفاده می‌شود؛ بدون دست‌زدن به فایل‌های قالب."
+msgstr "The author name is shown as plain text and not linked to the author archive. If the Woodmart theme is active, a compatible method is used smartly, without touching theme files."
+
+msgid "نام نویسنده‌ی دیدگاه باید فارسی باشد (حرف‌های فارسی و فاصله). مناسب سایت‌های کاملاً فارسی."
+msgstr "The comment author name must be Persian (Persian letters and spaces). For fully Persian sites."
+
+msgid "نام کاربری"
+msgstr "Username"
+
+msgid "نام‌های کاربری معتبر از پیام خطا لو نمی‌روند."
+msgstr "Valid usernames don't leak via the error message."
+
+msgid "نتیجه‌ی جستجو"
+msgstr "Search results"
+
+msgid "نحوه نمایش لیست رسانه‌ها"
+msgstr "How the media list is displayed"
+
+msgid "نحوه‌ی مسدودسازی"
+msgstr "Blocking methods"
+
+msgid "نسخه‌ی"
+msgstr "Version"
+
+msgid "نسخه‌ی %s آماده‌ی به‌روزرسانی است."
+msgstr "Version %s is ready to update."
+
+msgid "نسخه‌ی PHP"
+msgstr "PHP version"
+
+msgid "نسخه‌ی WPML از کد سایت پنهان می‌شود."
+msgstr "The WPML version is hidden from the site source."
+
+msgid "نسخه‌ی جدید "
+msgstr "New version "
+
+msgid "نسخه‌ی فعلی"
+msgstr "Current version"
+
+msgid "نسخه‌ی فعلی:"
+msgstr "Current version:"
+
+msgid "نسخه‌ی وردپرس"
+msgstr "WordPress version"
+
+msgid "نسخه‌ی وردپرس از کد صفحه و فید پنهان می‌شود."
+msgstr "The WordPress version is hidden from the page source and feeds."
+
+msgid "نسخه‌ی وردپرس در کد سایت نوشته می‌شود و به هکرها کمک می‌کند ضعف‌های همان نسخه را پیدا کنند. با این گزینه پنهان می‌شود."
+msgstr "The WordPress version is written in the site source and helps hackers find weaknesses of that exact version. This option hides it."
+
+msgid "نسخه‌ی وردپرس را از داخل فایل فیدها پنهان می‌کند."
+msgstr "Hides the WordPress version inside feed files."
+
+msgid "نشست شما منقضی شده است. صفحه را دوباره بارگذاری کنید."
+msgstr "Your session expired. Reload the page and try again."
+
+msgid "نصب این نسخه"
+msgstr "Install this version"
+
+msgid "نصب نیست"
+msgstr "Not installed"
+
+msgid "نصب و فعال"
+msgstr "Installed & active"
+
+msgid "نقش"
+msgstr "Role"
+
+msgid "نقشه و حمل‌ونقل"
+msgstr "Maps & transport"
+
+msgid "نقشه‌های گوگل در همه‌ی صفحات (به‌جز استثناها) نمایش داده نمی‌شوند."
+msgstr "Google maps are not shown on any page (except the exceptions)."
+
+msgid "نقشه‌ی سایت (wp-sitemap.xml) به موتورهای جستجو کمک می‌کند صفحات را پیدا کنند. اگر افزونه‌ی سئو نقشه‌ی سایت می‌سازد، این یکی لازم نیست."
+msgstr "The sitemap (wp-sitemap.xml) helps search engines find your pages. If your SEO plugin builds a sitemap, this one isn't needed."
+
+msgid "نمای کلی"
+msgstr "Overview"
+
+msgid "نمایش"
+msgstr "Appearance"
+
+msgid "نمایش SKU از صفحه‌ی محصول حذف می‌شود."
+msgstr "SKU display is removed from the product page."
+
+msgid "نمایش رسانه‌ها مطابق سلیقه‌ی شما."
+msgstr "Media display matches your preference."
+
+msgid "نمایش عادی"
+msgstr "Show normally"
+
+msgid "نمایش فارسی آدرس نوشته‌ها"
+msgstr "Readable Persian post URLs"
+
+msgid "نوار بالای سایت"
+msgstr "Admin bar"
+
+msgid "نوار مدیریت و فایل‌های آن برای کاربران انتخابی لود نمی‌شود."
+msgstr "The admin bar and its files are not loaded for the selected users."
+
+msgid "نوار مدیریتِ بالای سایت را برای غیرمدیران یا برای همه (حتی مدیران) پنهان می‌کند."
+msgstr "Hides the site's top admin bar for non-admins or for everyone (even admins)."
+
+msgid "نوار مدیریتِ بالای سایت فقط برای مدیران نمایش داده می‌شود."
+msgstr "The site's top admin bar is shown only for admins."
+
+msgid "نوار و ظاهر پیشخوان"
+msgstr "Admin bar & appearance"
+
+msgid "نوار پیشرفت آپلود افزونه و قالب"
+msgstr "Plugin & theme upload progress bar"
+
+msgid "نوشته‌ها"
+msgstr "Posts"
+
+msgid "نوشته‌هایی که به زباله‌دان می‌روند زودتر از ۳۰ روزِ پیش‌فرض برای همیشه پاک می‌شوند."
+msgstr "Trashed posts are permanently deleted sooner than the default 30 days."
+
+msgid "نوع مشتری"
+msgstr "Customer type"
+
+msgid "نیازمند "
+msgstr "Requires "
+
+msgid "نیازمند بررسی"
+msgstr "Review needed"
+
+msgid "هدرهای X-Content-Type-Options، X-Frame-Options، Referrer-Policy و Permissions-Policy برای محافظت مرورگر ارسال می‌شود. هدرهایی که قبلاً تنظیم شده‌اند عوض نمی‌شوند."
+msgstr "X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy headers are sent for browser protection. Headers already set are not changed."
+
+msgid "هدرهای امنیتی"
+msgstr "Security headers"
+
+msgid "هدرهای محافظت مرورگر ارسال می‌شوند."
+msgstr "Browser-protection headers are sent."
+
+msgid ""
+"هر آی‌پی یا CIDR در یک خط\n"
+"1.2.3.4\n"
+"10.0.0.0/8"
+msgstr ""
+"One IP or CIDR per line\n"
+"1.2.3.4\n"
+"10.0.0.0/8"
+
+msgid "هر جا قالب یا افزونه‌ای نقشه‌ی گوگل بارگذاری کند حذف می‌شود. اگر نقشه‌ای در سایت دارید این را روشن نکنید یا صفحه‌اش را در استثناها بنویسید. حالت سخت‌گیرانه اسکریپت‌های اینلاین خارج از صف وردپرس را هم حذف می‌کند ولی کمی سنگین‌تر است."
+msgstr "Wherever a theme or plugin loads a Google map it is removed. If you have a map on the site, don't enable this or list its page in the exceptions. Strict mode also removes inline scripts outside the WordPress queue but is a bit heavier."
+
+msgid "هر دامنه در یک خط. زیردامنه‌ها هم شامل می‌شوند. با دکمه‌های افزودن سریع یا نتیجه‌ی اسکن سایت می‌توانید فهرست را پر کنید."
+msgstr "One domain per line. Subdomains are included too. Fill the list with the quick-add buttons or the site scan results."
+
+msgid "هر ویجت حذف‌شده یعنی چند کوئری کمتر؛ ویجت اخبار یک درخواست خارجی به api.wordpress.org هم حذف می‌کند."
+msgstr "Each removed widget means fewer queries; the news widget also removes an external request to api.wordpress.org."
+
+msgid "همه‌ی CSS پیش‌فرض ووکامرس لود نمی‌شود."
+msgstr "All default WooCommerce CSS is not loaded."
+
+msgid "همه‌ی ابزارک‌های پیش‌فرض وردپرس (جستجو، آرشیو، دسته‌ها و ...) از دسترس خارج می‌شوند."
+msgstr "All default WordPress widgets (search, archives, categories, ...) become unavailable."
+
+msgid "همه‌ی اتصال‌های خارجی دوباره برقرار می‌شوند."
+msgstr "All external connections will be restored."
+
+msgid "همه‌ی اتصال‌های خارجی فوراً قطع می‌شوند؛ حالت اضطراری."
+msgstr "All external connections are cut immediately; emergency mode."
+
+msgid "همه‌ی استایل‌ها، لینک‌ها و @import مربوط به fonts.googleapis.com از صفحه حذف می‌شود (در المنتور هم)."
+msgstr "All styles, links and @imports referencing fonts.googleapis.com are removed from the page (including Elementor)."
+
+msgid "همه‌ی برچسب‌های meta generator (هسته و تک‌تک افزونه‌ها) از کد صفحه حذف می‌شوند؛ نسخه‌ی افزونه‌ها لو نمی‌رود."
+msgstr "All meta generator tags (core and every plugin) are removed from the page source; plugin versions don't leak."
+
+msgid "همه‌ی دامنه‌های این فهرست پاک می‌شوند."
+msgstr "All domains in this list will be cleared."
+
+msgid "همه‌ی درخواست‌های خروجی سایت و مرورگر به دامنه‌های بیرونی قطع می‌شوند."
+msgstr "All outbound site and browser requests to external domains will be cut."
+
+msgid "همه‌ی سرویس‌های بیرونی (درگاه پرداخت، پیامک، به‌روزرسانی وردپرس و ...) قطع می‌شوند. فقط در شرایط اضطراری روشن کنید."
+msgstr "All external services (payment gateways, SMS, WordPress updates, ...) are cut. Enable only in emergencies."
+
+msgid "همه‌ی فایل‌های استایل پیش‌فرض ووکامرس بارگذاری نمی‌شوند. مناسب قالب‌هایی (مثل Hello Elementor) که ظاهر فروشگاه را خودشان می‌سازند."
+msgstr "None of WooCommerce's default stylesheets are loaded. For themes (like Hello Elementor) that style the store themselves."
+
+msgid "همه‌ی گزینه‌ها به حالت اولیه برمی‌گردند."
+msgstr "All options return to defaults."
+
+msgid "همین امکان را اجرا می‌کند؛ بهتر است فقط در یکی روشن باشد."
+msgstr "already does this; keep it enabled in only one of them."
+
+msgid "هنوز دامنه‌ای شناسایی نشده. با بازدید از صفحه‌های سایت، این فهرست خودکار پر می‌شود."
+msgstr "No domains detected yet. Browse site pages and this list fills automatically."
+
+msgid "هنگام آپلود افزونه یا قالب در پیشخوان، درصد آپلود و زمان تقریبی باقی‌مانده در یک کادر شناور نمایش داده می‌شود."
+msgstr "When uploading a plugin or theme in the dashboard, the upload percentage and approximate time left are shown in a floating box."
+
+msgid "هوش مصنوعی"
+msgstr "AI"
+
+msgid "هیچ موردی انتخاب نشده"
+msgstr "Nothing selected"
+
+msgid "واحد پول اسکیمای محصول (Rank Math)"
+msgstr "Product schema currency (Rank Math)"
+
+msgid "واحد پول را در داده‌ی ساختاریافته‌ی محصول (Product Schema) روی مقدار دلخواه می‌گذارد؛ خطای priceCurrency در Search Console برطرف می‌شود."
+msgstr "Sets the currency in the Product structured data (Product Schema) to your chosen value; fixes the priceCurrency error in Search Console."
+
+msgid "وردپرس"
+msgstr "WordPress"
+
+msgid "وردپرس (۶٫۸ به بعد) صفحه‌هایی را که احتمالاً باز می‌کنید از قبل در مرورگر بارگذاری می‌کند. با خاموش‌کردن، ترافیک بی‌مورد کمتر می‌شود."
+msgstr "WordPress (6.8+) preloads pages you are likely to open in the browser. Turning it off reduces needless traffic."
+
+msgid "وردپرس از هر ویرایش یک نسخه نگه می‌دارد و دیتابیس سنگین می‌شود. با این گزینه فقط چند نسخه‌ی آخر می‌ماند. عدد ۰ یعنی هیچ نسخه‌ای ذخیره نشود."
+msgstr "WordPress keeps a revision of every edit and the database grows heavy. With this option only the last few revisions remain. 0 means no revisions are stored."
+
+msgid "وردپرس الگوهای آماده را از سرور خارجی نمی‌گیرد؛ ویرایشگر سریع‌تر باز می‌شود."
+msgstr "WordPress does not fetch ready-made patterns from the external server; the editor opens faster."
+
+msgid "وردپرس برای ساخت اندازه‌های تصویر از کتابخانه‌ی GD استفاده می‌کند؛ اگر با Imagick روی هاست مشکل دارید (خطای حافظه) کمک می‌کند."
+msgstr "WordPress uses the GD library to build image sizes; helps if Imagick has problems on your host (memory errors)."
+
+msgid "وردپرس برای هر PDF که بارگذاری می‌کنید چند تصویر کوچک می‌سازد. با این گزینه ساخته نمی‌شود و فضای کمتری از هاست مصرف می‌شود."
+msgstr "WordPress builds several thumbnails for every PDF you upload. With this option they are not created and less hosting space is used."
+
+msgid "وردپرس برای هر تصویر چند اندازه‌ی مختلف در کد صفحه می‌گذارد (srcset). با خاموش‌کردن، کد صفحه کوتاه‌تر می‌شود ولی در موبایل ممکن است تصویر بزرگ‌تر از نیاز دانلود شود."
+msgstr "WordPress puts several sizes of each image in the page source (srcset). Turning it off shortens the source, but on mobile a larger-than-needed image may download."
+
+msgid "وردپرس برای هر نوشته یک آدرس کوتاه شبیه ?p=123 در کد صفحه می‌گذارد. اگر از آن استفاده نمی‌کنید حذفش کنید."
+msgstr "WordPress puts a short URL like ?p=123 for every post in the page source. Remove it if you don't use it."
+
+msgid "وردپرس به مرورگر می‌گوید زودتر به دامنه‌های خارجی وصل شود. حذفش کد را سبک‌تر می‌کند، اما ممکن است بارگذاری فایل‌های خارجی کمی دیرتر شروع شود."
+msgstr "WordPress tells the browser to connect to external domains early. Removing it makes the source lighter, but external files may start loading a bit later."
+
+msgid "وردپرس به‌جای کرون واقعی، با هر بازدید کارهای زمان‌بندی‌شده را بررسی می‌کند. با خاموش‌کردن، سایت سبک‌تر می‌شود ولی باید روی هاست یک کرون واقعی (مثلاً هر ۵ دقیقه) برای wp-cron.php بسازید."
+msgstr "Instead of a real cron, WordPress checks scheduled tasks on every visit. Turning it off makes the site lighter, but you must set up a real cron on the host (e.g. every 5 minutes) for wp-cron.php."
+
+msgid "وردپرس تصاویر بزرگ‌تر از ۲۵۶۰ پیکسل را خودکار کوچک می‌کند. با این گزینه تصویر اصلی دست‌نخورده می‌ماند."
+msgstr "WordPress automatically shrinks images larger than 2560 pixels. With this option the original stays untouched."
+
+msgid "وردپرس تصاویر پایین صفحه را با تأخیر بارگذاری می‌کند. فقط اگر افزونه‌ی دیگری (کش یا بهینه‌ساز) این کار را بهتر انجام می‌دهد، خاموشش کنید."
+msgstr "WordPress lazy-loads images below the fold. Turn it off only if another plugin (cache or optimizer) does it better."
+
+msgid "وردپرس دیگر اعلان‌های پینگ‌بک و ترک‌بک را نمی‌پذیرد و نمی‌فرستد."
+msgstr "WordPress no longer accepts or sends pingbacks and trackbacks."
+
+msgid "وردپرس دیگر وجود نسخه‌ی جدید را بررسی نمی‌کند و درخواستی به سرور وردپرس نمی‌فرستد."
+msgstr "WordPress no longer checks for new versions and sends no request to the WordPress server."
+
+msgid "وردپرس نسخه‌های کوچک و بزرگ را خودکار نصب نمی‌کند."
+msgstr "WordPress does not install minor or major updates automatically."
+
+msgid "وردپرس هر جا «Wordpress» را ببیند خودکار به «WordPress» تغییر می‌دهد. با این گزینه دست‌کاری خودکار متن در بخش‌هایی که انتخاب می‌کنید خاموش می‌شود."
+msgstr "WordPress automatically changes \"Wordpress\" to \"WordPress\" wherever it appears. This option turns off the automatic text meddling in the areas you select."
+
+msgid "وردپرس هنگام آپلود تصویر چند اندازه‌ی مختلف می‌سازد. با این گزینه هیچ اندازه‌ی میانی ساخته نمی‌شود؛ فضای دیسک و پردازش کمتر. فقط اگر قالب/افزونه‌ها از اندازه‌های میانی استفاده نمی‌کنند."
+msgstr "WordPress generates several sizes when an image is uploaded. With this option no intermediate sizes are created; less disk space and processing. Only if themes/plugins don't use intermediate sizes."
+
+msgid "ورود ناموفقِ قفل‌شده"
+msgstr "Failed logins locked"
+
+msgid "وضعیت امکان‌های فعال و اطلاعات سایت."
+msgstr "Status of active features and site info."
+
+msgid "وقتی «"
+msgstr "When \""
+
+msgid "وقتی در یک نوشته به نوشته‌ی دیگری از همین سایت لینک می‌دهید، وردپرس به خودش اعلان می‌فرستد و دیدگاه بی‌فایده می‌سازد. این گزینه جلوی آن را می‌گیرد."
+msgstr "When you link from one post to another on the same site, WordPress notifies itself and creates a useless comment. This option prevents that."
+
+msgid "وقتی محصولی برای همیشه حذف می‌شود، تصویر شاخص و گالری آن هم (اگر محصول دیگری از آن‌ها استفاده نکند) حذف می‌شوند."
+msgstr "When a product is permanently deleted, its featured image and gallery are deleted too (if no other product uses them)."
+
+msgid "وقتی کسی متن سایت را کپی می‌کند، یک خط منبع (عنوان و لینک صفحه) به انتهای آن اضافه می‌شود. متن کوتاه‌تر از حد مشخص تغییر نمی‌کند."
+msgstr "When someone copies site text, a source line (page title and link) is appended. Text shorter than the set limit is unchanged."
+
+msgid "وقتی یک کد تخفیف اعمال شد، فرم ورود کد جدید در سبد خرید و تسویه‌حساب پنهان می‌شود (هر سفارش فقط یک کد)."
+msgstr "Once a coupon is applied, the new-coupon form in cart and checkout is hidden (one coupon per order)."
+
+msgid "ووکامرس"
+msgstr "WooCommerce"
+
+msgid "ویجت‌های صفحه‌ی اصلی پیشخوان"
+msgstr "Dashboard widgets"
+
+msgid "ویرایش"
+msgstr "Edit"
+
+msgid "ویرایش قالب (Template) از داخل ویرایشگر بلوک حذف می‌شود."
+msgstr "Template editing inside the block editor is removed."
+
+msgid "ویرایش مستقیم کد از داخل پیشخوان بسته می‌شود تا با دزدیده‌شدن حساب مدیر، کد مخرب تزریق نشود."
+msgstr "Direct code editing from the dashboard is closed so a stolen admin account can't inject malicious code."
+
+msgid "ویرایش مستقیم کد از پیشخوان بسته می‌شود."
+msgstr "Direct code editing from the dashboard is closed."
+
+msgid "ویرایش و محتوا"
+msgstr "Editing & content"
+
+msgid "ویرایش پروفایل"
+msgstr "Edit profile"
+
+msgid "ویرایشگر بلوک (گوتنبرگ)"
+msgstr "Block editor (Gutenberg)"
+
+msgid "ویرایشگر بلوکی (گوتنبرگ) خاموش و ویرایشگر کلاسیک جایگزین می‌شود. مناسب سایت‌هایی که با صفحه‌ساز کار می‌کنند."
+msgstr "The block editor (Gutenberg) is turned off and the classic editor takes over. For sites built with page builders."
+
+msgid "ویرایشگر به‌جای تمام‌صفحه، همراه با منوی پیشخوان باز می‌شود."
+msgstr "The editor opens with the dashboard menu instead of fullscreen."
+
+msgid "ویرایشگر دیداری برای توضیح دسته‌بندی"
+msgstr "Visual editor for term descriptions"
+
+msgid "ویرایشگر دیگر پیش‌نویس را خودکار ذخیره نمی‌کند. فقط اگر ذخیره‌ی دستی را ترجیح می‌دهید روشن کنید."
+msgstr "The editor no longer autosaves drafts. Enable only if you prefer manual saving."
+
+msgid "ویرایشگر قالب حذف می‌شود."
+msgstr "The theme editor is removed."
+
+msgid "ویرایشگر و ابزارک‌ها"
+msgstr "Editor & widgets"
+
+msgid "ویژگی loading=lazy از تصاویر حذف می‌شود."
+msgstr "The loading=lazy attribute is removed from images."
+
+msgid "پارامترهای درخواست برای نشانه‌های XSS، SQL Injection و پیمایش مسیر بررسی و درخواست مشکوک مسدود می‌شود. مدیران و کاربران نویسنده مستثنا هستند."
+msgstr "Request parameters are checked for XSS, SQL injection and path-traversal signs and suspicious requests are blocked. Admins and author-level users are exempt."
+
+msgid "پاسخ‌های ایمیلی به دیدگاه‌ها برای مهمان‌ها ارسال نمی‌شود."
+msgstr "Email replies to comments are not sent for guests."
+
+msgid "پالت جدید"
+msgstr "New palette"
+
+msgid "پالت رنگ سفارشی پنل مدیریت"
+msgstr "Custom admin color palettes"
+
+msgid "پاک شود"
+msgstr "Clear"
+
+msgid "پاک‌سازی خودکار دیدگاه‌های اسپم"
+msgstr "Auto-clean spam comments"
+
+msgid "پاک‌کردن فهرست"
+msgstr "Clear list"
+
+msgid "پاک‌کردن پیشنهادها"
+msgstr "Clear suggestions"
+
+msgid "پایداری و حریم خصوصی"
+msgstr "Resilience & privacy"
+
+msgid "پردازش Content AI حذف می‌شود."
+msgstr "Content AI processing is removed."
+
+msgid "پردازش ابزار Blaze حذف می‌شود."
+msgstr "Blaze tool processing is removed."
+
+msgid "پردازش برچسب محصول حذف می‌شود."
+msgstr "Product tag processing is removed."
+
+msgid "پردازش برچسب‌ها حذف می‌شود."
+msgstr "Tag processing is removed."
+
+msgid "پردازش تصویر و فضای دیسک برای هر PDF حذف می‌شود."
+msgstr "Image processing and disk space for each PDF are eliminated."
+
+msgid "پردازش جستجوی سایت حذف می‌شود؛ کوئری سنگین LIKE اجرا نمی‌شود."
+msgstr "Site search processing is removed; the heavy LIKE query doesn't run."
+
+msgid "پردازش سایدبارها در هر درخواست حذف می‌شود."
+msgstr "Sidebar processing on every request is removed."
+
+msgid "پردازش فیدها در هر درخواست حذف می‌شود."
+msgstr "Feed processing on every request is removed."
+
+msgid "پردازش و درخواست‌های AI/MCP المنتور حذف می‌شود."
+msgstr "Elementor AI/MCP processing and requests are removed."
+
+msgid "پردازش و رندر دکمه‌ی تنظیمات صفحه حذف می‌شود."
+msgstr "Screen Options button processing and rendering is removed."
+
+msgid "پردازش پینگ‌بک/ترک‌بک حذف می‌شود."
+msgstr "Pingback/trackback processing is removed."
+
+msgid "پردازش کدهای تخفیف حذف می‌شود."
+msgstr "Coupon processing is removed."
+
+msgid "پروکسی با X-Forwarded-For"
+msgstr "Proxy with X-Forwarded-For"
+
+msgid "پروکسی با X-Real-IP"
+msgstr "Proxy with X-Real-IP"
+
+msgid "پسوندهایی که می‌نویسید (با کاما) هنگام آپلود رد می‌شوند؛ مثلاً exe,zip,psd. برای همه‌ی کاربران حتی مدیران اعمال می‌شود."
+msgstr "The extensions you list (comma-separated) are rejected on upload; e.g. exe,zip,psd. Applies to all users, even admins."
+
+msgid "پنجره‌ی «آیا ایمیل مدیر هنوز درست است؟» که هر چند ماه نمایش داده می‌شود حذف می‌شود."
+msgstr "The \"Is the admin email still correct?\" prompt shown every few months is removed."
+
+msgid "پنجره‌ی آموزشی اولین ورود به ویرایشگر باز نمی‌شود."
+msgstr "The first-visit welcome guide in the editor doesn't open."
+
+msgid "پنهان‌کردن اعلان به‌روزرسانی از غیرمدیران"
+msgstr "Hide update nag from non-admins"
+
+msgid "پنهان‌کردن لوگوی وردپرس در صفحه‌ی ورود"
+msgstr "Hide WordPress logo on login page"
+
+msgid "پنهان‌کردن نسخه‌ی وردپرس"
+msgstr "Hide WordPress version"
+
+msgid "پیام «نسخه‌ی جدید وردپرس آمده» فقط برای کسی که اجازه‌ی به‌روزرسانی دارد نمایش داده می‌شود."
+msgstr "The \"A new WordPress version is available\" message is shown only to people allowed to update."
+
+msgid "پیام خطای یکسان هنگام ورود"
+msgstr "Generic login error message"
+
+msgid "پیام سبز بالای صفحه پس از افزودن محصول به سبد خرید نمایش داده نمی‌شود."
+msgstr "The green message at the top of the page after adding a product to the cart is not shown."
+
+msgid "پیامک و پیام‌رسان"
+msgstr "SMS & messengers"
+
+msgid "پیام‌های تبلیغاتی و پیشنهادهای نصب Jetpack مخفی می‌شود."
+msgstr "Jetpack promotional messages and install suggestions are hidden."
+
+msgid "پیداکردن دسته در فروشگاه‌های بزرگ چند ثانیه‌ای می‌شود."
+msgstr "Finding a category in large stores takes seconds."
+
+msgid "پیشخوان"
+msgstr "Dashboard"
+
+msgid "پیشخوان ووکامرس"
+msgstr "WooCommerce admin"
+
+msgid "پیشخوان، صفحه‌ی ورود، کدهای اضافه‌ی سربرگ و فایل‌های سایت و به‌روزرسانی‌های وردپرس را سبک و تمیز کنید."
+msgstr "Clean up the dashboard, login page, head tags, site files and WordPress updates."
+
+msgid "پیشنهادهای دامنه"
+msgstr "Domain suggestions"
+
+msgid "پیشنهادی"
+msgstr "Recommended"
+
+msgid "پیش‌فرض (فعال)"
+msgstr "Default (enabled)"
+
+msgid "پیش‌فرض وردپرس"
+msgstr "WordPress default"
+
+msgid "پیش‌نمایش"
+msgstr "Preview"
+
+msgid "پیش‌نمایش موبایل با عرض ثابت"
+msgstr "Fixed-width mobile preview"
+
+msgid "پیکسل"
+msgstr "pixels"
+
+msgid "چند برچسب resource-hint از سربرگ حذف می‌شود."
+msgstr "Several resource-hint tags are removed from the head."
+
+msgid "چند طرح رنگی با نام دلخواه بسازید (تا ۸ پالت، هر کدام ۴ رنگ: زمینه‌ی منو، رنگ برجسته، رنگ اعلان و رنگ لینک). بعد از ذخیره، از «پروفایل ← طرح رنگی» انتخابش کنید."
+msgstr "Create several named color schemes (up to 8 palettes, 4 colors each: menu background, highlight, notice and link color). After saving, pick one via \"Profile → Admin color scheme\"."
+
+msgid "چند فایل فونت/استایل (بیش از ۱۰۰ کیلوبایت) لود نمی‌شود."
+msgstr "Several font/style files (over 100 KB) are not loaded."
+
+msgid "چه کسانی می‌توانند از REST API استفاده کنند؟"
+msgstr "Who can use the REST API?"
+
+msgid "چیزی پیدا نشد."
+msgstr "Nothing found."
+
+msgid "کادر «توضیح» در صفحه‌ی ویرایش دسته‌بندی و برچسب محصول به ویرایشگر دیداری (با دکمه‌های قالب‌بندی) تبدیل می‌شود."
+msgstr "The \"Description\" box on product category and tag edit screens becomes a visual editor (with formatting buttons)."
+
+msgid "کادر برچسب‌های پرکاربرد در صفحه‌ی افزودن افزونه پنهان می‌شود."
+msgstr "The popular-tags box on the Add Plugin screen is hidden."
+
+msgid "کادر تبلیغاتی «ویرایشگر جدید را امتحان کنید» از داشبورد حذف می‌شود."
+msgstr "The \"Try the new editor\" promo box is removed from the dashboard."
+
+msgid "کادر تبلیغاتی از داشبورد حذف می‌شود."
+msgstr "The promo box is removed from the dashboard."
+
+msgid "کادر هشدار «مرورگر شما قدیمی است» از داشبورد حذف می‌شود."
+msgstr "The \"Your browser is out of date\" warning box is removed from the dashboard."
+
+msgid "کادر پیشنهاد افزونه‌های ارسال در تنظیمات حذف می‌شود."
+msgstr "The shipping-plugin suggestion box in settings is removed."
+
+msgid "کادر پیشنهاد افزونه‌های ارسال رندر نمی‌شود."
+msgstr "The shipping-plugin suggestion box is not rendered."
+
+msgid "کادر پیشنهاد درگاه‌ها رندر نمی‌شود."
+msgstr "The gateway suggestion box is not rendered."
+
+msgid "کادر پیشنهاد درگاه‌های پرداخت در تنظیمات حذف می‌شود."
+msgstr "The payment-gateway suggestion box in settings is removed."
+
+msgid "کاربرانی که رمز خود را فراموش کنند لینک بازیابی را در صفحه ورود نمی‌بینند."
+msgstr "Users who forget their password won't see the recovery link on the login page."
+
+msgid "کاربرانی که نام لاتین می‌نویسند نمی‌توانند دیدگاه بگذارند."
+msgstr "Users who write Latin names cannot comment."
+
+msgid "کاربرانی که نام لاتین می‌نویسند نمی‌توانند فرم را ارسال کنند."
+msgstr "Users who write Latin names cannot submit the form."
+
+msgid "کارهای حساب"
+msgstr "Account actions"
+
+msgid "کامنت‌های HTML دیباگ از کد صفحه حذف می‌شوند."
+msgstr "HTML debug comments are removed from the page source."
+
+msgid "کاوش ?author=1، فهرست کاربران در REST و نقشه‌ی سایت و نام نویسنده در oEmbed برای مهمان‌ها بسته می‌شود."
+msgstr "?author=1 probing, the users list in REST and the sitemap, and the author name in oEmbed are closed for guests."
+
+msgid "کتابخانه‌ی رسانه در دسترس نیست."
+msgstr "Media library unavailable."
+
+msgid "کتابخانه‌ی قالب‌های آنلاین و ویژگی‌های متصل به حساب Pro از کار می‌افتند."
+msgstr "The online template library and Pro account-connected features stop working."
+
+msgid "کتابخانه‌ی کمکی که کدهای خیلی قدیمی جی‌کوئری را سازگار نگه می‌دارد. اگر قالب و افزونه‌هایتان به‌روز هستند به آن نیازی ندارید."
+msgstr "A helper library that keeps very old jQuery code compatible. If your themes and plugins are up to date you don't need it."
+
+msgid "کد srcset از تصاویر حذف می‌شود؛ HTML سبک‌تر."
+msgstr "srcset code is removed from images; lighter HTML."
+
+msgid "کد دعوت"
+msgstr "Invite code"
+
+msgid "کد محصول (SKU) در صفحه‌ی محصول و فهرست‌ها برای بازدیدکنندگان نمایش داده نمی‌شود."
+msgstr "The product SKU is not shown to visitors on product pages and lists."
+
+msgid "کد پستی"
+msgstr "Postcode"
+
+msgid "کد پستی (ارسال)"
+msgstr "Postcode (shipping)"
+
+msgid "کدهای تخفیف"
+msgstr "Coupons"
+
+msgid "کدهای تخفیف فعلی دیگر کار نمی‌کنند."
+msgstr "Existing coupons no longer work."
+
+msgid "کدهای رنگ و فونتی که قالب‌های بلوکی در هر صفحه اضافه می‌کنند. اگر قالب شما بلوکی نیست حذفش امن است."
+msgstr "The color and font code block themes add on every page. If your theme isn't a block theme, removing it is safe."
+
+msgid "کش داخلی نقشه‌ی سایت Rank Math غیرفعال می‌شود؛ مناسب وقتی کش صفحه یا افزونه‌ی کش، کش‌کردن دوباره‌ی نقشه‌ها را خراب می‌کند."
+msgstr "Rank Math's internal sitemap cache is disabled; useful when page caching or a cache plugin breaks double-cached sitemaps."
+
+msgid "کل سکشن/کانتینر کلیک‌پذیر می‌شود."
+msgstr "The whole section/container becomes clickable."
+
+msgid "کلیک‌پذیر کردن سکشن، کانتینر و ستون المنتور"
+msgstr "Make Elementor sections/containers/columns clickable"
+
+msgid "کم‌کردن تعداد درخواست‌ها"
+msgstr "Reduce requests"
+
+msgid "کنار نام هر افزونه در صفحه‌ی افزونه‌ها آیکن آن نمایش داده می‌شود (برای افزونه‌های بدون آیکن، حرف اول نام)."
+msgstr "Each plugin's icon is shown next to its name on the Plugins screen (the first letter of the name for plugins without an icon)."
+
+msgid "کنار نام هر محصول در فهرست سفارش صفحه‌ی تسویه‌حساب، تصویر کوچک آن نمایش داده می‌شود."
+msgstr "A small image of each product is shown next to its name in the checkout order list."
+
+msgid "کنار هر نوشته یا برگه یک پیوند «برون‌بری XML» می‌آید و فقط همان مورد را (با فرمت استاندارد وردپرس) دانلود می‌کند."
+msgstr "An \"Export XML\" link appears next to each post or page and downloads just that item (in standard WordPress format)."
+
+msgid "کنترل Heartbeat"
+msgstr "Control Heartbeat"
+
+msgid "کوئری زبان‌های نصب‌شده از صفحه‌ی ورود حذف می‌شود."
+msgstr "The installed-languages query is removed from the login page."
+
+msgid "کوئری و رندر اعلان‌های تبلیغاتی حذف می‌شود."
+msgstr "Promotional notice queries and rendering are removed."
+
+msgid "کوئری و فرم نظرات محصول حذف می‌شود."
+msgstr "The product review query and form are removed."
+
+msgid "کوئری‌های دیدگاه و اسکریپت پاسخ حذف می‌شوند."
+msgstr "Comment queries and the reply script are removed."
+
+msgid "کوتاه‌کردن مدت نگه‌داری زباله‌دان"
+msgstr "Shorten trash retention"
+
+msgid "کوچک‌تر کردن متن"
+msgstr "Decrease text size"
+
+msgid "کپی آدرس ولت"
+msgstr "Copy wallet address"
+
+msgid "کپی شد"
+msgstr "Copied"
+
+msgid "کپی شماره کارت"
+msgstr "Copy card number"
+
+msgid "کپی کامل با دسته‌ها و فیلدها در یک کلیک."
+msgstr "A full copy with categories and fields in one click."
+
+msgid "کپی کامل منو با زیرمنوها در یک کلیک."
+msgstr "A full copy of the menu with sub-items in one click."
+
+msgid "کپی کد دعوت"
+msgstr "Copy invite code"
+
+msgid "گزارش تأثیر (۳۰ روز اخیر)"
+msgstr "Impact report (last 30 days)"
+
+msgid "گزارش کامل کاربران بدون افزونه‌ی اضافه."
+msgstr "A complete users report without an extra plugin."
+
+msgid "گزارش‌های تحلیلی جدید ووکامرس و برخی ماژول‌ها (مثل راه‌اندازی کلیدهای Stripe) دیگر در دسترس نیستند."
+msgstr "WooCommerce's new analytics reports and some modules (like Stripe key setup) are no longer available."
+
+msgid "گزینه از فایل خوانده شد."
+msgstr "options read from file."
+
+msgid "گزینه‌هایی که الان روشن کرده‌اید خاموش نمی‌شوند."
+msgstr "Options you already enabled stay on."
+
+msgid "گیت‌هاب"
+msgstr "GitHub"
+
+msgid "یادآوری و اعلان‌های مربوط به برگه‌ی سیاست حریم خصوصی در پیشخوان حذف می‌شود."
+msgstr "Privacy-policy page reminders and notices are removed from the dashboard."
+
+msgid "یادداشت تبلیغاتی داخل کد صفحه حذف می‌شود."
+msgstr "The promotional note inside the page source is removed."
+
+msgid "یادگیری خودکار دامنه‌های خارجی"
+msgstr "Auto-learn external domains"
+
+msgid "یک برچسب اضافه از سربرگ حذف می‌شود."
+msgstr "One extra tag is removed from the head."
+
+msgid "یک برچسب و یک سرایند HTTP کمتر."
+msgstr "One fewer tag and one fewer HTTP header."
+
+msgid "یک تا دو فایل استایل فونت کمتر در هر صفحه."
+msgstr "One or two fewer font stylesheets per page."
+
+msgid "یک تصویر از رسانه‌ها را به‌عنوان پس‌زمینه‌ی صفحه‌ی ورود وردپرس می‌گذارد."
+msgstr "Sets an image from the media library as the WordPress login page background."
+
+msgid "یک تصویر دلخواه از رسانه‌ها به‌جای تصویر پیش‌فرض ووکامرس برای محصولات بدون تصویر نمایش داده می‌شود."
+msgstr "An image of your choice from the media library is shown instead of the WooCommerce default for products without an image."
+
+msgid "یک تصویر دلخواه از رسانه‌ها به‌جای لوگوی وردپرس در بالای فرم ورود قرار می‌گیرد."
+msgstr "An image of your choice from the media library replaces the WordPress logo above the login form."
+
+msgid "یک رشته‌ی اضافه از نوار بالا حذف می‌شود."
+msgstr "One extra string is removed from the admin bar."
+
+msgid "یک فایل CSS انیمیشن از پیشخوان حذف می‌شود."
+msgstr "One animation CSS file is removed from the dashboard."
+
+msgid "یک فیلتر regex روی متن دیدگاه اجرا نمی‌شود."
+msgstr "One regex filter on comment text doesn't run."
+
+msgid "یک فیلتر پردازش متن روی هر نوشته اجرا نمی‌شود."
+msgstr "One text-processing filter on every post doesn't run."
+
+msgid "یک فیلد پنهان و بررسی زمان پر‌کردن فرم، دیدگاه‌های ربات‌ها را بدون کپچا رد می‌کند. اگر صفحه کش شود هم کار می‌کند."
+msgstr "A hidden field and a form-fill timing check reject bot comments without a captcha. Works even when the page is cached."
+
+msgid "یک فیلد کمتر در فرم دیدگاه؛ ثبت سریع‌تر."
+msgstr "One fewer field in the comment form; faster submission."
+
+msgid "یک لیست کشویی «قالب المنتور» به ویرایشگر کلاسیک اضافه می‌شود تا شورت‌کد قالب را با یک کلیک وارد کنید."
+msgstr "An \"Elementor template\" dropdown is added to the classic editor so you can insert a template shortcode with one click."
+
+msgid "یک پیوند «تکثیر» کنار هر مورد در فهرست می‌آید و کپی آن را به‌صورت پیش‌نویس می‌سازد (همراه با دسته‌ها، برچسب‌ها و فیلدهای سفارشی)."
+msgstr "A \"Duplicate\" link appears next to each item in the list and creates a draft copy (with categories, tags and custom fields)."
+
+msgid "یک کوئری و رندر کمتر در صفحه‌ی فروشگاه."
+msgstr "One fewer query and render on the shop page."

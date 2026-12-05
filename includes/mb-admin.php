@@ -33,11 +33,17 @@ add_filter('admin_body_class', function ($c) {
     return (isset($_GET['page']) && $_GET['page'] === MB_SLUG) ? $c . ' mb-page' : $c;
 });
 
+/**
+ * هندل‌ها عمداً یکتا و پیشونددار هستند (mb-perf-app) و در اولویت دیرهنگام ثبت می‌شوند:
+ * بعضی افزونه‌ها (مثل فارسی‌ساز ابزار وردپرس) هندل‌های عمومی مثل «mb-admin» را
+ * deregister می‌کنند و صفحه‌ی افزونه سفید می‌شد. اگر باز هم اسکریپت حذف شود،
+ * در فوتر به‌صورت مستقیم چاپ می‌شود (fallback پایین همین فایل).
+ */
 add_action('admin_enqueue_scripts', function ($hook) {
     if ($hook !== mb_admin_hook()) return;
     wp_enqueue_media();
-    wp_enqueue_style('mb-admin', MB_URL . 'assets/css/mb-admin.css', [], MB_VERSION);
-    wp_enqueue_script('mb-admin', MB_URL . 'assets/js/mb-admin.js', [], MB_VERSION, true);
+    wp_enqueue_style('mb-perf-app', MB_URL . 'assets/css/mb-admin.css', [], MB_VERSION);
+    wp_enqueue_script('mb-perf-app', MB_URL . 'assets/js/mb-admin.js', [], MB_VERSION, true);
 
     $features = [];
     foreach (mb_features() as $f) {
@@ -46,6 +52,17 @@ add_action('admin_enqueue_scripts', function ($hook) {
         if (!empty($f['fields'])) {
             foreach ($f['fields'] as $i => $fld) {
                 if (!empty($fld['options_cb'])) { $f['fields'][$i]['options'] = mb_option_choices($fld); unset($f['fields'][$i]['options_cb']); }
+            }
+        }
+        // گزینه‌های پویا (ابزارک‌ها، دسته‌ها و ...) هم از gettext عبور می‌کنند
+        if (!empty($f['options']) && is_array($f['options'])) {
+            foreach ($f['options'] as $k => $v) if (is_string($v)) $f['options'][$k] = __($v, 'disable-bloat-manager');
+        }
+        if (!empty($f['fields'])) {
+            foreach ($f['fields'] as $i => $fld) {
+                if (!empty($fld['options']) && is_array($fld['options'])) {
+                    foreach ($fld['options'] as $k => $v) if (is_string($v)) $f['fields'][$i]['options'][$k] = __($v, 'disable-bloat-manager');
+                }
             }
         }
         $f['available'] = true;
@@ -59,7 +76,7 @@ add_action('admin_enqueue_scripts', function ($hook) {
         $features[] = $f;
     }
 
-    wp_localize_script('mb-admin', 'mbData', [
+    $data = [
         'ajax'     => admin_url('admin-ajax.php'),
         'nonce'    => wp_create_nonce('mb_nonce'),
         'version'  => MB_VERSION,
@@ -73,6 +90,8 @@ add_action('admin_enqueue_scripts', function ($hook) {
         'update'   => mb_update_state(),
         'stats'    => mb_stats_summary(),
         'rtl'      => is_rtl(),
+        'locale'   => get_locale(),
+        'dark'     => function_exists('mb_dark_enabled') && mb_dark_enabled() && mb_dark_is_active(),
         'i18n'     => mb_js_i18n(),
         'site'     => [
             'wp'      => get_bloginfo('version'),
@@ -82,8 +101,10 @@ add_action('admin_enqueue_scripts', function ($hook) {
             'woo'     => mb_plugin_active('woocommerce/woocommerce.php'),
             'elementor' => mb_plugin_active('elementor/elementor.php'),
         ],
-    ]);
-});
+    ];
+    $GLOBALS['mb_app_data'] = $data;
+    wp_localize_script('mb-perf-app', 'mbData', $data);
+}, 9999);
 
 // فهرست منوها بعد از ساخته‌شدن منو و نوار بالا، قبل از اجرای اسکریپت صفحه چاپ می‌شود
 add_action('admin_print_footer_scripts', function () {
@@ -94,6 +115,21 @@ add_action('admin_print_footer_scripts', function () {
     ];
     echo '<script>window.mbMenus=' . wp_json_encode($d, JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>';
 }, 5);
+
+/**
+ * پشتیبان نهایی: اگر افزونه‌ی سومی اسکریپت/داده‌ی صفحه را از صف حذف کند
+ * (مثل فارسی‌ساز ابزار وردپرس که هندل‌ها را پاک می‌کند)، اینجا مستقیم چاپ می‌شود
+ * تا صفحه‌ی افزونه هرگز سفید نماند.
+ */
+add_action('admin_print_footer_scripts', function () {
+    if (!isset($_GET['page']) || $_GET['page'] !== MB_SLUG) return;
+    if (wp_script_is('mb-perf-app', 'done') || empty($GLOBALS['mb_app_data'])) return;
+    echo '<script>window.mbData=' . wp_json_encode($GLOBALS['mb_app_data'], JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>';
+    echo '<script src="' . esc_url(MB_URL . 'assets/js/mb-admin.js?ver=' . MB_VERSION) . '"></script>';
+    if (!wp_style_is('mb-perf-app', 'done')) {
+        echo '<link rel="stylesheet" href="' . esc_url(MB_URL . 'assets/css/mb-admin.css?ver=' . MB_VERSION) . '">';
+    }
+}, 25);
 
 function mb_render_page() {
     if (!current_user_can('manage_options')) return;
@@ -127,29 +163,6 @@ add_action('wp_ajax_mb_reset', function () {
     mb_ajax_guard();
     mb_reset_options();
     wp_send_json_success(['values' => mb_get_options()]);
-});
-
-add_action('wp_ajax_mb_bulk', function () {
-    mb_ajax_guard();
-    $cat = isset($_POST['cat']) ? sanitize_key(wp_unslash($_POST['cat'])) : '';
-    $val = empty($_POST['value']) ? 0 : 1;
-    $opts = mb_get_options();
-    $skipped = [];
-    foreach (mb_features() as $f) {
-        if ($f['cat'] !== $cat) continue;
-        if ((isset($f['type']) ? $f['type'] : 'toggle') !== 'toggle') continue;
-        if (isset($f['bulk']) && $f['bulk'] === false) { if ($val === 1) $skipped[] = $f['title']; continue; }
-        // گزینه‌های حساس هرگز گروهی روشن نمی‌شوند (خاموش‌کردن گروهی مجاز است)
-        if ($val === 1 && (isset($f['badge']) ? $f['badge'] : '') === 'danger') { $skipped[] = $f['title']; continue; }
-        if (!empty($f['requires']['plugin']) && !mb_plugin_active($f['requires']['plugin'])) continue;
-        if (!empty($f['requires']['theme'])) {
-            $t = wp_get_theme();
-            if (strtolower($t->get_template()) !== strtolower($f['requires']['theme'])) continue;
-        }
-        $opts[$f['id']] = $val;
-    }
-    update_option(MB_OPT, $opts);
-    wp_send_json_success(['values' => mb_get_options(), 'skipped' => $skipped]);
 });
 
 /** اعلان‌هایی که کاربر فعلی مخفی کرده (برای بازگردانی تکی) */
@@ -219,7 +232,6 @@ function mb_js_i18n() {
         'افزودن پالت',
         'افزونه‌های فعال',
         'المنتور',
-        'امکان در این بخش روشن می‌شود.',
         'امکان فعال',
         'امکان موجود',
         'امکانات فعال',
@@ -281,19 +293,17 @@ function mb_js_i18n() {
         'درگ کنید: جابه‌جایی ترتیب؛ رها روی یک منو: زیرمجموعه شدن؛ رها در کادر پایین: منوی اصلی شدن',
         'درگاه پرداخت، پیامک، به‌روزرسانی وردپرس و همه‌ی سرویس‌های خارجی از کار می‌افتند.',
         'دیدگاه اسپم ردشده',
+        'ذخیره شد',
         'ذخیره نشد. دوباره تلاش کنید.',
         'رنگ اعلان',
         'رنگ برجسته',
         'رنگ لینک',
         'رها کردن اینجا ← تبدیل به منوی اصلی',
-        'روشن شود',
         'رویدادهای مسدودشده در ۱۴ روز اخیر',
         'زمینه‌ی منو',
         'شماره کارت بلوبانک',
-        'غیرفعال‌سازی همه',
         'فایل برون‌بری تنظیمات دریافت شد',
         'فایل خارجی حذف‌شده',
-        'فعال‌سازی همه',
         'فقط در شرایط اضطراری (قطعی اینترنت، حمله) استفاده کنید.',
         'فهرست نسخه‌ها دریافت نشد.',
         'فهرست نسخه‌ها دریافت نشد. اتصال به گیت‌هاب را بررسی کنید.',
@@ -312,7 +322,6 @@ function mb_js_i18n() {
         'مرحله‌ی اول تأیید',
         'مزیت:',
         'مسدود کردن',
-        'مورد «نیازمند بررسی» هستند؛ بعد از اعمال سایت را ببینید.',
         'مورد انتخاب شده',
         'مورد برای «',
         'نتیجه‌ی جستجو',
@@ -328,8 +337,6 @@ function mb_js_i18n() {
         'نمای کلی',
         'نیازمند ',
         'نیازمند بررسی',
-        'همه خاموش شدند',
-        'همه روشن شدند',
         'همه‌ی اتصال‌های خارجی دوباره برقرار می‌شوند.',
         'همه‌ی دامنه‌های این فهرست پاک می‌شوند.',
         'همه‌ی درخواست‌های خروجی سایت و مرورگر به دامنه‌های بیرونی قطع می‌شوند.',
@@ -355,8 +362,6 @@ function mb_js_i18n() {
         'کپی کد دعوت',
         'گزارش تأثیر (۳۰ روز اخیر)',
         'گزینه از فایل خوانده شد.',
-        'گزینه‌های «حساسیت بالا» هرگز گروهی روشن نمی‌شوند.',
-        'گزینه‌های حساس روشن نشدند: ',
         'گزینه‌هایی که الان روشن کرده‌اید خاموش نمی‌شوند.',
         'گیت‌هاب',
     ];

@@ -398,3 +398,13 @@ a.mb-star:hover{filter:brightness(.97)}
 .mb-btn.block{width:100%;justify-content:center}
 .mb-sup-th{text-align:center;color:var(--muted);margin:14px 0 0;line-height:1.9}
 .mb-modal h3 .mb-ibtn{margin-inline-start:auto}
+
+/* ───── ۲٫۷: رفع سرریز سلکت‌ها، عرض دکمه انتخاب همه، گردی گوشه‌ها ───── */
+.mb-fld.wide{flex-wrap:wrap}
+.mb-fld .mb-sel{min-width:0;max-width:100%}
+.mb-fld.wide .mb-sel{flex:1 1 100%;width:100%;min-width:0;max-width:100%}
+.mb-sel,.mb-dd-b{border-radius:12px}
+.mb-dd-p{border-radius:12px}
+.mb-extra>.mb-btn:not(.mb-toggle-all){flex:1 0 100%}
+.mb-extra>.mb-toggle-all{flex:0 0 auto;align-self:flex-start;width:auto}
+.mb-tree-tools .mb-toggle-all{flex:0 0 auto}

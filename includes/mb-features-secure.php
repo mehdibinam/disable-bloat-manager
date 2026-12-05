@@ -430,7 +430,7 @@ function mb_bar_label($id, $title) {
         'about' => 'درباره‌ی وردپرس', 'wp-logo-external' => 'لینک‌های وردپرس', 'wporg' => 'WordPress.org', 'documentation' => 'مستندات', 'learn' => 'آموزش', 'support-forums' => 'انجمن پشتیبانی', 'feedback' => 'بازخورد',
         'user-actions' => 'کارهای حساب', 'user-info' => 'اطلاعات کاربر', 'edit-profile' => 'ویرایش پروفایل', 'logout' => 'خروج', 'dashboard' => 'پیشخوان', 'appearance' => 'نمایش', 'themes' => 'قالب‌ها', 'widgets' => 'ابزارک‌ها', 'menus' => 'فهرست‌ها',
     ];
-    if (isset($map[$id])) return $map[$id];
+    if (isset($map[$id])) return __($map[$id], 'disable-bloat-manager');
     $t = mb_clean_title($title);
     return $t !== '' ? $t : $id;
 }
@@ -464,7 +464,25 @@ function mb_apply_menus($o) {
                 if ($count[$row['title']] > 1) $row['title'] .= ' · ' . mb_cut($row['slug'], 0, 28);
                 unset($row['slug']);
             }
+            unset($row);
             $GLOBALS['mb_menu_snapshot'] = $out;
+
+            // فهرست منوها برای «افزودن منوهای پیشخوان به نوار بالا» هم ذخیره می‌شود (با قابلیت دسترسی و زیرمنوها)
+            $learned = [];
+            foreach ((array) $menu as $m) {
+                $slug = isset($m[2]) ? $m[2] : '';
+                if ($slug === '' || $slug === MB_SLUG || (isset($m[4]) && strpos((string) $m[4], 'wp-menu-separator') !== false)) continue;
+                $title = mb_clean_title(isset($m[0]) ? $m[0] : '');
+                if ($title === '') $title = $slug;
+                $kids = [];
+                foreach ((array) (isset($submenu[$slug]) ? $submenu[$slug] : []) as $s) {
+                    if (!isset($s[2]) || $s[2] === MB_SLUG) continue;
+                    $st = mb_clean_title(isset($s[0]) ? $s[0] : '');
+                    if ($st !== '') $kids[$s[2]] = $st;
+                }
+                $learned['m:' . $slug] = ['t' => $title, 'c' => isset($m[1]) ? $m[1] : 'manage_options', 'k' => $kids];
+            }
+            if ($learned && get_option('mb_menus_learned', []) !== $learned) update_option('mb_menus_learned', $learned, false);
         }, PHP_INT_MAX - 2);
 
         // موارد نوار بالا: فقط منوهای سطح اول (زیرمنوها لازم نیست)
@@ -619,7 +637,6 @@ function mb_dash_learn_hook() {
             foreach ((array) $prio as $items) {
                 foreach ((array) $items as $id => $box) {
                     if (!is_array($box) || empty($box['title'])) continue;
-                    if ($id === 'mb_dash') continue;
                     $t = mb_clean_title($box['title']);
                     if ($t === '') continue;
                     $fresh[$id] = $t;
@@ -673,7 +690,7 @@ function mb_bar_tree() {
     foreach (['customize', 'edit', 'view', 'archive', 'preview', 'search'] as $id) {
         $have = false;
         foreach ($out as $r) if ($r['key'] === 'b:' . $id) { $have = true; break; }
-        if (!$have) $out[] = ['key' => 'b:' . $id, 'title' => mb_bar_label($id, '') . ' (فقط سمت سایت)', 'children' => []];
+        if (!$have) $out[] = ['key' => 'b:' . $id, 'title' => mb_bar_label($id, '') . __(' (فقط سمت سایت)', 'disable-bloat-manager'), 'children' => []];
     }
     return $out;
 }

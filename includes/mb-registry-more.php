@@ -30,7 +30,9 @@ function mb_dashboard_widget_options() {
     return is_array($learned) ? $learned : [];
 }
 function mb_capitalp_options() {
-    return ['the_content' => 'محتوای نوشته‌ها', 'the_title' => 'عنوان نوشته‌ها', 'page_title' => 'عنوان صفحه‌ها', 'comment_text' => 'دیدگاه‌ها', 'widgets' => 'ابزارک‌ها'];
+    $o = ['the_content' => 'محتوای نوشته‌ها', 'the_title' => 'عنوان نوشته‌ها', 'page_title' => 'عنوان صفحه‌ها', 'comment_text' => 'دیدگاه‌ها', 'widgets' => 'ابزارک‌ها'];
+    foreach ($o as $k => $v) $o[$k] = __($v, 'disable-bloat-manager');
+    return $o;
 }
 /** مزیت هر امکان (بعد از توضیح در تولتیپ نمایش داده می‌شود) */
 function mb_gains() {
@@ -220,7 +222,6 @@ function mb_gains() {
         'iran_phone_gf' => 'شماره‌ی نامعتبر در فرم رد می‌شود؛ ارقام فارسی خودکار انگلیسی.',
         'admin_palette' => 'رنگ پنل مدیریت مطابق برند شما.',
         'plugin_logo_column' => 'آیکن افزونه‌ها در فهرست دیده می‌شود.',
-        'mb_dash_widget' => 'خلاصه‌ی وضعیت و آمار در داشبورد.',
         'restore_widgets_menu' => 'منوی ابزارک‌ها برمی‌گردد؛ بدون افزونه‌ی اضافه و بدون فایل JS/CSS اضافی در سایت.',
         'rankmath_currency' => 'خطای priceCurrency در Search Console برطرف می‌شود؛ گوگل قیمت را با واحد درست می‌خواند.',
         'woodmart_author_link' => 'یک صفحه‌ی کم‌ارزش کمتر برای خزش؛ نام کاربری نویسنده از ربات‌ها پنهان می‌ماند.',

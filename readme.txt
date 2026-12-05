@@ -4,7 +4,7 @@ Tags: performance, bloat, security, woocommerce, persian
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.6.0
+Stable tag: 2.7.0
 License: Source-available (see LICENSE)
 
 مجموعه‌ی دسته‌بندی‌شده برای خاموش‌کردن بخش‌های اضافه‌ی وردپرس، ووکامرس و افزونه‌ها، همراه با امنیت و کنترل دامنه‌های بیرونی.
@@ -22,6 +22,11 @@ Source and documentation: https://github.com/mehdibinam/disable-bloat-manager
 3. On the Overview page click "Recommended settings", then review each section.
 
 == Changelog ==
+
+= 2.7.0 =
+* Fixed English translation loading (standard MO filename), AbzarWP blank-page conflict, saved toast, select overflow and toggle-all width.
+* Rebuilt admin dark mode (covers the plugin UI too), merged menus & widgets manager, ~23 new features from user snippets.
+
 
 = 2.4.0 =
 * Special features menu, merged Dashboard menu, ~35 new options, impact report + dashboard widget, always-visible disabled sub-options, smooth transitions.

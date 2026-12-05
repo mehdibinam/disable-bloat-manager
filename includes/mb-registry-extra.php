@@ -20,11 +20,13 @@ function mb_block_options() {
     return $out;
 }
 function mb_checkout_field_options() {
-    return [
+    $o = [
         'billing_company' => 'نام شرکت', 'billing_address_2' => 'آدرس خط دوم', 'billing_postcode' => 'کد پستی', 'billing_state' => 'استان',
         'billing_city' => 'شهر', 'billing_phone' => 'تلفن', 'shipping_company' => 'نام شرکت (ارسال)', 'shipping_address_2' => 'آدرس خط دوم (ارسال)',
         'shipping_postcode' => 'کد پستی (ارسال)', 'order_comments' => 'توضیحات سفارش',
     ];
+    foreach ($o as $k => $v) $o[$k] = __($v, 'disable-bloat-manager');
+    return $o;
 }
 
 function mb_features_extra() {
@@ -87,7 +89,7 @@ function mb_features_extra() {
     $f[] = mb_f('post_export', 'extras', $S, 'برون‌بری XML تکی از نوشته و برگه', 'کنار هر نوشته یا برگه یک پیوند «برون‌بری XML» می‌آید و فقط همان مورد را (با فرمت استاندارد وردپرس) دانلود می‌کند.',
         ['fields' => [['id' => 'post_export_types', 'type' => 'checks', 'ui' => 'dropdown', 'default' => [], 'options_cb' => 'mb_post_type_options_noattach']]]);
     $S = 'رسانه';
-    $f[] = mb_f('media_mode', 'extras', $S, 'نمایش رسانه‌ها: اسکرول بی‌نهایت یا صفحه‌بندی', 'در حالت «اسکرول بی‌نهایت» رسانه‌ها با پایین‌رفتن بارگذاری می‌شوند؛ در حالت «دکمه‌ی بارگذاری بیشتر» با کلیک. در نمای لیست، تعداد در هر صفحه را عدد زیر تعیین می‌کند.',
+    $f[] = mb_f('media_mode', 'extras', $S, 'نحوه نمایش لیست رسانه‌ها', 'در حالت «اسکرول بی‌نهایت» رسانه‌ها با پایین‌رفتن بارگذاری می‌شوند؛ در حالت «دکمه‌ی بارگذاری بیشتر» با کلیک. در نمای لیست، تعداد در هر صفحه را عدد زیر تعیین می‌کند.',
         ['type' => 'select', 'ui' => 'buttons', 'default' => 'loadmore', 'options' => ['infinite' => 'اسکرول بی‌نهایت', 'loadmore' => 'دکمه‌ی بارگذاری بیشتر'],
          'fields' => [['id' => 'media_per_page', 'type' => 'number', 'default' => 40, 'min' => 10, 'max' => 200, 'step' => 10, 'unit' => 'مورد در هر صفحه‌ی لیست', 'show_if' => ['media_mode', ['infinite', 'loadmore']]]]]);
     $S = 'سایت و المنتور';
@@ -99,12 +101,12 @@ function mb_features_extra() {
     $f[] = mb_f('iran_phone_elementor', 'extras', $S, 'اعتبارسنجی موبایل ایران در فرم‌های المنتور پرو', 'فیلدهای تلفن فرم‌های المنتور فقط شماره‌ی موبایل ایران (۰۹xxxxxxxxx) را می‌پذیرند و ارقام فارسی خودکار انگلیسی می‌شوند.', $ELP);
     $f[] = mb_f('iran_phone_gf', 'extras', $S, 'اعتبارسنجی موبایل ایران در Gravity Forms', 'فیلدهای تلفن Gravity Forms فقط شماره‌ی موبایل ایران را می‌پذیرند و ارقام فارسی انگلیسی می‌شوند.', $GF);
     $S = 'پیشخوان';
+    $f[] = mb_f('admin_dark', 'extras', $S, 'دارک مود ادمین', 'حالت تیره برای کل پیشخوان وردپرس (منوها، فرم‌ها، جدول‌ها، ویرایشگرها و صفحه‌ی همین افزونه). هر کاربر می‌تواند با دکمه‌ی ماه/خورشید در نوار بالا یا از «پروفایل ← دارک مود» حالت تیره، روشن یا خودکار (مطابق سیستم‌عامل) را انتخاب کند.', ['wide' => true]);
     $f[] = mb_f('admin_palette', 'extras', $S, 'پالت رنگ سفارشی پنل مدیریت', 'چند طرح رنگی با نام دلخواه بسازید (تا ۸ پالت، هر کدام ۴ رنگ: زمینه‌ی منو، رنگ برجسته، رنگ اعلان و رنگ لینک). بعد از ذخیره، از «پروفایل ← طرح رنگی» انتخابش کنید.',
         ['wide' => true, 'fields' => [
             ['id' => 'palettes_list', 'type' => 'palettes', 'default' => [['name' => 'پالت من', 'c1' => '#17212B', 'c2' => '#124A53', 'c3' => '#AB0104', 'c4' => '#FFB926']]],
         ]]);
     $f[] = mb_f('plugin_logo_column', 'extras', $S, 'ستون لوگو در فهرست افزونه‌ها', 'کنار نام هر افزونه در صفحه‌ی افزونه‌ها آیکن آن نمایش داده می‌شود (برای افزونه‌های بدون آیکن، حرف اول نام).');
-    $f[] = mb_f('mb_dash_widget', 'extras', $S, 'ویجت «مدیریت کارایی» در داشبورد', 'خلاصه‌ی امکان‌های فعال، تعداد درخواست‌ها و حمله‌های مسدودشده و وضعیت به‌روزرسانی افزونه را در صفحه‌ی اصلی پیشخوان نشان می‌دهد.', ['default' => 1]);
     $f[] = mb_f('restore_widgets_menu', 'extras', 'قالب و نمایش', 'بازگرداندن منوی ابزارک‌ها', 'بعضی قالب‌ها (مثل Hello Elementor) هیچ ناحیه‌ی ابزارکی نمی‌سازند و منوی «نمایش ← ابزارک‌ها» دیده نمی‌شود. این گزینه به تعداد دلخواه ناحیه می‌سازد تا منو برگردد. نواحی با شورت‌کد [mb_sidebar] در هر جای سایت (از جمله المنتور) قابل نمایش‌اند.',
         ['fields' => [['id' => 'restore_widgets_num', 'type' => 'number', 'default' => 1, 'min' => 1, 'max' => 4, 'unit' => 'ناحیه']]]);
 
@@ -115,7 +117,7 @@ function mb_features_extra() {
             ['id' => 'rankmath_currency_code', 'type' => 'text', 'default' => 'IRR', 'placeholder' => 'IRR'],
         ]]);
     $f[] = mb_f('elementor_loader', 'thirdparty', 'المنتور', 'حذف افکت بارگذاری ویرایشگر المنتور', 'لایه‌ی لودینگ تمام‌صفحه‌ی ویرایشگر المنتور نمایش داده نمی‌شود؛ روی اینترنت کند ویرایشگر زودتر قابل استفاده می‌شود.', ['requires' => $EL]);
-    $f[] = mb_f('elementor_visibility', 'thirdparty', 'المنتور', 'شرایط نمایش پیشرفته (Visibility Conditions)', 'به تب «پیشرفته‌ی» هر سکشن، کانتینر، ستون و ویجت المنتور یک بخش «شرایط نمایش» اضافه می‌کند: نمایش/مخفی‌سازی بر اساس وضعیت ورود، نقش کاربر، دستگاه، مرورگر، بازه‌ی تاریخ، روزهای هفته و آدرس صفحه. مخفی‌سازی واقعی است (عنصر رندر نمی‌شود) نه فقط display:none؛ با گزینه‌ی «نگه‌داشتن HTML» می‌توانید فقط با CSS پنهان کنید.', ['requires' => $EL]);
+    $f[] = mb_f('elementor_visibility', 'extras', 'سایت و المنتور', 'شرایط نمایش پیشرفته (Visibility Conditions)', 'به تب «پیشرفته‌ی» هر سکشن، کانتینر، ستون و ویجت المنتور یک بخش «شرایط نمایش» اضافه می‌کند: نمایش/مخفی‌سازی بر اساس وضعیت ورود، نقش کاربر، دستگاه، مرورگر، بازه‌ی تاریخ، روزهای هفته و آدرس صفحه. مخفی‌سازی واقعی است (عنصر رندر نمی‌شود) نه فقط display:none؛ با گزینه‌ی «نگه‌داشتن HTML» می‌توانید فقط با CSS پنهان کنید.', ['requires' => $EL]);
     $f[] = mb_f('remove_author_link', 'extras', 'ویرایش و محتوا', 'حذف لینک نویسنده', 'نام نویسنده به‌صورت متن ساده نمایش داده می‌شود و به بایگانی نویسنده لینک نمی‌شود. اگر قالب وودمارت فعال باشد، به‌صورت هوشمند از روش سازگار با آن استفاده می‌شود؛ بدون دست‌زدن به فایل‌های قالب.');
 
     $S = 'تصاویر و بارگذاری';
@@ -136,7 +138,6 @@ function mb_features_extra() {
     $f[] = mb_f('wc_quantity_off', 'woo', $S, 'حذف فیلد تعداد محصول', 'فیلد تعداد از صفحه‌ی محصول و سبد خرید حذف می‌شود؛ هر سفارش حداکثر یک عدد از هر محصول (مناسب محصولات دانلودی/تکی).', array_merge($r, ['badge' => 'caution', 'warn' => 'خرید چندعددی از یک محصول ممکن نیست؛ عملاً هر محصول «تکی» فروخته می‌شود.']));
     $f[] = mb_f('wc_already_bought', 'extras', 'فروشگاه', 'حذف دکمه‌ی خرید برای خریداران قبلی', 'اگر کاربر واردشده قبلاً این محصول را خریده باشد، دکمه‌ی خرید حذف و پیام سبزرنگ «قبلاً خریده‌اید» نمایش داده می‌شود؛ مناسب محصولات دانلودی.', $r);
 
-    $f[] = mb_f('admin_dark', 'extras', 'پالت', 'دارک مود ادمین', 'حالت تیره برای کل پیشخوان وردپرس (منوها، فرم‌ها، جدول‌ها و صفحه‌ها). بدون وابستگی خارجی؛ با یک کلیک روشن/خاموش می‌شود.', ['wide' => true]);
     $f[] = mb_f('login_lostpass_off', 'admin', 'صفحه‌ی ورود', 'حذف لینک فراموشی رمز عبور', 'لینک «رمز عبور را گم کرده‌اید؟» از صفحه‌ی ورود برداشته می‌شود. مسیر بازیابی رمز همچنان از طریق ایمیل کار می‌کند.', ['badge' => 'caution', 'warn' => 'کاربرانی که رمز خود را فراموش کنند لینک بازیابی را در صفحه ورود نمی‌بینند.']);
     $f[] = mb_f('login_logo_img', 'admin', 'صفحه‌ی ورود', 'تغییر تصویر لوگوی صفحه ورود', 'یک تصویر دلخواه از رسانه‌ها به‌جای لوگوی وردپرس در بالای فرم ورود قرار می‌گیرد.', ['fields' => [['id' => 'login_logo_img_url', 'type' => 'image', 'default' => '', 'placeholder' => 'انتخاب تصویر لوگو']]]);
 
@@ -149,7 +150,7 @@ function mb_patch_features2(&$f) {
     foreach ($f as &$x) {
         if (in_array($x['cat'], ['visitor', 'updates'], true)) $x['cat'] = 'admin';
         if (in_array($x['id'], ['revisions','autosave','autosave_off','trash_days','unregister_tags','wp_cron_off'], true)) $x['cat'] = 'editor';
-        if (in_array($x['id'], $widgets, true)) { $x['cat'] = 'admin'; $x['section'] = 'ویجت‌های صفحه‌ی اصلی پیشخوان'; }
+        if (in_array($x['id'], $widgets, true)) { $x['cat'] = 'menus'; $x['section'] = 'ویجت‌های صفحه‌ی اصلی پیشخوان'; }
         // ادغام بخش ویرایشگر بلوک با بلوک‌های گوتنبرگ
         if ($x['cat'] === 'editor' && $x['section'] === 'ویرایشگر بلوک (گوتنبرگ)') $x['section'] = 'بلوک‌های گوتنبرگ';
         switch ($x['id']) {
@@ -183,6 +184,12 @@ function mb_patch_features2(&$f) {
         // امکان‌هایی که چند فیلد دارند، تک‌ستونه‌اند
         if (!empty($x['fields']) && count($x['fields']) >= 2) $x['wide'] = true;
     }
+    unset($x);
+    // «حذف ویجت‌های پیشخوان» آخرین بخشِ «مدیریت منو و ویجت‌ها» نمایش داده می‌شود
+    foreach ($f as $i => $x) {
+        if ($x['id'] === 'dashboard_widgets') { unset($f[$i]); $f[] = $x; break; }
+    }
+    $f = array_values($f);
     // گذر ترجمه برای رشته‌هایی که در این مرحله بازنویسی شده‌اند
     foreach ($f as &$x) {
         $x['title'] = __($x['title'], 'disable-bloat-manager');
@@ -190,12 +197,17 @@ function mb_patch_features2(&$f) {
         if (isset($x['warn'])) $x['warn'] = __($x['warn'], 'disable-bloat-manager');
         if (isset($x['section'])) $x['section'] = __($x['section'], 'disable-bloat-manager');
         if (isset($x['gain'])) $x['gain'] = __($x['gain'], 'disable-bloat-manager');
+        if (isset($x['placeholder']) && $x['placeholder'] !== '') $x['placeholder'] = __($x['placeholder'], 'disable-bloat-manager');
+        if (isset($x['button'])) $x['button'] = __($x['button'], 'disable-bloat-manager');
+        if (isset($x['requires']['label'])) $x['requires']['label'] = __($x['requires']['label'], 'disable-bloat-manager');
+        if (!empty($x['presets'])) foreach ($x['presets'] as $pi => $p) if (isset($p['label'])) $x['presets'][$pi]['label'] = __($p['label'], 'disable-bloat-manager');
         if (!empty($x['options']) && is_array($x['options'])) {
             foreach ($x['options'] as $k => $v) if (is_string($v)) $x['options'][$k] = __($v, 'disable-bloat-manager');
         }
         if (!empty($x['fields'])) foreach ($x['fields'] as &$fl) {
             if (isset($fl['label'])) $fl['label'] = __($fl['label'], 'disable-bloat-manager');
             if (isset($fl['unit']) && $fl['unit'] !== '') $fl['unit'] = __($fl['unit'], 'disable-bloat-manager');
+            if (isset($fl['placeholder']) && $fl['placeholder'] !== '') $fl['placeholder'] = __($fl['placeholder'], 'disable-bloat-manager');
             if (!empty($fl['options']) && is_array($fl['options'])) {
                 foreach ($fl['options'] as $k => $v) if (is_string($v)) $fl['options'][$k] = __($v, 'disable-bloat-manager');
             }

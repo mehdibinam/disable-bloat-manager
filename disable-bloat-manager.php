@@ -2,7 +2,7 @@
 /**
  * Plugin Name: مدیریت کارایی وردپرس
  * Description: مجموعه‌ی دسته‌بندی‌شده برای غیرفعال‌کردن بخش‌های اضافه‌ی وردپرس، ووکامرس و افزونه‌ها.
- * Version: 2.6.0
+ * Version: 2.7.0
  * Author: Mehdi Binam
  * Author URI: https://t.me/Mehdibinam
  * Plugin URI: https://github.com/mehdibinam/disable-bloat-manager
@@ -14,8 +14,8 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('MB_VERSION', '2.6.0');
-define('MB_DB_VERSION', 4);
+define('MB_VERSION', '2.7.0');
+define('MB_DB_VERSION', 5);
 define('MB_REPO', 'https://github.com/mehdibinam/disable-bloat-manager');
 define('MB_FILE', __FILE__);
 define('MB_DIR', plugin_dir_path(__FILE__));
@@ -33,6 +33,7 @@ function mb_load_registry() {
     require_once MB_DIR . 'includes/mb-registry-more.php';
     require_once MB_DIR . 'includes/mb-registry-secure.php';
     require_once MB_DIR . 'includes/mb-registry-extra.php';
+    require_once MB_DIR . 'includes/mb-registry-snippets.php';
 }
 
 function mb_is_admin_context() {
@@ -45,6 +46,8 @@ require_once MB_DIR . 'includes/mb-features.php';
 require_once MB_DIR . 'includes/mb-features-more.php';
 require_once MB_DIR . 'includes/mb-features-extra.php';
 require_once MB_DIR . 'includes/mb-features-secure.php';
+require_once MB_DIR . 'includes/mb-features-snippets.php';
+require_once MB_DIR . 'includes/mb-dark-mode.php';
 
 if (mb_is_admin_context()) {
     mb_load_registry();
@@ -52,11 +55,8 @@ if (mb_is_admin_context()) {
     require_once MB_DIR . 'includes/mb-updater.php';
 }
 
-// بارگذاری ترجمه زودهنگام (قبل از ساخته‌شدن قابلیت‌ها) تا عنوان‌ها با زبان سایت ترجمه شوند
-if (function_exists('load_plugin_textdomain')) {
-    load_plugin_textdomain('disable-bloat-manager', false, dirname(plugin_basename(MB_FILE)) . '/languages');
-}
-add_action('init', function () { load_plugin_textdomain('disable-bloat-manager', false, dirname(plugin_basename(MB_FILE)) . '/languages'); });
+// بارگذاری ترجمه روی init (زودتر از ساخت رابط پیشخوان). نام فایل باید disable-bloat-manager-{locale}.mo باشد.
+add_action('init', function () { load_plugin_textdomain('disable-bloat-manager', false, dirname(plugin_basename(MB_FILE)) . '/languages'); }, 0);
 
 register_activation_hook(__FILE__, 'mb_activate');
 function mb_activate() {
@@ -78,6 +78,7 @@ add_action('admin_init', function () {
     mb_stats_migrate_option();
     mb_migrate_250();
     mb_migrate_260();
+    mb_migrate_270();
     delete_option('mb_defaults_cache');
     update_option('mb_db_version', MB_DB_VERSION, false);
 }, 1);
@@ -181,6 +182,24 @@ function mb_migrate_260() {
     // «حذف لینک نویسنده وودمارت» → قابلیت عمومی حذف لینک نویسنده
     if (!empty($o['woodmart_author_link'])) $o['remove_author_link'] = 1;
 
+    update_option(MB_OPT, $o);
+}
+
+/**
+ * مهاجرت ۲٫۷: تاگل «ویجت مدیریت کارایی» حذف شد؛ خود ویجت حالا در فهرست
+ * «حذف ویجت‌های پیشخوان» (مدیریت منو و ویجت‌ها) دیده می‌شود.
+ * اگر کاربر قبلاً ویجت را خاموش کرده بود، همان رفتار حفظ می‌شود.
+ */
+function mb_migrate_270() {
+    $o = get_option(MB_OPT, []);
+    if (!is_array($o)) $o = [];
+    if (isset($o['mb_dash_widget']) && empty($o['mb_dash_widget'])) {
+        $pick = isset($o['dashboard_widgets_pick']) && is_array($o['dashboard_widgets_pick']) ? $o['dashboard_widgets_pick'] : [];
+        if (!in_array('mb_dash', $pick, true)) $pick[] = 'mb_dash';
+        $o['dashboard_widgets'] = 1;
+        $o['dashboard_widgets_pick'] = array_values(array_unique($pick));
+    }
+    unset($o['mb_dash_widget']);
     update_option(MB_OPT, $o);
 }
 // لینک «تنظیمات» کنار «غیرفعال‌سازی» در صفحه‌ی افزونه‌ها

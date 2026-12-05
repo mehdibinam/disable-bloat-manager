@@ -70,7 +70,6 @@ function mb_keywords() {
         'vazir_front' => 'vazir vazirmatn font persian frontend', 'reading_resume' => 'reading position resume scroll continue', 'copy_credit' => 'copy source credit copyright copied text',
         'elementor_clickable' => 'elementor clickable section column container link', 'iran_phone_elementor' => 'iran mobile phone validation elementor pro form',
         'iran_phone_gf' => 'iran mobile phone validation gravity forms', 'admin_palette' => 'admin color scheme palette custom colors', 'plugin_logo_column' => 'plugin logo icon column plugins list',
-        'mb_dash_widget' => 'dashboard widget summary plugin stats',
         'restore_widgets_menu' => 'widgets menu restore hello elementor sidebar register',
         'rankmath_currency' => 'rank math currency schema product priceCurrency IRR',
         'elementor_loader' => 'elementor loading panel loader disable',

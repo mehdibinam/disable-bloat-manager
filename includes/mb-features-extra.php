@@ -143,24 +143,6 @@ function mb_ir_mobile($v) {
     return preg_match('/^09[0-9]{9}$/', $v) ? $v : '';
 }
 
-/* ───────────── دارک مود ادمین ───────────── */
-function mb_admin_dark_css() {
-    return 'html{background:#1d2327}body.wp-admin{background:#1d2327;color:#c3c4c7}'
-        . '#adminmenu,#adminmenuback,#adminmenuwrap{background:#1d2327}#adminmenu a{color:#c3c4c7}'
-        . '#wpcontent,#wpbody,#wpbody-content,.wrap{background:#1d2327;color:#c3c4c7}'
-        . '#wpfooter{color:#8c8f94}#wpadminbar{background:#1d2327}'
-        . '.postbox,.stuffbox,#poststuff .inside,. metabox-holder{background:#2c3338;color:#c3c4c7;border-color:#3c434a}'
-        . '.postbox .hndle,.stuffbox .hndle,.meta-box-sortables .hndle{background:#2c3338;color:#c3c4c7;border-color:#3c434a}'
-        . 'table.widefat,table.wp-list-table,.wp-list-table td,.wp-list-table th{background:#2c3338;color:#c3c4c7;border-color:#3c434a}'
-        . '.wp-list-table tr:hover td{background:#32373c}.striped>tbody>:nth-child(odd){background:#2a3035}'
-        . 'input[type=text],input[type=password],input[type=email],input[type=number],input[type=search],textarea,select,.wp-core-ui input{background:#2c3338;color:#f0f0f1;border-color:#3c434a}'
-        . '.wp-core-ui .button,.wp-core-ui .button-secondary{background:#2c3338;color:#c3c4c7;border-color:#3c434a}'
-        . 'h1,h2,h3,h4,.wrap h1,.wrap h2{color:#f0f0f1}a{color:#72aee6}a:hover{color:#9ec2f0}'
-        . '#major-publishing-actions,#minor-publishing-actions,.misc-pub-section{background:#2c3338;border-color:#3c434a;color:#c3c4c7}'
-        . '.notice,.updated,.error{background:#2c3338;color:#c3c4c7;border-color:#3c434a}'
-        . '#screen-meta,#screen-meta-links .show-settings{background:#2c3338;color:#c3c4c7}';
-}
-
 /* ───────────── تشخیص دستگاه و مرورگر برای شرایط نمایش ───────────── */
 function mb_vis_device() {
     $ua = isset($_SERVER['HTTP_USER_AGENT']) ? strtolower((string) $_SERVER['HTTP_USER_AGENT']) : '';
@@ -762,10 +744,6 @@ function mb_apply_extra($o, $on) {
         }, 99);
     }
 
-    if ($on('admin_dark')) {
-        add_action('admin_head', function () { echo '<style id="mb-admin-dark">' . mb_admin_dark_css() . '</style>'; }, 99);
-    }
-
     if ($on('image_sizes_off')) add_filter('intermediate_image_sizes_advanced', function () { return []; }, 999);
     if ($on('big_image_off')) add_filter('big_image_size_threshold', '__return_false');
 
@@ -865,12 +843,11 @@ function mb_apply_extra($o, $on) {
     }
 
 
-    if (!isset($o['mb_dash_widget']) || $on('mb_dash_widget')) {
-        add_action('wp_dashboard_setup', function () {
-            if (!current_user_can('manage_options')) return;
-            wp_add_dashboard_widget('mb_dash', 'مدیریت کارایی وردپرس', 'mb_render_dash_widget');
-        });
-    }
+    // ویجت «مدیریت کارایی» همیشه ثبت می‌شود؛ حذف آن از طریق «مدیریت منو و ویجت‌ها ← حذف ویجت‌های پیشخوان» انجام می‌شود
+    add_action('wp_dashboard_setup', function () {
+        if (!current_user_can('manage_options')) return;
+        wp_add_dashboard_widget('mb_dash', __('مدیریت کارایی وردپرس', 'disable-bloat-manager'), 'mb_render_dash_widget');
+    });
 }
 
 /** ویجت داشبورد */
@@ -887,17 +864,18 @@ function mb_render_dash_widget() {
     $total = count($feats);
     $s = mb_stats_summary();
     $max = max(1, max(array_map(function ($d) { return $d['n']; }, $s['days'])));
-    $labels = ['http' => 'درخواست خروجی مسدودشده', 'fw' => 'درخواست مشکوک مسدودشده', 'login' => 'ورود ناموفقِ قفل‌شده', 'spam' => 'دیدگاه اسپم ردشده', 'assets' => 'فایل خارجی حذف‌شده'];
-    echo '<div class="mb-dw" dir="rtl" style="font-family:inherit"><p style="margin:0 0 8px"><strong>' . (int) $active . '</strong> امکان از ' . (int) $total . ' امکان فعال است.</p>';
+    $labels = ['http' => __('درخواست خروجی مسدودشده', 'disable-bloat-manager'), 'fw' => __('درخواست مشکوک مسدودشده', 'disable-bloat-manager'), 'login' => __('ورود ناموفقِ قفل‌شده', 'disable-bloat-manager'), 'spam' => __('دیدگاه اسپم ردشده', 'disable-bloat-manager'), 'assets' => __('فایل خارجی حذف‌شده', 'disable-bloat-manager')];
+    $dir = is_rtl() ? 'rtl' : 'ltr';
+    echo '<div class="mb-dw" dir="' . $dir . '" style="font-family:inherit"><p style="margin:0 0 8px">' . esc_html(sprintf(__('%1$s امکان از %2$s امکان فعال است.', 'disable-bloat-manager'), number_format_i18n($active), number_format_i18n($total))) . '</p>';
     echo '<div style="height:8px;background:#e2e8ec;border-radius:99px;overflow:hidden;margin-bottom:12px"><i style="display:block;height:100%;width:' . (int) round($active / max(1, $total) * 100) . '%;background:#124A53"></i></div>';
     echo '<table style="width:100%;border-collapse:collapse">';
     foreach ($labels as $k => $l) echo '<tr><td style="padding:3px 0;color:#50575e">' . esc_html($l) . '</td><td style="text-align:left;font-weight:600">' . number_format_i18n($s['totals'][$k]) . '</td></tr>';
-    echo '</table><p style="margin:10px 0 4px;color:#787c82;font-size:12px">رویدادهای مسدودشده در ۱۴ روز اخیر</p><div style="display:flex;align-items:flex-end;gap:3px;height:46px">';
+    echo '</table><p style="margin:10px 0 4px;color:#787c82;font-size:12px">' . esc_html__('رویدادهای مسدودشده در ۱۴ روز اخیر', 'disable-bloat-manager') . '</p><div style="display:flex;align-items:flex-end;gap:3px;height:46px">';
     foreach ($s['days'] as $d) echo '<i title="' . esc_attr($d['d'] . ': ' . $d['n']) . '" style="flex:1;border-radius:3px 3px 0 0;background:' . ($d['n'] ? '#124A53' : '#e2e8ec') . ';height:' . max(4, (int) round($d['n'] / $max * 46)) . 'px"></i>';
     echo '</div>';
     $u = function_exists('mb_update_available') ? mb_update_available() : null;
-    if ($u) echo '<p style="margin:12px 0 0;padding:8px 10px;background:#fff3d6;border-radius:8px">نسخه‌ی <strong>' . esc_html($u['version']) . '</strong> آماده‌ی به‌روزرسانی است. <a href="' . esc_url(mb_update_link()) . '">به‌روزرسانی</a></p>';
-    echo '<p style="margin:12px 0 0"><a class="button button-primary" href="' . esc_url(admin_url('options-general.php?page=' . MB_SLUG)) . '">باز کردن تنظیمات</a></p></div>';
+    if ($u) echo '<p style="margin:12px 0 0;padding:8px 10px;background:#fff3d6;border-radius:8px">' . esc_html(sprintf(__('نسخه‌ی %s آماده‌ی به‌روزرسانی است.', 'disable-bloat-manager'), $u['version'])) . ' <a href="' . esc_url(mb_update_link()) . '">' . esc_html__('به‌روزرسانی', 'disable-bloat-manager') . '</a></p>';
+    echo '<p style="margin:12px 0 0"><a class="button button-primary" href="' . esc_url(admin_url('options-general.php?page=' . MB_SLUG)) . '">' . esc_html__('باز کردن تنظیمات', 'disable-bloat-manager') . '</a></p></div>';
 }
 
 /* ───────────── حذف لینک نویسنده (عمومی + تشخیص هوشمند وودمارت) ───────────── */
